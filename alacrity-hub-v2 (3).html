@@ -2338,6 +2338,112 @@ html[data-theme="light"] .vault-row { background: #fff; }
   .doc-grid--rich { grid-template-columns: 1fr; }
 }
 
+/* ── Documents hub · surface motion (Aurora) ─────────────────────────── */
+.docs-surface {
+  position: relative;
+  border-radius: var(--r-lg);
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(23,255,197,0.22), rgba(34,211,238,0.12), rgba(192,132,252,0.15));
+  background-size: 200% 200%;
+  animation: docsSurfaceShift 14s ease-in-out infinite;
+}
+@keyframes docsSurfaceShift {
+  0%, 100% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+}
+.docs-surface > .card.docs-command-card,
+.docs-surface > .card.docs-vault-card {
+  border-radius: calc(var(--r-lg) - 2px);
+  border: 1px solid var(--edge);
+  background: var(--glass-1);
+}
+.docs-surface #docs-hub-body {
+  margin: 10px 0 12px;
+  padding: 4px 2px 2px;
+}
+.doc-hub-animate .doc-hub-section {
+  animation: docsHubFade 0.55s var(--ease-out) both;
+}
+.doc-hub-animate .doc-hub-section:nth-child(1) { animation-delay: 0.02s; }
+.doc-hub-animate .doc-hub-section:nth-child(2) { animation-delay: 0.06s; }
+.doc-hub-animate .doc-hub-section:nth-child(3) { animation-delay: 0.1s; }
+.doc-hub-animate .doc-hub-section:nth-child(4) { animation-delay: 0.14s; }
+.doc-hub-animate .doc-hub-section:nth-child(5) { animation-delay: 0.18s; }
+@keyframes docsHubFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.docs-command-card {
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  transition: box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+.docs-command-card:hover {
+  box-shadow: 0 28px 72px rgba(0,0,0,0.42);
+  border-color: rgba(23,255,197,0.28);
+}
+.doc-workflow { transition: gap 0.25s var(--ease-out); }
+.doc-workflow__step {
+  transition: transform 0.28s var(--ease-out), border-color 0.28s, background 0.28s;
+}
+.doc-workflow__step:hover { transform: translateY(-2px); }
+.doc-card {
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s, border-color 0.22s;
+}
+.doc-card:not(.is-disabled):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  border-color: rgba(23,255,197,0.35);
+}
+.doc-stats__cell { transition: color 0.2s, transform 0.2s; }
+.doc-stats__cell:hover { transform: translateY(-2px); color: var(--mint); }
+@media (prefers-reduced-motion: reduce) {
+  .docs-surface, .doc-hub-animate .doc-hub-section, .doc-card, .doc-workflow__step { animation: none !important; transition: none !important; }
+}
+
+/* Call sheet studio · tabbed wizard */
+.doc-cs-studio { font-size: 13px; color: var(--fg-80); }
+.doc-cs-studio__lead {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--mint); margin-bottom: 10px; line-height: 1.5;
+}
+.doc-cs-studio__tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--edge);
+}
+.doc-cs-tab {
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--edge);
+  background: var(--glass-1); color: var(--fg-60); cursor: pointer;
+  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.doc-cs-tab:hover { border-color: rgba(23,255,197,0.4); color: var(--mint); }
+.doc-cs-tab.is-active {
+  background: rgba(23,255,197,0.12); border-color: var(--mint); color: var(--mint);
+  box-shadow: 0 0 0 1px rgba(23,255,197,0.15);
+}
+.doc-cs-pane { display: none; max-height: min(58vh, 560px); overflow-y: auto; padding-right: 4px; }
+.doc-cs-pane.is-active { display: block; animation: docsPaneIn 0.35s var(--ease-out) both; }
+@keyframes docsPaneIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.doc-cs-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+@media (max-width: 720px) { .doc-cs-grid2 { grid-template-columns: 1fr; } }
+.doc-cs-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px;
+}
+.doc-cs-actions button {
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--edge);
+  background: var(--glass-2); color: var(--aqua); font-size: 11px; font-weight: 700;
+  cursor: pointer; font-family: var(--f-mono); letter-spacing: 0.06em;
+}
+.doc-cs-actions button:hover { border-color: var(--mint); color: var(--mint); }
+.doc-cs-review {
+  font-family: var(--f-mono); font-size: 11px; line-height: 1.65; color: var(--fg-70);
+  white-space: pre-wrap; background: var(--glass-1); border: 1px solid var(--edge);
+  border-radius: 12px; padding: 12px 14px; min-height: 120px;
+}
+
 .sb-root { margin-top: 4px; }
 .sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .sb-frame-card {
@@ -3615,7 +3721,9 @@ body.se-typewriter .se-scroll { padding-top: 40vh; padding-bottom: 40vh; }
   animation: popIn 0.3s var(--spring);
 }
 .sh-modal--lg { width: min(920px, 100%); }
+.sh-modal--xl { width: min(1080px, 100%); }
 .sh-modal--sm { width: min(460px, 100%); }
+.sh-modal--xl #sh-modal-body { max-height: min(72vh, 720px); }
 .sh-modal__head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px 22px; border-bottom: 1px solid var(--edge);
@@ -10764,8 +10872,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     shootingSchedule:  { color: 'is-aqua',   icon: '🎬', desc: 'Full stripboard with day breaks, scene order, locations & estimated page count per shooting day.',                badges: [{ t: 'Live data', c: 'aqua' }] },
     annotatedScript:   { color: 'is-aqua',   icon: '📄', desc: 'Open the script in Script Studio with full breakdown annotations and PDF export.',                                 badges: [{ t: 'Requires import', c: 'violet' }] },
     timelineGantt:     { color: 'is-aqua',   icon: '📈', desc: 'Production timeline with tasks, owners, and progress — stays in sync with schedule and wrap milestones.',        badges: [{ t: 'Workspace', c: 'violet' }] },
-    callSheet:         { color: 'is-aqua',   icon: '📞', desc: "Today's call sheet with crew calltime, scenes, locations, weather, parking & emergency contacts.",                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }] },
-    dailyReport:       { color: 'is-aqua',   icon: '📊', desc: 'End-of-day DPR — pages shot, scenes completed, overtime, camera rolls & next-day goals.',                          badges: [{ t: 'Daily', c: 'gold' }] },
+    callSheet:         { color: 'is-aqua',   icon: '📞', desc: 'Multi-tab studio: production directives, times, locations, stripboard import, safety mesh, and a print-ready PDF that mirrors live slate data.',                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }, { t: 'Studio', c: 'violet' }] },
+    dailyReport:       { color: 'is-aqua',   icon: '📊', desc: 'Full wrap DPR: times & meals, leadership, camera/sound/lab, coverage, locations, safety, talent/OT, equipment, and forward notes to editorial.',                          badges: [{ t: 'Daily', c: 'gold' }, { t: 'Wrap log', c: 'aqua' }] },
 
     castAndCrew:       { color: 'is-violet', icon: '👥', desc: 'Full contact sheet with roles, departments, emergency contacts & agents. Distribute on day 1 of pre-production.', badges: [{ t: 'Live data', c: 'aqua' }] },
     crewDealMemo:      { color: 'is-violet', icon: '🤝', desc: 'Non-union deal memo with rate, overtime, billing credit, kit fees & work-for-hire clause.',                       badges: [{ t: 'Non-union', c: 'gold' }] },
@@ -10892,8 +11000,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         secondary: 'PRODUCTION BRIEF',
         secondaryFn: "AH.Router.go('production-brief')"
       }) +
-      '<div class="section">' +
-        '<div class="card" style="margin-bottom:12px;">' +
+      '<div class="section docs-surface doc-hub-animate">' +
+        '<div class="card docs-command-card" style="margin-bottom:12px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:14px;">' +
             '<div>' +
               '<div class="section__title" style="margin-bottom:4px;">Document command</div>' +
@@ -10962,7 +11070,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         // Template grid (rich)
         '<div id="docs-hub-body">' + sectionsHTML + '</div>' +
         // Vault
-        '<div class="card" style="margin-top:14px;">' +
+        '<div class="card docs-vault-card" style="margin-top:14px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px;">' +
             '<div>' +
               '<div class="section__title" style="margin-bottom:4px;">Document vault · <span id="docs-vault-count">' + vaultList.length + '</span></div>' +
@@ -11298,6 +11406,10 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       if ((id === 'nda-party' || id === 'tr-party' || id === 'cm-party') && (f.def == null || f.def === '') && cast[0]) {
         f.def = cast[0].name || cast[0].n || '';
       }
+      if (id === 'dpr-director' && (f.def == null || f.def === '')) f.def = (typeof getActiveProd === 'function' ? getActiveProd().director : '') || '';
+      if (id === 'dpr-producer-visiting' && (f.def == null || f.def === '')) f.def = (typeof getActiveProd === 'function' ? getActiveProd().producer : '') || '';
+      if (id === 'dpr-prod-office' && (f.def == null || f.def === '')) f.def = (typeof getActiveProd === 'function' ? getActiveProd().company : '') || '';
+      if (id === 'dpr-location-primary' && (f.def == null || f.def === '') && locLine) f.def = locLine;
     });
   };
 
@@ -11576,6 +11688,11 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       var d = crew.find(function (c) { return /director/i.test(c.role || ''); });
       return (d && (d.name || d.n)) || getActiveProd().director || '';
     },
+    firstAD: function () {
+      var crew = (typeof loadCast === 'function' ? loadCast() : []) || [];
+      var d = crew.find(function (c) { return /1st|first\s+ad|assistant director/i.test((c.role || '') + (c.dept || '')); });
+      return (d && (d.name || d.n)) || '';
+    },
     company: function () { return getActiveProd().company || getActiveProd().title || ''; },
     title:   function () { return getActiveProd().title || ''; },
     today:   function () { return new Date().toISOString().slice(0, 10); },
@@ -11798,85 +11915,395 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     AH.Docs._log('Shooting Schedule');
   };
 
-  // ───────── 3. CALL SHEET ─────────
-  AH.Docs._gens.callSheet = function () {
-    fieldModal('Call Sheet', [
-      { id: 'cs-date',      label: 'Shoot date',     type: 'date' },
-      { id: 'cs-day',       label: 'Day #',          def: '1' },
-      { id: 'cs-crewcall',  label: 'General crew call', type: 'time', def: '07:00' },
-      { id: 'cs-shoot',     label: 'Shooting call',  type: 'time', def: '08:00' },
-      { id: 'cs-split',     label: 'Split call (optional)', type: 'time', def: '' },
-      { id: 'cs-advance',   label: 'Advance schedule (tomorrow)', type: 'textarea', full: true, rows: 2, def: '' },
-      { id: 'cs-scenes',    label: 'Scene schedule (one per line)', type: 'textarea', full: true, rows: 4, def: '' },
-      { id: 'cs-bl',        label: 'Breakfast location', full: true, def: 'Base camp · catering tent' },
-      { id: 'cs-loc',       label: 'Primary location',   full: true, def: 'Set 1 · interior' },
-      { id: 'cs-loc-addr',  label: 'Location address / map pin', full: true, def: '' },
-      { id: 'cs-parking',   label: 'Parking / base camp', full: true, def: '' },
-      { id: 'cs-weather',   label: 'Weather · sunrise/sunset', full: true, def: 'Clear · 62°F / 74°F · SR 06:42 · SS 20:11' },
-      { id: 'cs-nearest',   label: 'Nearest hospital / ER', full: true, def: '' },
-      { id: 'cs-notes',     label: 'Safety + special notes', type: 'textarea', full: true, rows: 4 }
-    ], function () {
+  // ───────── 3. CALL SHEET · studio (tabs + deep fields + live slate mesh) ─
+  AH.CallSheetStudio = {
+    storageKey: function () { return 'ah_cs_studio_' + STATE.activeProdId; },
+    capture: function () {
+      var root = $('#sh-modal-body');
+      var out = {};
+      if (!root) return out;
+      $$('[id^="cs-"]', root).forEach(function (el) {
+        if (!el.id) return;
+        if (el.type === 'checkbox') out[el.id] = !!el.checked;
+        else out[el.id] = el.value;
+      });
+      return out;
+    },
+    applyObject: function (root, obj) {
+      if (!root || !obj) return;
+      Object.keys(obj).forEach(function (k) {
+        if (k.indexOf('cs-') !== 0) return;
+        var el = $('#' + k, root);
+        if (!el) return;
+        var v = obj[k];
+        if (el.type === 'checkbox') el.checked = !!v;
+        else el.value = v != null ? String(v) : '';
+      });
+    },
+    splitCastCrew: function (list) {
+      var cast = [], crew = [];
+      (list || []).forEach(function (p) {
+        var r = ((p.role || '') + ' ' + (Array.isArray(p.tags) ? p.tags.join(' ') : '')).toUpperCase();
+        if (/ACTOR|TALENT|BACKGROUND|ATMO|PRINCIPAL|FEATURED/.test(r)) cast.push(p);
+        else crew.push(p);
+      });
+      if (!cast.length && (list || []).length) cast = list.slice();
+      if (!crew.length && (list || []).length) crew = list.slice();
+      return { cast: cast, crew: crew };
+    },
+    importStripboard: function () {
+      var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+      var ta = $('#cs-scenes');
+      if (!ta) return;
+      var lines = scenes.map(function (s) {
+        return (s.n || '') + '\t' + (s.title || '') + (s.loc ? '\t@ ' + s.loc : '') + (s.day ? '\tDay ' + s.day : '');
+      });
+      ta.value = lines.join('\n');
+      toast('Stripboard · imported ' + scenes.length + ' scene rows');
+    },
+    importScriptScenes: function () {
+      var L = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+      var ta = $('#cs-scenes');
+      if (!ta) return;
+      var lines = L.filter(function (l) { return l.t === 'scene'; }).map(function (l, i) { return 'S' + (i + 1) + '\t' + (l.x || ''); });
+      ta.value = lines.join('\n');
+      toast('Script · imported ' + lines.length + ' scene headings');
+    },
+    importLocations: function () {
+      var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+      var L0 = locs[0] || {};
+      var a = $('#cs-loc'), b = $('#cs-loc-addr'), c = $('#cs-maps-link');
+      if (a && (L0.name || L0.n)) a.value = (L0.name || L0.n) + (L0.intExt ? ' · ' + L0.intExt : '');
+      if (b && (L0.address || L0.addr)) b.value = L0.address || L0.addr || '';
+      if (c && L0.maps) c.value = L0.maps;
+      toast('Locations · applied primary + address');
+    },
+    importKeyContacts: function () {
+      var crew = (typeof loadCrew === 'function' ? loadCrew() : null);
+      var list = (crew && crew.length) ? crew : ((typeof loadCast === 'function' ? loadCast() : []) || []);
+      var find = function (rx) {
+        var hit = list.find(function (p) { return rx.test((p.role || '') + ' ' + (p.dept || '')); });
+        return hit ? (hit.name || hit.n || '') : '';
+      };
+      var upm = find(/\bUPM|UNIT\s+PRODUCTION/i);
+      var lp = find(/\bLINE\s+PRODUCER|LINE\s+PROD/i);
+      var ad = find(/\b1ST\s+ASSISTANT|\b1ST\s+AD|\bFIRST\s+AD|\bASSISTANT\s+DIRECTOR/i);
+      var u = $('#cs-upm'), l = $('#cs-line-producer'), d = $('#cs-ad');
+      if (u && upm) u.value = upm;
+      if (l && lp) l.value = lp;
+      if (d && ad) d.value = ad;
+      toast('Contacts · pulled AD / UPM / Line where detected');
+    },
+    saveDraft: function () {
+      var root = $('#sh-modal-body');
+      AH.Storage.local.set(AH.CallSheetStudio.storageKey(), AH.CallSheetStudio.capture());
+      var st = $('#doc-cs-draft-status');
+      if (st) st.textContent = 'Draft saved · ' + new Date().toLocaleTimeString();
+    },
+    refreshReview: function () {
+      var o = AH.CallSheetStudio.capture();
+      var V = function (id) { return (o[id] != null && o[id] !== '') ? String(o[id]) : '—'; };
+      var out = [];
+      out.push('DAY ' + V('cs-day') + ' · ' + V('cs-date'));
+      out.push('Calls: crew ' + V('cs-crewcall') + ' · cast ' + V('cs-castcall') + ' · shoot ' + V('cs-shoot'));
+      out.push('Location: ' + V('cs-loc'));
+      out.push('Scenes (preview): ' + (V('cs-scenes').slice(0, 220) + (String(V('cs-scenes')).length > 220 ? '…' : '')));
+      out.push('Safety: hospital ' + V('cs-nearest-hosp'));
+      var el = $('#cs-review-out');
+      if (el) el.textContent = out.join('\n');
+    },
+    switchTab: function (idx) {
+      $$('.doc-cs-tab').forEach(function (t, i) { t.classList.toggle('is-active', i === idx); });
+      $$('.doc-cs-pane').forEach(function (p, i) { p.classList.toggle('is-active', i === idx); });
+      if (idx === 5) AH.CallSheetStudio.refreshReview();
+    },
+    wire: function () {
+      var root = $('#sh-modal-body');
+      $$('.doc-cs-tab').forEach(function (btn, i) {
+        on(btn, 'click', function () { AH.CallSheetStudio.switchTab(i); });
+      });
+      var draft = AH.Storage.local.get(AH.CallSheetStudio.storageKey(), null) || {};
+      AH.CallSheetStudio.applyObject(root, draft);
+      if (AH.Docs._replayPayload) AH.CallSheetStudio.applyObject(root, AH.Docs._replayPayload);
+      var t = null;
+      function debSave() {
+        if (t) clearTimeout(t);
+        t = setTimeout(function () { AH.CallSheetStudio.saveDraft(); }, 500);
+      }
+      $$('[id^="cs-"]', root).forEach(function (el) {
+        on(el, 'input', debSave);
+        on(el, 'change', debSave);
+      });
+    },
+    buildHTML: function () {
+      function shField(id, label, type, ph) {
+        type = type || 'text';
+        return '<div class="sh-field"><label>' + clean(label) + '</label><input id="' + id + '" type="' + type + '" placeholder="' + clean(ph || '') + '"/></div>';
+      }
+      function taField(id, label, rows, ph) {
+        return '<div class="sh-field" style="grid-column:1/3;"><label>' + clean(label) + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '" placeholder="' + clean(ph || '') + '"></textarea></div>';
+      }
+      return (
+        '<div class="doc-cs-studio">' +
+          '<div class="doc-cs-studio__lead">Six-tab studio · auto-saves per production · imports stripboard, script scenes, locations, and key contacts. PDF merges these fields with live cast/crew tables.</div>' +
+          '<div class="doc-cs-studio__tabs">' +
+            ['Production', 'Times', 'Locations', 'Schedule', 'Safety', 'Review'].map(function (lbl, i) {
+              return '<button type="button" class="doc-cs-tab' + (i === 0 ? ' is-active' : '') + '">' + clean(lbl) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="doc-cs-pane is-active" data-cs-pane="0">' +
+            taField('cs-production-notice', 'Production notice (mandatory bar — e.g. forced call / ID policy)', 2, 'NO FORCED CALLS WITHOUT UPM APPROVAL…') +
+            shField('cs-banner-bar', 'Top confidential banner (optional)', 'text', 'CONFIDENTIAL — DO NOT POST…') +
+            '<div class="doc-cs-grid2">' +
+              shField('cs-day', 'Shoot day #', 'number', '1') +
+              shField('cs-date', 'Shoot date', 'date', '') +
+              shField('cs-upm', 'UPM', 'text', '') +
+              shField('cs-line-producer', 'Line producer', 'text', '') +
+              shField('cs-ad', '1st AD', 'text', '') +
+              shField('cs-director', 'Director on set', 'text', '') +
+              shField('cs-office-phone', 'Production office', 'tel', '') +
+              shField('cs-dispatch-phone', 'Set / dispatch', 'tel', '') +
+              shField('cs-radio-ch', 'Primary radio channel', 'text', 'CH 1') +
+            '</div>' +
+            taField('cs-unit-publicist', 'Unit publicist / on-set media rules', 2, '') +
+          '</div>' +
+          '<div class="doc-cs-pane" data-cs-pane="1">' +
+            '<div class="doc-cs-grid2">' +
+              shField('cs-crewcall', 'General crew call', 'time', '07:00') +
+              shField('cs-castcall', 'Cast / principals call', 'time', '07:30') +
+              shField('cs-shoot', 'Shooting call', 'time', '08:00') +
+              shField('cs-split', 'Split call', 'time', '') +
+              shField('cs-lunch-out', 'Lunch out', 'time', '12:30') +
+              shField('cs-lunch-in', 'Lunch in', 'time', '13:30') +
+              shField('cs-meal-wrap', 'Meal penalty / grace note', 'text', 'NDB if lunch not by 6th hour') +
+              shField('cs-first-shot', 'First shot target', 'time', '09:00') +
+              shField('cs-est-wrap', 'Estimated wrap', 'time', '19:30') +
+            '</div>' +
+            taField('cs-advance', 'Advance schedule / tomorrow note', 3, 'D2 company move · pre-call 05:30…') +
+          '</div>' +
+          '<div class="doc-cs-pane" data-cs-pane="2">' +
+            '<div class="doc-cs-grid2">' +
+              shField('cs-loc', 'Primary set / stage', 'text', '') +
+              shField('cs-int-ext', 'INT / EXT / stage', 'text', 'INT') +
+              shField('cs-loc-addr', 'Address / gate', 'text', '') +
+              shField('cs-maps-link', 'Maps link', 'url', 'https://maps…') +
+              shField('cs-parking', 'Parking / crew park', 'text', '') +
+              shField('cs-base-camp', 'Base camp', 'text', '') +
+              shField('cs-holding', 'Holding / extras', 'text', '') +
+              shField('cs-wifi-guest', 'Wi-Fi / guest policy', 'text', '') +
+            '</div>' +
+            taField('cs-bl', 'Breakfast / catering', 2, 'Base camp · hot breakfast 06:30–09:00') +
+            taField('cs-weather', 'Weather · sunrise / sunset · hazards', 2, '') +
+          '</div>' +
+          '<div class="doc-cs-pane" data-cs-pane="3">' +
+            '<div class="doc-cs-actions">' +
+              '<button type="button" onclick="AH.CallSheetStudio.importStripboard()">Import stripboard</button>' +
+              '<button type="button" onclick="AH.CallSheetStudio.importScriptScenes()">Import script scenes</button>' +
+              '<button type="button" onclick="AH.CallSheetStudio.importLocations()">Import locations</button>' +
+              '<button type="button" onclick="AH.CallSheetStudio.importKeyContacts()">Import key contacts</button>' +
+            '</div>' +
+            taField('cs-scenes', 'Scene schedule (one per line — scene #, title, location, day)', 10, '') +
+          '</div>' +
+          '<div class="doc-cs-pane" data-cs-pane="4">' +
+            '<div class="doc-cs-grid2">' +
+              shField('cs-nearest-hosp', 'Nearest hospital / ER', 'text', '') +
+              shField('cs-nearest-fire', 'Nearest fire station', 'text', '') +
+              shField('cs-police-nonemergency', 'Police non-emergency', 'text', '') +
+              shField('cs-set-medic', 'Set medic / first aid', 'text', '') +
+              shField('cs-poison-control', 'Poison control / tel', 'text', '') +
+            '</div>' +
+            taField('cs-safety-directive', 'Safety briefing / PPE / stunts / water / heat', 3, '') +
+            taField('cs-notes', 'Special instructions / COVID / intimacy / minors', 4, '') +
+          '</div>' +
+          '<div class="doc-cs-pane" data-cs-pane="5">' +
+            '<div class="doc-cs-review" id="cs-review-out">Review each tab, then generate PDF.</div>' +
+            '<div id="doc-cs-draft-status" style="margin-top:8px;font-family:var(--f-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-45);">Auto-saving</div>' +
+          '</div>' +
+        '</div>'
+      );
+    },
+    generatePDF: function () {
+      var o = AH.CallSheetStudio.capture();
+      var V = function (id) { return (o[id] != null ? String(o[id]) : '').trim(); };
       var prod = getActiveProd();
-      var cast = AH.Storage.local.get('ah_cast_' + STATE.activeProdId, []);
-      var castRows = (cast.length ? cast : [{ n: '—', r: '—', cw: '—', t: '—' }]).map(function (c) {
-        return '<tr><td>' + clean(c.r || c.role || '') + '</td><td>' + clean(c.n || c.name || '') + '</td><td>' + clean(c.cw || c.callTime || '') + '</td><td>' + clean(c.t || c.transport || '') + '</td></tr>';
+      var list = (typeof loadCast === 'function' ? loadCast() : []) || [];
+      var sc = AH.CallSheetStudio.splitCastCrew(list);
+      var cc = V('cs-castcall') || V('cs-crewcall');
+      var castRows = (sc.cast.length ? sc.cast : [{ n: '—', r: '—' }]).map(function (c) {
+        return '<tr><td>' + clean(c.role || c.r || '') + '</td><td>' + clean(c.name || c.n || '') + '</td><td>' + clean(c.cw || c.callTime || cc) + '</td><td>' + clean(c.t || c.transport || '—') + '</td></tr>';
       }).join('');
-      var crewRows = (cast.length ? cast : [{ n: '—', r: '—', cw: '—', t: '—' }]).map(function (c) {
-        return '<tr><td>' + clean(c.dept || 'DEPT') + '</td><td>' + clean(c.role || '') + '</td><td>' + clean(c.name || '') + '</td><td>' + clean(c.phone || '') + '</td></tr>';
+      var crewRows = (sc.crew.length ? sc.crew : [{ n: '—', r: '—', dept: '—' }]).map(function (c) {
+        return '<tr><td>' + clean(c.dept || 'DEPT') + '</td><td>' + clean(c.role || c.r || '') + '</td><td>' + clean(c.name || c.n || '') + '</td><td>' + clean(c.phone || c.p || '—') + '</td></tr>';
       }).join('');
-      var sceneBlock = (gv('cs-scenes') || '').trim().replace(/\n/g, '<br/>');
-      var body = PDF.header('Call Sheet', 'Day ' + gv('cs-day') + ' · ' + prod.title) +
-        PDF.section('Schedule', '<div class="pdf-grid2">' +
-          PDF.field('Date', gv('cs-date')) +
-          PDF.field('General crew call', gv('cs-crewcall')) +
-          PDF.field('Shooting call', gv('cs-shoot')) +
-          PDF.field('Split call', gv('cs-split') || '—') +
-          PDF.field('Breakfast', gv('cs-bl')) +
+      var notice = V('cs-production-notice');
+      var sceneBlock = (V('cs-scenes') || '').replace(/\n/g, '<br/>');
+      var body = PDF.header('Call Sheet', 'Day ' + (V('cs-day') || '1') + ' · ' + (prod.title || 'Untitled')) +
+        (notice ? PDF.section('Production notice', '<div class="pdf-p" style="font-weight:700;border-left:4px solid #22d3ee;padding-left:10px;">' + clean(notice) + '</div>') : '') +
+        (V('cs-banner-bar') ? PDF.section('Banner', '<div class="pdf-p" style="font-size:10px;opacity:0.85;">' + clean(V('cs-banner-bar')) + '</div>') : '') +
+        PDF.section('Production contacts', '<div class="pdf-grid2">' +
+          PDF.field('UPM', V('cs-upm')) +
+          PDF.field('Line producer', V('cs-line-producer')) +
+          PDF.field('1st AD', V('cs-ad')) +
+          PDF.field('Director', V('cs-director')) +
+          PDF.field('Office', V('cs-office-phone')) +
+          PDF.field('Dispatch', V('cs-dispatch-phone')) +
+          PDF.field('Radio CH', V('cs-radio-ch')) +
+          PDF.field('Unit publicist / media', V('cs-unit-publicist')) +
         '</div>') +
-        PDF.section('Location', '<div class="pdf-grid2">' +
-          PDF.field('Primary', gv('cs-loc')) +
-          PDF.field('Address / pin', gv('cs-loc-addr')) +
-          PDF.field('Parking / base', gv('cs-parking')) +
-          PDF.field('Weather / daylight', gv('cs-weather')) +
-          PDF.field('Nearest hospital', gv('cs-nearest')) +
+        PDF.section('Calls & meals', '<div class="pdf-grid2">' +
+          PDF.field('Date', V('cs-date')) +
+          PDF.field('Crew call', V('cs-crewcall')) +
+          PDF.field('Cast call', V('cs-castcall')) +
+          PDF.field('Shooting call', V('cs-shoot')) +
+          PDF.field('Split', V('cs-split') || '—') +
+          PDF.field('Lunch out → in', V('cs-lunch-out') + ' → ' + V('cs-lunch-in')) +
+          PDF.field('Meal / penalty note', V('cs-meal-wrap') || '—') +
+          PDF.field('First shot', V('cs-first-shot')) +
+          PDF.field('Est. wrap', V('cs-est-wrap')) +
+        '</div>') +
+        (V('cs-advance') ? PDF.section('Advance / tomorrow', '<div class="pdf-p">' + clean(V('cs-advance')) + '</div>') : '') +
+        PDF.section('Location & logistics', '<div class="pdf-grid2">' +
+          PDF.field('Set / stage', V('cs-loc')) +
+          PDF.field('INT / EXT', V('cs-int-ext')) +
+          PDF.field('Address / gate', V('cs-loc-addr')) +
+          PDF.field('Maps', V('cs-maps-link')) +
+          PDF.field('Parking', V('cs-parking')) +
+          PDF.field('Base camp', V('cs-base-camp')) +
+          PDF.field('Holding', V('cs-holding')) +
+          PDF.field('Wi-Fi / guests', V('cs-wifi-guest')) +
+          PDF.field('Breakfast / catering', V('cs-bl')) +
+          PDF.field('Weather / light', V('cs-weather')) +
         '</div>') +
         (sceneBlock ? PDF.section('Scene schedule', '<div class="pdf-p">' + sceneBlock + '</div>') : '') +
-        (gv('cs-advance') ? PDF.section('Advance schedule', '<div class="pdf-p">' + clean(gv('cs-advance')) + '</div>') : '') +
-        PDF.section('Cast', '<table class="pdf-table"><thead><tr><th>Role</th><th>Name</th><th>Call time</th><th>Transport</th></tr></thead><tbody>' + castRows + '</tbody></table>') +
-        PDF.section('Key crew', '<table class="pdf-table"><thead><tr><th>Dept</th><th>Role</th><th>Name</th><th>Phone</th></tr></thead><tbody>' + crewRows + '</tbody></table>') +
-        PDF.section('Safety + notes', '<div class="pdf-p">' + clean(gv('cs-notes') || 'Maintain social distancing during rehearsals. Hydrate frequently.') + '</div>') +
+        PDF.section('Cast (principals / featured)', '<table class="pdf-table"><thead><tr><th>Role</th><th>Name</th><th>Call</th><th>Pickup / notes</th></tr></thead><tbody>' + castRows + '</tbody></table>') +
+        PDF.section('Department heads & key crew', '<table class="pdf-table"><thead><tr><th>Dept</th><th>Role</th><th>Name</th><th>Phone</th></tr></thead><tbody>' + crewRows + '</tbody></table>') +
+        PDF.section('Emergency & safety', '<div class="pdf-grid2">' +
+          PDF.field('Hospital / ER', V('cs-nearest-hosp')) +
+          PDF.field('Fire', V('cs-nearest-fire')) +
+          PDF.field('Police', V('cs-police-nonemergency')) +
+          PDF.field('Set medic', V('cs-set-medic')) +
+          PDF.field('Poison control', V('cs-poison-control')) +
+        '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;">' + clean(V('cs-safety-directive') || '—') + '</div>') +
+        PDF.section('Special instructions', '<div class="pdf-p">' + clean(V('cs-notes') || '—') + '</div>') +
         PDF.footer();
-      PDF.openDoc(body, 'Call_Sheet_' + slugify(prodTitle()) + '_D' + gv('cs-day'));
+      PDF.openDoc(body, 'Call_Sheet_' + slugify(prodTitle()) + '_D' + (V('cs-day') || '1'));
       AH.Modal.close();
-      AH.Docs._log('Call Sheet · D' + gv('cs-day'));
-    });
+      AH.Docs._log('Call Sheet · D' + (V('cs-day') || '1'), { payload: o, templateId: 'callSheet' });
+    },
+    open: function () {
+      AH.Docs._lastTemplateId = 'callSheet';
+      AH.Modal.open('Call sheet studio · ' + clean(prodTitle()), AH.CallSheetStudio.buildHTML(), {
+        size: 'xl',
+        modalId: 'modal-cs-studio',
+        footer:
+          '<button type="button" class="btn btn--ghost" onclick="AH.Modal.close()">Cancel</button>' +
+          '<button type="button" class="btn btn--ghost" onclick="AH.CallSheetStudio.saveDraft();toast(\'Draft saved\')">Save draft</button>' +
+          '<button type="button" class="btn btn--primary" id="doc-cs-gen-btn">Generate PDF ↗</button>',
+        onMount: function () {
+          AH.CallSheetStudio.wire();
+          var prod = getActiveProd();
+          var today = new Date().toISOString().slice(0, 10);
+          var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+          var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+          var L0 = locs[0] || {};
+          var sceneTxt = scenes.map(function (s) { return (s.n || '') + '\t' + (s.title || '') + (s.loc ? '\t@ ' + s.loc : ''); }).join('\n');
+          function setIf(id, v) { var e = $('#' + id); if (e && !e.value && v) e.value = v; }
+          setIf('cs-date', today);
+          setIf('cs-day', '1');
+          setIf('cs-crewcall', '07:00');
+          setIf('cs-castcall', '07:30');
+          setIf('cs-shoot', '08:00');
+          setIf('cs-scenes', sceneTxt);
+          setIf('cs-loc', [L0.name || L0.n, L0.intExt].filter(Boolean).join(' · '));
+          setIf('cs-loc-addr', L0.address || L0.addr || '');
+          setIf('cs-maps-link', L0.maps || '');
+          setIf('cs-director', prod.director || '');
+          var g = $('#doc-cs-gen-btn');
+          if (g) g.onclick = function () { try { AH.CallSheetStudio.generatePDF(); } catch (e) { toast('PDF build failed · ' + (e && e.message), 'error'); } };
+          AH.CallSheetStudio.switchTab(0);
+        }
+      });
+    }
   };
+  AH.DocsUI.openCallSheetStudio = function () { AH.CallSheetStudio.open(); };
+  AH.Docs._gens.callSheet = function () { AH.DocsUI.openCallSheetStudio(); };
 
-  // ───────── 4. DAILY REPORT ─────────
+  // ───────── 4. DAILY REPORT · comprehensive wrap log ─────────
   AH.Docs._gens.dailyReport = function () {
     fieldModal('Daily Production Report', [
+      { group: 'Header' },
       { id: 'dpr-date',       label: 'Date', type: 'date' },
       { id: 'dpr-day',        label: 'Day #', def: '1' },
-      { id: 'dpr-call',       label: 'Call', type: 'time', def: '08:00' },
-      { id: 'dpr-wrap',       label: 'Wrap', type: 'time', def: '19:30' },
-      { id: 'dpr-scenes',     label: 'Scenes shot', full: true, def: '1, 2A, 3' },
-      { id: 'dpr-pages',      label: 'Pages shot', def: '4 6/8' },
-      { id: 'dpr-setups',     label: 'Setups', def: '18' },
+      { id: 'dpr-call',       label: 'General crew call', type: 'time', def: '07:00' },
+      { id: 'dpr-first-shot', label: 'First shot', type: 'time', def: '09:00' },
+      { id: 'dpr-lunch-out',  label: 'Lunch out', type: 'time', def: '12:30' },
+      { id: 'dpr-lunch-in',   label: 'Lunch in', type: 'time', def: '13:30' },
+      { id: 'dpr-wrap',       label: 'Est. wrap', type: 'time', def: '19:30' },
+      { id: 'dpr-meal-penalty', label: 'Meal penalty / NDB note', full: true, def: '' },
+      { group: 'Leadership on set' },
+      { id: 'dpr-director',   label: 'Director', full: true, def: '', pull: 'director' },
+      { id: 'dpr-ad',         label: '1st AD', full: true, def: '', pull: 'firstAD' },
+      { id: 'dpr-producer-visiting', label: 'Producer / exec visiting', full: true, def: '' },
+      { id: 'dpr-prod-office', label: 'Production office contact', full: true, def: '', pull: 'company' },
+      { group: 'Camera · sound · lab' },
+      { id: 'dpr-pages',      label: 'Pages shot (8ths)', def: '4 6/8' },
+      { id: 'dpr-pages-planned', label: 'Pages scheduled', def: '5' },
+      { id: 'dpr-setups',     label: 'Setups / cam rolls', def: '18' },
       { id: 'dpr-footage',    label: 'Footage ratio', def: '6:1' },
-      { id: 'dpr-issues',     label: 'Issues / delays', type: 'textarea', full: true, rows: 3 },
-      { id: 'dpr-nextday',    label: 'Next-day pickups', type: 'textarea', full: true, rows: 3 }
+      { id: 'dpr-media-note', label: 'Media / drives / sound report ref', type: 'textarea', full: true, rows: 2 },
+      { id: 'dpr-lab-note',   label: 'Lab / dailies instructions', type: 'textarea', full: true, rows: 2 },
+      { group: 'Scenes & coverage' },
+      { id: 'dpr-scenes',     label: 'Scenes completed / partial', full: true, def: '' },
+      { id: 'dpr-coverage',   label: 'Coverage notes (sizes, alt takes)', type: 'textarea', full: true, rows: 3 },
+      { id: 'dpr-stunts-vfx', label: 'Stunts / VFX / special equipment', type: 'textarea', full: true, rows: 2 },
+      { group: 'Locations & travel' },
+      { id: 'dpr-location-primary', label: 'Primary location today', full: true, def: '' },
+      { id: 'dpr-company-move', label: 'Company move / parking issues', type: 'textarea', full: true, rows: 2 },
+      { group: 'Safety · talent · issues' },
+      { id: 'dpr-safety',     label: 'Safety / medic / near-miss', type: 'textarea', full: true, rows: 3 },
+      { id: 'dpr-talent-ot',  label: 'Talent hours / minors / forced call', type: 'textarea', full: true, rows: 2 },
+      { id: 'dpr-issues',     label: 'Delays / loss light / weather holds', type: 'textarea', full: true, rows: 3 },
+      { id: 'dpr-equipment',  label: 'Equipment damage / loss', type: 'textarea', full: true, rows: 2 },
+      { group: 'Wrap forward' },
+      { id: 'dpr-nextday',    label: 'Next-day pickups / flags', type: 'textarea', full: true, rows: 3 },
+      { id: 'dpr-editor-note', label: 'Notes for editorial / post', type: 'textarea', full: true, rows: 2 }
     ], function () {
       var body = PDF.header('Daily Production Report', 'Day ' + gv('dpr-day') + ' · ' + prodTitle()) +
-        PDF.section('Summary', '<div class="pdf-grid2">' +
+        PDF.section('Times & meals', '<div class="pdf-grid2">' +
           PDF.field('Date', gv('dpr-date')) +
-          PDF.field('Call → Wrap', gv('dpr-call') + ' → ' + gv('dpr-wrap')) +
-          PDF.field('Scenes shot', gv('dpr-scenes')) +
-          PDF.field('Pages', gv('dpr-pages')) +
-          PDF.field('Setups', gv('dpr-setups')) +
-          PDF.field('Footage ratio', gv('dpr-footage')) +
+          PDF.field('Crew call → wrap', gv('dpr-call') + ' → ' + gv('dpr-wrap')) +
+          PDF.field('First shot', gv('dpr-first-shot')) +
+          PDF.field('Lunch window', gv('dpr-lunch-out') + ' – ' + gv('dpr-lunch-in')) +
+          PDF.field('Meal / NDB', gv('dpr-meal-penalty') || '—') +
         '</div>') +
-        PDF.section('Issues / delays', '<div class="pdf-p">' + clean(gv('dpr-issues') || '—') + '</div>') +
-        PDF.section('Next-day pickups', '<div class="pdf-p">' + clean(gv('dpr-nextday') || '—') + '</div>') +
+        PDF.section('Leadership', '<div class="pdf-grid2">' +
+          PDF.field('Director', gv('dpr-director')) +
+          PDF.field('1st AD', gv('dpr-ad')) +
+          PDF.field('Producer / exec', gv('dpr-producer-visiting')) +
+          PDF.field('Prod. office', gv('dpr-prod-office')) +
+        '</div>') +
+        PDF.section('Camera · sound · lab', '<div class="pdf-grid2">' +
+          PDF.field('Pages shot', gv('dpr-pages')) +
+          PDF.field('Pages sched.', gv('dpr-pages-planned')) +
+          PDF.field('Setups / rolls', gv('dpr-setups')) +
+          PDF.field('Footage ratio', gv('dpr-footage')) +
+        '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Media / drives</strong><br/>' + clean(gv('dpr-media-note') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Lab / dailies</strong><br/>' + clean(gv('dpr-lab-note') || '—') + '</div>') +
+        PDF.section('Scenes & coverage', '<div class="pdf-p"><strong>Scenes</strong><br/>' + clean(gv('dpr-scenes') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Coverage</strong><br/>' + clean(gv('dpr-coverage') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Stunts / VFX / specials</strong><br/>' + clean(gv('dpr-stunts-vfx') || '—') + '</div>') +
+        PDF.section('Locations & travel', '<div class="pdf-grid2">' +
+          PDF.field('Primary loc', gv('dpr-location-primary')) +
+        '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;">' + clean(gv('dpr-company-move') || '—') + '</div>') +
+        PDF.section('Safety · talent · issues', '<div class="pdf-p"><strong>Safety / medic</strong><br/>' + clean(gv('dpr-safety') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Talent / minors / OT</strong><br/>' + clean(gv('dpr-talent-ot') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Delays</strong><br/>' + clean(gv('dpr-issues') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Equipment</strong><br/>' + clean(gv('dpr-equipment') || '—') + '</div>') +
+        PDF.section('Next day & post', '<div class="pdf-p"><strong>Pickups / flags</strong><br/>' + clean(gv('dpr-nextday') || '—') + '</div>' +
+        '<div class="pdf-p" style="margin-top:8px;"><strong>Editorial</strong><br/>' + clean(gv('dpr-editor-note') || '—') + '</div>') +
         PDF.footer();
       PDF.openDoc(body, 'Daily_Report_D' + gv('dpr-day') + '_' + slugify(prodTitle()));
       AH.Modal.close();
@@ -11886,7 +12313,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
   // ───────── 5. CAST & CREW LIST ─────────
   AH.Docs._gens.castAndCrew = function () {
-    var cast = AH.Storage.local.get('ah_cast_' + STATE.activeProdId, []);
+    var cast = (typeof loadCast === 'function' ? loadCast() : []) || [];
     var rows = (cast.length ? cast : [{ n: '—', r: '—', d: '—' }]).map(function (c) {
       return '<tr><td>' + clean(c.r || c.role || '') + '</td><td>' + clean(c.n || c.name || '') + '</td><td>' + clean(c.d || c.dept || '') + '</td><td>' + clean(c.p || c.phone || '—') + '</td><td>' + clean(c.e || c.email || '—') + '</td></tr>';
     }).join('');
