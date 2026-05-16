@@ -2358,8 +2358,41 @@ html[data-theme="light"] .vault-row { background: #fff; }
   background: var(--glass-1);
 }
 .docs-surface #docs-hub-body {
-  margin: 10px 0 12px;
+  margin: 0;
   padding: 4px 2px 2px;
+}
+.docs-surface--cockpit .docs-command-card {
+  margin-bottom: 10px;
+}
+.docs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(360px, 34vw);
+  gap: 14px;
+  align-items: start;
+}
+.docs-split__main {
+  min-width: 0;
+  border-radius: calc(var(--r-lg) - 2px);
+  padding: 2px 0 8px;
+}
+.docs-split__aside {
+  min-width: 0;
+}
+.docs-vault-card--sticky {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  margin-top: 0 !important;
+}
+@media (max-width: 1100px) {
+  .docs-split {
+    grid-template-columns: 1fr;
+  }
+  .docs-vault-card--sticky {
+    position: static;
+    max-height: none;
+  }
 }
 .doc-hub-animate .doc-hub-section {
   animation: docsHubFade 0.55s var(--ease-out) both;
@@ -2381,7 +2414,35 @@ html[data-theme="light"] .vault-row { background: #fff; }
   box-shadow: 0 28px 72px rgba(0,0,0,0.42);
   border-color: rgba(23,255,197,0.28);
 }
-.doc-workflow { transition: gap 0.25s var(--ease-out); }
+.docs-cockpit-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-bottom: 14px;
+}
+.docs-cockpit-hd__title { margin-bottom: 4px; font-size: clamp(1.15rem, 2.2vw, 1.45rem); letter-spacing: -0.02em; }
+.docs-cockpit-hd__prod { text-align: right; min-width: 140px; }
+.docs-cockpit-hd__prod-name {
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  font-weight: 800;
+  color: var(--mint);
+  line-height: 1.1;
+}
+.doc-workflow--cockpit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .doc-workflow--cockpit { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .doc-workflow--cockpit { grid-template-columns: 1fr; }
+}
+
 .doc-workflow__step {
   transition: transform 0.28s var(--ease-out), border-color 0.28s, background 0.28s;
 }
@@ -2400,48 +2461,313 @@ html[data-theme="light"] .vault-row { background: #fff; }
   .docs-surface, .doc-hub-animate .doc-hub-section, .doc-card, .doc-workflow__step { animation: none !important; transition: none !important; }
 }
 
-/* Call sheet studio · tabbed wizard */
-.doc-cs-studio { font-size: 13px; color: var(--fg-80); }
-.doc-cs-studio__lead {
-  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--mint); margin-bottom: 10px; line-height: 1.5;
+/* Call sheet pro · rail + dense work surface */
+.cs2-shell {
+  --cs2-rail-w: 112px;
+  font-size: 13px;
+  color: var(--fg-80);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: min(72vh, 640px);
 }
-.doc-cs-studio__tabs {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--edge);
+.cs2-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 8px;
 }
-.doc-cs-tab {
-  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--edge);
-  background: var(--glass-1); color: var(--fg-60); cursor: pointer;
-  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+.cs2-topbar__title { min-width: 0; }
+.cs2-kicker {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 4px;
 }
-.doc-cs-tab:hover { border-color: rgba(23,255,197,0.4); color: var(--mint); }
-.doc-cs-tab.is-active {
-  background: rgba(23,255,197,0.12); border-color: var(--mint); color: var(--mint);
-  box-shadow: 0 0 0 1px rgba(23,255,197,0.15);
+.cs2-title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--fg-90);
+  line-height: 1.15;
 }
-.doc-cs-pane { display: none; max-height: min(58vh, 560px); overflow-y: auto; padding-right: 4px; }
-.doc-cs-pane.is-active { display: block; animation: docsPaneIn 0.35s var(--ease-out) both; }
-@keyframes docsPaneIn {
-  from { opacity: 0; transform: translateX(8px); }
+.cs2-seg {
+  display: inline-flex;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+  background: var(--glass-1);
+}
+.cs2-seg__opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-55);
+  cursor: pointer;
+  user-select: none;
+}
+.cs2-seg__opt input { accent-color: var(--mint); }
+.cs2-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cs2-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass-2);
+  color: var(--aqua);
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, transform 0.12s;
+}
+.cs2-btn:hover { border-color: var(--mint); color: var(--mint); transform: translateY(-1px); }
+.cs2-btn--ghost { background: transparent; color: var(--fg-65); }
+.cs2-select {
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--glass-1);
+  color: var(--fg-80);
+  font-size: 11px;
+  padding: 6px 10px;
+  min-width: 120px;
+}
+.cs2-hint {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-45);
+  margin-bottom: 8px;
+}
+.cs2-body {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+.cs2-rail {
+  flex: 0 0 var(--cs2-rail-w);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 4px 4px 0;
+  border-right: 1px solid var(--edge);
+}
+.cs2-rail__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 8px 8px 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-55);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
+}
+.cs2-rail__btn:hover { background: var(--glass-1); color: var(--mint); border-color: var(--edge); }
+.cs2-rail__btn.is-active {
+  background: rgba(23,255,197,0.1);
+  border-color: rgba(23,255,197,0.35);
+  color: var(--mint);
+  box-shadow: 0 0 0 1px rgba(23,255,197,0.08);
+}
+.cs2-rail__n {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+.cs2-rail__t {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cs2-work {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: min(62vh, 600px);
+  padding-right: 6px;
+  scroll-behavior: smooth;
+}
+.cs2-step { animation: cs2StepIn 0.28s var(--ease-out) both; }
+@keyframes cs2StepIn {
+  from { opacity: 0; transform: translateX(6px); }
   to { opacity: 1; transform: translateX(0); }
 }
-.doc-cs-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
-@media (max-width: 720px) { .doc-cs-grid2 { grid-template-columns: 1fr; } }
-.doc-cs-actions {
-  display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px;
+.cs2-sec {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  margin: 14px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(34,211,238,0.2);
 }
-.doc-cs-actions button {
-  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--edge);
-  background: var(--glass-2); color: var(--aqua); font-size: 11px; font-weight: 700;
-  cursor: pointer; font-family: var(--f-mono); letter-spacing: 0.06em;
+.cs2-step[data-cs2-step="0"] .cs2-sec:first-child { margin-top: 0; }
+.cs2-grid { display: grid; gap: 10px 12px; margin-bottom: 10px; }
+.cs2-grid--2 { grid-template-columns: 1fr 1fr; }
+.cs2-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.cs2-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.cs2-grid--5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1100px) {
+  .cs2-grid--4, .cs2-grid--5 { grid-template-columns: 1fr 1fr; }
+  .cs2-grid--3 { grid-template-columns: 1fr 1fr; }
 }
-.doc-cs-actions button:hover { border-color: var(--mint); color: var(--mint); }
-.doc-cs-review {
-  font-family: var(--f-mono); font-size: 11px; line-height: 1.65; color: var(--fg-70);
-  white-space: pre-wrap; background: var(--glass-1); border: 1px solid var(--edge);
-  border-radius: 12px; padding: 12px 14px; min-height: 120px;
+@media (max-width: 720px) {
+  .cs2-body { flex-direction: column; }
+  .cs2-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 8px;
+  }
+  .cs2-rail__btn { flex: 1 1 auto; min-width: 72px; }
+  .cs2-grid--2, .cs2-grid--3, .cs2-grid--4, .cs2-grid--5 { grid-template-columns: 1fr; }
+}
+.cs2-field label {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-45);
+  margin-bottom: 4px;
+}
+.cs2-inp, .cs2-ta {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--glass-1);
+  color: var(--fg-90);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cs2-inp:focus, .cs2-ta:focus {
+  outline: none;
+  border-color: rgba(23,255,197,0.45);
+  box-shadow: 0 0 0 2px rgba(23,255,197,0.12);
+}
+.cs2-field--full { grid-column: 1 / -1; }
+.cs2-thumb {
+  margin-top: 8px;
+  max-width: 100%;
+  max-height: 100px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  display: none;
+}
+.cs2-logo-pos { margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--fg-65); }
+.cs2-tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.15);
+  margin-bottom: 10px;
+}
+.cs2-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  min-width: 720px;
+}
+.cs2-table th {
+  text-align: left;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-45);
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--glass-2);
+  white-space: nowrap;
+}
+.cs2-table td { padding: 4px 4px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+.cs2-cell {
+  width: 100%;
+  min-width: 56px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-85);
+  font-size: 11px;
+  padding: 5px 6px;
+}
+.cs2-cell:focus {
+  outline: none;
+  border-color: rgba(23,255,197,0.35);
+  background: rgba(23,255,197,0.06);
+}
+.cs2-td--num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--fg-40);
+  width: 28px;
+  text-align: right;
+  padding-right: 4px;
+}
+.cs2-row-x {
+  border: none;
+  background: transparent;
+  color: var(--fg-40);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.cs2-row-x:hover { color: var(--rose); background: rgba(251,113,133,0.12); }
+.cs2-rowbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.cs2-check {
+  margin: 0 0 12px 18px;
+  padding: 0;
+  color: var(--fg-65);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.cs2-review {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--fg-75);
+  white-space: pre-wrap;
+  background: var(--glass-1);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-height: 100px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs2-step { animation: none !important; }
 }
 
 .sb-root { margin-top: 4px; }
@@ -11000,20 +11326,20 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         secondary: 'PRODUCTION BRIEF',
         secondaryFn: "AH.Router.go('production-brief')"
       }) +
-      '<div class="section docs-surface doc-hub-animate">' +
-        '<div class="card docs-command-card" style="margin-bottom:12px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:14px;">' +
+      '<div class="section docs-surface docs-surface--cockpit doc-hub-animate">' +
+        '<div class="card docs-command-card docs-command-card--cockpit" style="margin-bottom:12px;">' +
+          '<div class="docs-cockpit-hd">' +
             '<div>' +
-              '<div class="section__title" style="margin-bottom:4px;">Document command</div>' +
-              '<div class="section__sub">Generate · sign · archive — bi-directionally synced with cast, locations, schedule &amp; risk.</div>' +
+              '<div class="section__title docs-cockpit-hd__title">Document cockpit</div>' +
+              '<div class="section__sub">Packs, templates, and vault — tuned for fast passes with dense context on desktop.</div>' +
             '</div>' +
-            '<div style="text-align:right;">' +
-              '<div style="font-family:var(--f-display);font-size:22px;color:var(--mint);line-height:1;">' + clean(prod.title || 'Untitled') + '</div>' +
+            '<div class="docs-cockpit-hd__prod">' +
+              '<div class="docs-cockpit-hd__prod-name">' + clean(prod.title || 'Untitled') + '</div>' +
               '<div class="section__sub">Active production</div>' +
             '</div>' +
           '</div>' +
           // Workflow bar
-          '<div class="doc-workflow">' +
+          '<div class="doc-workflow doc-workflow--cockpit">' +
             '<div class="doc-workflow__step' + (step1Done ? ' is-done' : '') + '" id="docs-wf-step-1">' +
               '<div class="doc-workflow__num">' + (step1Done ? '✓' : '1') + '</div>' +
               '<div class="doc-workflow__body"><div class="doc-workflow__title">Setup production</div><div class="doc-workflow__sub">' + (step1Done ? clean((prod.title || 'Untitled').slice(0,22)) + ' · ' + castArr.length + ' people · ' + sceneArr.length + ' scenes' : 'Name, dates, crew entered') + '</div></div>' +
@@ -11067,10 +11393,12 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           '</div>' +
           '<div class="docs-chip-row" id="docs-hub-filters">' + chips + '</div>' +
         '</div>' +
-        // Template grid (rich)
+        '<div class="docs-split">' +
+        '<div class="docs-split__main">' +
         '<div id="docs-hub-body">' + sectionsHTML + '</div>' +
-        // Vault
-        '<div class="card docs-vault-card" style="margin-top:14px;">' +
+        '</div>' +
+        '<aside class="docs-split__aside">' +
+        '<div class="card docs-vault-card docs-vault-card--sticky">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px;">' +
             '<div>' +
               '<div class="section__title" style="margin-bottom:4px;">Document vault · <span id="docs-vault-count">' + vaultList.length + '</span></div>' +
@@ -11083,6 +11411,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           '</div>' +
           '<div class="docs-chip-row" id="docs-hub-status">' + statusChips + '</div>' +
           '<div id="docs-vault-body">' + vaultHTML + '</div>' +
+        '</div>' +
+        '</aside>' +
         '</div>' +
       '</div>'
     );
@@ -11915,70 +12245,535 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     AH.Docs._log('Shooting Schedule');
   };
 
-  // ───────── 3. CALL SHEET · studio (tabs + deep fields + live slate mesh) ─
-  AH.CallSheetStudio = {
-    storageKey: function () { return 'ah_cs_studio_' + STATE.activeProdId; },
-    capture: function () {
-      var root = $('#sh-modal-body');
-      var out = {};
-      if (!root) return out;
-      $$('[id^="cs-"]', root).forEach(function (el) {
-        if (!el.id) return;
-        if (el.type === 'checkbox') out[el.id] = !!el.checked;
-        else out[el.id] = el.value;
+  // ───────── 3. CALL SHEET PRO · rail UX + V1 depth + picture/official ─
+  // ───────── 3. CALL SHEET PRO · rail UX + V1 field depth + picture/official ─
+  AH.CallSheetPro = (function () {
+    var KEY = function () { return 'ah_cs2_' + STATE.activeProdId; };
+    var SNAPK = function () { return 'ah_cs2_snaps_' + STATE.activeProdId; };
+    var step = 0;
+    var persistT = null;
+
+    function z(v) { return v == null ? '' : String(v); }
+    function esc(s) { return clean(s == null ? '' : String(s)); }
+
+    function defaultState() {
+      return {
+        mode: 'official',
+        production: '', codeName: '', dayNum: '1', totalDays: '', date: '', movie2Day: '', scriptVersion: '', survey: '',
+        generalCall: '07:00', crewCall: '07:00', shootingCall: '08:00', estWrap: '19:00', castCall: '', splitCall: '', firstShot: '', mealWrap: '', advanceSchedule: '',
+        hotelLeave: '', hotel: '', breakfast: '', lunch: '',
+        lunchOut: '12:30', lunchIn: '13:30',
+        directors: '', producers: '', execProducers: '', ad: '', lineProducer: '', assocProducer: '', writers: '', upm: '',
+        locName: '', locAddr: '', intExtLoc: '', mapsLink: '', baseCamp: '', holding: '', wifiGuest: '',
+        weatherHigh: '', weatherLow: '', sunrise: '', sunset: '', weatherNotes: '',
+        hospital: '', emergency: '', nearestFire: '', policeNonEmerg: '', setMedic: '', poisonControl: '', safetyDirective: '',
+        officePhone: '', dispatchPhone: '', radioCh: '', unitPublicist: '',
+        mandatory: '', banner: '', dailyNotice: '', notes: '', props: '', spfx: '', electric: '',
+        standins: '', standinsTime: '', atmosphere: '',
+        parkingAddr: '', parkingContact: '', parkingCrew: '', parkingCast: '', parkingNotes: '',
+        logo: '', logoPos: 'left', parkingPhoto: '',
+        cast: [], crew: [], scenes: []
+      };
+    }
+
+    function loadState() {
+      var s = AH.Storage.local.get(KEY(), null);
+      if (!s || typeof s !== 'object') return defaultState();
+      var d = defaultState();
+      Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; });
+      if (!Array.isArray(d.cast)) d.cast = [];
+      if (!Array.isArray(d.crew)) d.crew = [];
+      if (!Array.isArray(d.scenes)) d.scenes = [];
+      return d;
+    }
+
+    function saveState(S) {
+      AH.Storage.local.set(KEY(), S);
+      var el = $('#cs2-persist-hint');
+      if (el) el.textContent = 'Synced · ' + new Date().toLocaleTimeString();
+    }
+
+    function debPersist(S) {
+      if (persistT) clearTimeout(persistT);
+      persistT = setTimeout(function () { saveState(S); }, 320);
+    }
+
+    function mergeLegacyFlat(o) {
+      if (!o || typeof o !== 'object') return;
+      var S = AH.CallSheetPro._S;
+      var m = [
+        ['cs-date', 'date'], ['cs-day', 'dayNum'], ['cs-production-notice', 'mandatory'], ['cs-banner-bar', 'banner'],
+        ['cs-upm', 'upm'], ['cs-line-producer', 'lineProducer'], ['cs-ad', 'ad'], ['cs-director', 'directors'],
+        ['cs-office-phone', 'officePhone'], ['cs-dispatch-phone', 'dispatchPhone'], ['cs-radio-ch', 'radioCh'],
+        ['cs-unit-publicist', 'unitPublicist'], ['cs-crewcall', 'crewCall'], ['cs-castcall', 'castCall'], ['cs-shoot', 'shootingCall'],
+        ['cs-split', 'splitCall'], ['cs-lunch-out', 'lunchOut'], ['cs-lunch-in', 'lunchIn'], ['cs-meal-wrap', 'mealWrap'],
+        ['cs-first-shot', 'firstShot'], ['cs-est-wrap', 'estWrap'], ['cs-advance', 'advanceSchedule'],
+        ['cs-loc', 'locName'], ['cs-int-ext', 'intExtLoc'], ['cs-loc-addr', 'locAddr'], ['cs-maps-link', 'mapsLink'],
+        ['cs-parking', 'parkingAddr'], ['cs-base-camp', 'baseCamp'], ['cs-holding', 'holding'], ['cs-wifi-guest', 'wifiGuest'],
+        ['cs-bl', 'breakfast'], ['cs-weather', 'weatherNotes'], ['cs-notes', 'notes'],
+        ['cs-nearest-hosp', 'hospital'], ['cs-nearest-fire', 'nearestFire'], ['cs-police-nonemergency', 'policeNonEmerg'],
+        ['cs-set-medic', 'setMedic'], ['cs-poison-control', 'poisonControl'], ['cs-safety-directive', 'safetyDirective'],
+        ['cs-emergency', 'emergency']
+      ];
+      m.forEach(function (p) {
+        var v = o[p[0]];
+        if (v != null && String(v).trim() !== '' && p[1]) S[p[1]] = String(v);
       });
-      return out;
-    },
-    applyObject: function (root, obj) {
-      if (!root || !obj) return;
-      Object.keys(obj).forEach(function (k) {
-        if (k.indexOf('cs-') !== 0) return;
-        var el = $('#' + k, root);
-        if (!el) return;
-        var v = obj[k];
-        if (el.type === 'checkbox') el.checked = !!v;
-        else el.value = v != null ? String(v) : '';
+      if (o['cs-scenes'] != null && String(o['cs-scenes']).trim()) {
+        var lines = String(o['cs-scenes']).split(/\r?\n/).filter(Boolean);
+        var scenes = lines.map(function (line) {
+          var parts = line.split('\t');
+          return { sceneNo: z(parts[0]), intExt: 'INT', dn: 'DAY', location: z(parts[2] || ''), description: z(parts[1] || parts[0]), castIn: '', pages: '1 1/8' };
+        });
+        if (scenes.length) S.scenes = scenes;
+      }
+    }
+
+    function rowCast(r) {
+      r = r || { actor: '', character: '', status: 'SW', call: '', pu: '', onloc: '', muhair: '', rehearse: '', setready: '', remarks: '' };
+      return '<tr><td class="cs2-td--num"></td>' +
+        ['actor', 'character', 'status', 'call', 'pu', 'onloc', 'muhair', 'rehearse', 'setready', 'remarks'].map(function (k) {
+          return '<td><input class="cs2-cell" type="text" data-cast="' + k + '" value="' + esc(r[k]) + '"/></td>';
+        }).join('') +
+        '<td><button type="button" class="cs2-row-x" tabindex="-1">×</button></td></tr>';
+    }
+    function rowCrew(r) {
+      r = r || { name: '', position: '', dept: '', call: '', remarks: '' };
+      return '<tr><td class="cs2-td--num"></td>' +
+        ['name', 'position', 'dept', 'call', 'remarks'].map(function (k) {
+          return '<td><input class="cs2-cell" type="text" data-crew="' + k + '" value="' + esc(r[k]) + '"/></td>';
+        }).join('') +
+        '<td><button type="button" class="cs2-row-x" tabindex="-1">×</button></td></tr>';
+    }
+    function rowScene(r) {
+      r = r || { sceneNo: '', intExt: '', dn: 'DAY', location: '', description: '', castIn: '', pages: '' };
+      return '<tr>' +
+        ['sceneNo', 'intExt', 'dn', 'location', 'description', 'castIn', 'pages'].map(function (k) {
+          return '<td><input class="cs2-cell" type="text" data-scene="' + k + '" value="' + esc(r[k]) + '"/></td>';
+        }).join('') +
+        '<td><button type="button" class="cs2-row-x" tabindex="-1">×</button></td></tr>';
+    }
+
+    function renumberTables() {
+      $$('#cs2-cast-body tr').forEach(function (tr, i) { var n = tr.querySelector('.cs2-td--num'); if (n) n.textContent = String(i + 1); });
+      $$('#cs2-crew-body tr').forEach(function (tr, i) { var n = tr.querySelector('.cs2-td--num'); if (n) n.textContent = String(i + 1); });
+      $$('#cs2-scene-body tr').forEach(function (tr, i) { var n = tr.querySelector('.cs2-td--num'); if (n) n.textContent = String(i + 1); });
+    }
+
+    function readScalars() {
+      var S = AH.CallSheetPro._S;
+      $$('#cs2-form .cs2-scalar').forEach(function (el) {
+        var k = el.getAttribute('data-k'); if (!k) return;
+        if (el.type === 'radio') { if (el.checked && k.indexOf('mode:') === 0) S.mode = k.split(':')[1]; return; }
+        if (el.type === 'radio' && el.name === 'cs2-logo-pos' && el.checked) { S.logoPos = el.value; return; }
+        S[k] = el.value;
       });
-    },
-    splitCastCrew: function (list) {
+      if ($('#cs2-mode-picture') && $('#cs2-mode-picture').checked) S.mode = 'picture';
+      else if ($('#cs2-mode-official') && $('#cs2-mode-official').checked) S.mode = 'official';
+      var lp = document.querySelector('input[name="cs2-logo-pos"]:checked');
+      if (lp) S.logoPos = lp.value;
+    }
+
+    function readTables() {
+      var cast = [], crew = [], scenes = [];
+      $$('#cs2-cast-body tr').forEach(function (tr) {
+        var o = {};
+        tr.querySelectorAll('[data-cast]').forEach(function (inp) { o[inp.getAttribute('data-cast')] = inp.value; });
+        if (Object.values(o).some(Boolean)) cast.push(o);
+      });
+      $$('#cs2-crew-body tr').forEach(function (tr) {
+        var o = {};
+        tr.querySelectorAll('[data-crew]').forEach(function (inp) { o[inp.getAttribute('data-crew')] = inp.value; });
+        if (Object.values(o).some(Boolean)) crew.push(o);
+      });
+      $$('#cs2-scene-body tr').forEach(function (tr) {
+        var o = {};
+        tr.querySelectorAll('[data-scene]').forEach(function (inp) { o[inp.getAttribute('data-scene')] = inp.value; });
+        if (Object.values(o).some(Boolean)) scenes.push(o);
+      });
+      AH.CallSheetPro._S.cast = cast;
+      AH.CallSheetPro._S.crew = crew;
+      AH.CallSheetPro._S.scenes = scenes;
+    }
+
+    function writeScalars() {
+      var S = AH.CallSheetPro._S;
+      $$('#cs2-form .cs2-scalar').forEach(function (el) {
+        var k = el.getAttribute('data-k'); if (!k || el.type === 'radio') return;
+        el.value = z(S[k]);
+      });
+      var mp = $('#cs2-mode-picture'), mo = $('#cs2-mode-official');
+      if (mp && mo) { mp.checked = S.mode === 'picture'; mo.checked = S.mode !== 'picture'; }
+      $$('input[name="cs2-logo-pos"]').forEach(function (r) { r.checked = r.value === (S.logoPos || 'left'); });
+      $('#cs2-logo-b64').value = z(S.logo);
+      $('#cs2-park-b64').value = z(S.parkingPhoto);
+    }
+
+    function renderTablesFromState() {
+      var S = AH.CallSheetPro._S;
+      var cb = $('#cs2-cast-body'), cr = $('#cs2-crew-body'), sb = $('#cs2-scene-body');
+      if (cb) cb.innerHTML = (S.cast.length ? S.cast : [{}]).map(rowCast).join('');
+      if (cr) cr.innerHTML = (S.crew.length ? S.crew : [{}]).map(rowCrew).join('');
+      if (sb) sb.innerHTML = (S.scenes.length ? S.scenes : [{}]).map(rowScene).join('');
+      renumberTables();
+    }
+
+    function snapshot() {
+      readScalars(); readTables();
+      return JSON.parse(JSON.stringify(AH.CallSheetPro._S));
+    }
+
+    function persistFromDom() {
+      readScalars(); readTables();
+      debPersist(AH.CallSheetPro._S);
+    }
+
+    function setStep(i) {
+      step = Math.max(0, Math.min(7, i));
+      $$('.cs2-rail__btn').forEach(function (b, j) { b.classList.toggle('is-active', j === step); });
+      $$('.cs2-step').forEach(function (p, j) { p.style.display = j === step ? 'block' : 'none'; });
+      var pr = $('#cs2-step-label');
+      if (pr) pr.textContent = ['Identity', 'Call times', 'Key personnel', 'Location & assets', 'Notices & requirements', 'Cast / crew grids', 'Scene grid', 'Review & PDF'][step];
+    }
+
+    function importSlate() {
+      var S = AH.CallSheetPro._S;
+      var prod = getActiveProd();
+      S.production = S.production || prod.title || '';
+      S.directors = S.directors || z(prod.director);
+      var list = (typeof loadCast === 'function' ? loadCast() : []) || [];
       var cast = [], crew = [];
-      (list || []).forEach(function (p) {
+      list.forEach(function (p) {
         var r = ((p.role || '') + ' ' + (Array.isArray(p.tags) ? p.tags.join(' ') : '')).toUpperCase();
-        if (/ACTOR|TALENT|BACKGROUND|ATMO|PRINCIPAL|FEATURED/.test(r)) cast.push(p);
-        else crew.push(p);
+        if (/ACTOR|TALENT|BACKGROUND|ATMO|PRINCIPAL|FEATURED/.test(r)) {
+          cast.push({ actor: p.name || p.n || '', character: p.role || '', status: 'SW', call: S.crewCall || '07:00', pu: '', onloc: '', muhair: '', rehearse: '', setready: '', remarks: '' });
+        } else {
+          crew.push({ name: p.name || p.n || '', position: p.role || '', dept: p.dept || '', call: S.crewCall || '07:00', remarks: '' });
+        }
       });
-      if (!cast.length && (list || []).length) cast = list.slice();
-      if (!crew.length && (list || []).length) crew = list.slice();
-      return { cast: cast, crew: crew };
-    },
-    importStripboard: function () {
-      var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
-      var ta = $('#cs-scenes');
-      if (!ta) return;
-      var lines = scenes.map(function (s) {
-        return (s.n || '') + '\t' + (s.title || '') + (s.loc ? '\t@ ' + s.loc : '') + (s.day ? '\tDay ' + s.day : '');
-      });
-      ta.value = lines.join('\n');
-      toast('Stripboard · imported ' + scenes.length + ' scene rows');
-    },
-    importScriptScenes: function () {
-      var L = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
-      var ta = $('#cs-scenes');
-      if (!ta) return;
-      var lines = L.filter(function (l) { return l.t === 'scene'; }).map(function (l, i) { return 'S' + (i + 1) + '\t' + (l.x || ''); });
-      ta.value = lines.join('\n');
-      toast('Script · imported ' + lines.length + ' scene headings');
-    },
-    importLocations: function () {
+      if (cast.length) S.cast = cast;
+      if (crew.length) S.crew = crew;
       var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
       var L0 = locs[0] || {};
-      var a = $('#cs-loc'), b = $('#cs-loc-addr'), c = $('#cs-maps-link');
-      if (a && (L0.name || L0.n)) a.value = (L0.name || L0.n) + (L0.intExt ? ' · ' + L0.intExt : '');
-      if (b && (L0.address || L0.addr)) b.value = L0.address || L0.addr || '';
-      if (c && L0.maps) c.value = L0.maps;
-      toast('Locations · applied primary + address');
-    },
-    importKeyContacts: function () {
+      if (!S.locName && (L0.name || L0.n)) S.locName = (L0.name || L0.n) + (L0.intExt ? ' · ' + L0.intExt : '');
+      if (!S.locAddr && (L0.address || L0.addr)) S.locAddr = L0.address || L0.addr || '';
+      var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+      if (scenes.length) {
+        S.scenes = scenes.map(function (s) {
+          return { sceneNo: z(s.n), intExt: 'INT', dn: 'DAY', location: z(s.loc), description: z(s.title), castIn: '', pages: '1 1/8' };
+        });
+      }
+      writeScalars(); renderTablesFromState(); persistFromDom();
+      toast('Slate data merged into call sheet');
+    }
+
+    function csvEscape(v) {
+      v = z(v).replace(/"/g, '""');
+      if (/[",\n]/.test(v)) return '"' + v + '"';
+      return v;
+    }
+    function exportCastCsv() {
+      readTables();
+      var rows = [['actor', 'character', 'status', 'call', 'pu', 'onloc', 'muhair', 'rehearse', 'setready', 'remarks']].concat(AH.CallSheetPro._S.cast.map(function (r) {
+        return [r.actor, r.character, r.status, r.call, r.pu, r.onloc, r.muhair, r.rehearse, r.setready, r.remarks];
+      }));
+      var csv = rows.map(function (line) { return line.map(csvEscape).join(','); }).join('\n');
+      var blob = new Blob([csv], { type: 'text/csv' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = 'callsheet_cast.csv'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+      toast('Cast CSV exported');
+    }
+    function importCastCsv(file) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var text = String(reader.result || '');
+          var lines = text.split(/\r?\n/).filter(Boolean);
+          if (!lines.length) return;
+          var head = lines[0].split(',').map(function (x) { return x.trim().toLowerCase(); });
+          var keys = ['actor', 'character', 'status', 'call', 'pu', 'onloc', 'muhair', 'rehearse', 'setready', 'remarks'];
+          var out = [];
+          for (var i = 1; i < lines.length; i++) {
+            var cells = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(function (c) { return c.replace(/^"|"$/g, '').replace(/""/g, '"'); });
+            var o = {};
+            keys.forEach(function (k, idx) { o[k] = cells[idx] || ''; });
+            if (Object.values(o).some(Boolean)) out.push(o);
+          }
+          AH.CallSheetPro._S.cast = out.length ? out : AH.CallSheetPro._S.cast;
+          renderTablesFromState(); persistFromDom();
+          toast('Cast CSV imported · ' + AH.CallSheetPro._S.cast.length + ' rows');
+        } catch (e) { toast('CSV import failed', 'warn'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function fileToB64(input, hiddenId, previewImgId) {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.size > 2200000) { toast('Image too large · use under 2MB', 'warn'); return; }
+      var r = new FileReader();
+      r.onload = function () {
+        var hid = $('#' + hiddenId);
+        if (hid) hid.value = String(r.result || '');
+        var img = $('#' + previewImgId);
+        if (img) { img.src = String(r.result || ''); img.style.display = r.result ? 'block' : 'none'; }
+        persistFromDom();
+      };
+      r.readAsDataURL(f);
+    }
+
+    function buildShellHTML() {
+      function fld(k, lab, typ) {
+        typ = typ || 'text';
+        return '<div class="cs2-field"><label>' + lab + '</label><input class="cs2-scalar cs2-inp" data-k="' + k + '" type="' + typ + '"/></div>';
+      }
+      function taf(k, lab, rows) {
+        return '<div class="cs2-field cs2-field--full"><label>' + lab + '</label><textarea class="cs2-scalar cs2-ta" data-k="' + k + '" rows="' + (rows || 3) + '"></textarea></div>';
+      }
+      return (
+        '<div class="cs2-shell" id="cs2-form">' +
+          '<input type="hidden" class="cs2-scalar" data-k="logo" id="cs2-logo-b64"/>' +
+          '<input type="hidden" class="cs2-scalar" data-k="parkingPhoto" id="cs2-park-b64"/>' +
+          '<header class="cs2-topbar">' +
+            '<div class="cs2-topbar__title">' +
+              '<div class="cs2-kicker">Call sheet pro</div>' +
+              '<div class="cs2-title" id="cs2-step-label">Identity</div>' +
+            '</div>' +
+            '<div class="cs2-seg">' +
+              '<label class="cs2-seg__opt"><input type="radio" name="cs2-mode" id="cs2-mode-official" checked/> Official</label>' +
+              '<label class="cs2-seg__opt"><input type="radio" name="cs2-mode" id="cs2-mode-picture"/> Picture</label>' +
+            '</div>' +
+            '<div class="cs2-topbar__actions">' +
+              '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.importSlate()">Pull slate</button>' +
+              '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.exportCastCsv()">CSV · cast</button>' +
+              '<label class="cs2-btn cs2-btn--ghost" style="cursor:pointer;">CSV in<input type="file" accept=".csv,text/csv" style="display:none" onchange="AH.CallSheetPro.importCastCsv(this.files[0])"/></label>' +
+              '<select id="cs2-snap-sel" class="cs2-select"></select>' +
+              '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.saveSnap()">Save snap</button>' +
+              '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.loadSnap()">Load</button>' +
+            '</div>' +
+          '</header>' +
+          '<div class="cs2-hint" id="cs2-persist-hint">Alt+1…8 jump steps · auto-saves</div>' +
+          '<div class="cs2-body">' +
+            '<nav class="cs2-rail">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
+              return '<button type="button" class="cs2-rail__btn' + (i === 0 ? ' is-active' : '') + '" data-cs2-step="' + i + '"><span class="cs2-rail__n">' + (i + 1) + '</span><span class="cs2-rail__t">' +
+                ['ID', 'Time', 'Keys', 'Loc', 'Note', 'Grid', 'Scn', 'PDF'][i] + '</span></button>';
+            }).join('') + '</nav>' +
+            '<div class="cs2-work">' +
+              '<div class="cs2-step" data-cs2-step="0">' +
+                '<div class="cs2-sec">Production identity</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('production', 'Show / working title') +
+                  fld('codeName', 'Code name') +
+                  fld('dayNum', 'Shoot day #', 'number') +
+                  fld('totalDays', 'Total shoot days', 'number') +
+                  fld('date', 'Date', 'date') +
+                  fld('movie2Day', 'Unit / Movie 2 day note') +
+                  fld('scriptVersion', 'Script revision') +
+                  fld('survey', 'Survey #') +
+                '</div>' +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="1" style="display:none">' +
+                '<div class="cs2-sec">Call times · hotel · meals</div>' +
+                '<div class="cs2-grid cs2-grid--5">' +
+                  fld('generalCall', 'General call', 'time') +
+                  fld('crewCall', 'Crew call', 'time') +
+                  fld('shootingCall', 'Shooting call', 'time') +
+                  fld('estWrap', 'Est. wrap', 'time') +
+                  fld('hotelLeave', 'Distant crew leave hotel', 'time') +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--3">' +
+                  fld('hotel', 'Hotel / room') +
+                  fld('breakfast', 'Crew breakfast time &amp; place') +
+                  fld('lunch', 'Crew lunch window / place') +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--2">' +
+                  fld('lunchOut', 'Lunch out', 'time') +
+                  fld('lunchIn', 'Lunch in', 'time') +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('castCall', 'Cast / principal call', 'time') +
+                  fld('splitCall', 'Split call', 'time') +
+                  fld('firstShot', 'First shot target', 'time') +
+                  fld('mealWrap', 'Meal penalty / NDB note') +
+                '</div>' +
+                taf('advanceSchedule', 'Advance schedule / tomorrow note', 2) +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="2" style="display:none">' +
+                '<div class="cs2-sec">Key personnel</div>' +
+                '<div class="cs2-grid cs2-grid--3">' +
+                  taf('directors', 'Director(s)', 2) +
+                  taf('producers', 'Producer(s)', 2) +
+                  taf('execProducers', 'Exec producer(s)', 2) +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('ad', '1st AD') +
+                  fld('lineProducer', 'Line producer / VP prod') +
+                  fld('assocProducer', 'Associate producer(s)') +
+                  fld('writers', 'Writer(s)') +
+                  fld('upm', 'UPM') +
+                '</div>' +
+                '<div class="cs2-sec">Comms · radio · media</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('officePhone', 'Production office', 'tel') +
+                  fld('dispatchPhone', 'Set / dispatch', 'tel') +
+                  fld('radioCh', 'Primary radio channel') +
+                  fld('wifiGuest', 'Wi-Fi / guest policy') +
+                '</div>' +
+                taf('unitPublicist', 'Unit publicist / on-set media rules', 2) +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="3" style="display:none">' +
+                '<div class="cs2-sec">Location · weather · emergency</div>' +
+                '<div class="cs2-grid cs2-grid--2">' + fld('locName', 'Location name') + fld('locAddr', 'Address / gate') + '</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('intExtLoc', 'INT / EXT / stage') +
+                  fld('mapsLink', 'Maps link', 'url') +
+                  fld('baseCamp', 'Base camp') +
+                  fld('holding', 'Holding / extras') +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--4">' +
+                  fld('weatherHigh', 'Weather high') + fld('weatherLow', 'Weather low') + fld('sunrise', 'Sunrise') + fld('sunset', 'Sunset') +
+                '</div>' +
+                taf('weatherNotes', 'Weather · sunrise/sunset · hazards', 2) +
+                '<div class="cs2-grid cs2-grid--3">' +
+                  fld('hospital', 'Nearest hospital / ER') +
+                  fld('nearestFire', 'Nearest fire station') +
+                  fld('policeNonEmerg', 'Police non-emergency') +
+                '</div>' +
+                '<div class="cs2-grid cs2-grid--3">' +
+                  fld('setMedic', 'Set medic / first aid') +
+                  fld('poisonControl', 'Poison control / tel') +
+                  fld('emergency', 'Safety officer / medic dispatch') +
+                '</div>' +
+                taf('safetyDirective', 'Safety briefing · PPE · stunts · water / heat', 2) +
+                '<div class="cs2-sec">Picture assets</div>' +
+                '<div class="cs2-grid cs2-grid--2">' +
+                  '<div class="cs2-field"><label>Production logo</label><input type="file" accept="image/*" id="cs2-logo-file"/><img id="cs2-logo-prev" class="cs2-thumb" alt=""/>' +
+                  '<div class="cs2-logo-pos"><label><input type="radio" name="cs2-logo-pos" value="left" checked/> Left</label>' +
+                  '<label><input type="radio" name="cs2-logo-pos" value="center"/> Center</label><label><input type="radio" name="cs2-logo-pos" value="right"/> Right</label></div></div>' +
+                  '<div class="cs2-field"><label>Parking map / photo</label><input type="file" accept="image/*" id="cs2-park-file"/><img id="cs2-park-prev" class="cs2-thumb" alt=""/></div>' +
+                '</div>' +
+                '<div class="cs2-sec">Parking copy</div>' +
+                '<div class="cs2-grid cs2-grid--2">' + fld('parkingAddr', 'Parking address') + fld('parkingContact', 'Parking contact') + '</div>' +
+                '<div class="cs2-grid cs2-grid--2">' + fld('parkingCrew', 'Crew parking') + fld('parkingCast', 'Cast parking') + '</div>' +
+                taf('parkingNotes', 'Parking notes / restrictions', 2) +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="4" style="display:none">' +
+                '<div class="cs2-sec">Notices · requirements · stand-ins</div>' +
+                taf('mandatory', 'Mandatory production notice bar', 2) +
+                fld('banner', 'Confidential banner (picture mode)') +
+                '<div class="cs2-grid cs2-grid--2">' + taf('dailyNotice', 'Daily notice to crew', 3) + taf('notes', 'Safety / special notes', 3) + '</div>' +
+                '<div class="cs2-grid cs2-grid--3">' + taf('props', 'Props', 2) + taf('spfx', 'SPFX / VFX', 2) + taf('electric', 'Electric / grip notes', 2) + '</div>' +
+                '<div class="cs2-grid cs2-grid--3">' + taf('standins', 'Stand-ins', 2) + fld('standinsTime', 'Stand-in report', 'time') + taf('atmosphere', 'Background / atmosphere', 2) + '</div>' +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="5" style="display:none">' +
+                '<div class="cs2-sec">Cast DOOD grid</div>' +
+                '<div class="cs2-tablewrap"><table class="cs2-table"><thead><tr>' +
+                ['#', 'Cast / actor', 'Character', 'Status', 'Call', 'PU / RPT', 'ON LOC', 'MU / Hair', 'Reh', 'Set ready', 'Remarks', ''].map(function (h) { return '<th>' + h + '</th>'; }).join('') +
+                '</tr></thead><tbody id="cs2-cast-body"></tbody></table></div>' +
+                '<div class="cs2-sec">Crew</div>' +
+                '<div class="cs2-tablewrap"><table class="cs2-table"><thead><tr><th>#</th><th>Name</th><th>Position</th><th>Dept</th><th>Call</th><th>Remarks</th><th></th></tr></thead><tbody id="cs2-crew-body"></tbody></table></div>' +
+                '<div class="cs2-rowbtns"><button type="button" class="cs2-btn" onclick="AH.CallSheetPro.addCast()">+ Cast row</button><button type="button" class="cs2-btn" onclick="AH.CallSheetPro.addCrew()">+ Crew row</button></div>' +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="6" style="display:none">' +
+                '<div class="cs2-sec">Scene grid</div>' +
+                '<div class="cs2-rowbtns">' +
+                  '<button type="button" class="cs2-btn" onclick="AH.CallSheetPro.importStrip()">Import stripboard</button>' +
+                  '<button type="button" class="cs2-btn" onclick="AH.CallSheetPro.importScriptScenes()">Import script scenes</button>' +
+                  '<button type="button" class="cs2-btn" onclick="AH.CallSheetPro.importLocations()">Import locations</button>' +
+                  '<button type="button" class="cs2-btn" onclick="AH.CallSheetPro.importKeyContacts()">Import key contacts</button>' +
+                  '<button type="button" class="cs2-btn" onclick="AH.CallSheetPro.addScene()">+ Scene</button>' +
+                '</div>' +
+                '<div class="cs2-tablewrap"><table class="cs2-table"><thead><tr><th>#</th><th>Scene</th><th>I/E</th><th>D/N</th><th>Location</th><th>Description</th><th>Cast in scene</th><th>Pages</th><th></th></tr></thead><tbody id="cs2-scene-body"></tbody></table></div>' +
+              '</div>' +
+              '<div class="cs2-step" data-cs2-step="7" style="display:none">' +
+                '<div class="cs2-sec">Ship checklist</div>' +
+                '<ul class="cs2-check">' +
+                  '<li>Notice bar matches union / company policy</li>' +
+                  '<li>Hospital + medic lines filled</li>' +
+                  '<li>Cast DOOD status codes verified</li>' +
+                  '<li>Scene pages roughly match script</li>' +
+                '</ul>' +
+                '<div class="cs2-review" id="cs2-review"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function refreshReview() {
+      readScalars(); readTables();
+      var S = AH.CallSheetPro._S;
+      var lines = [z(S.production) + ' · Day ' + z(S.dayNum) + ' · ' + z(S.date), 'Calls ' + z(S.crewCall) + ' / ' + z(S.shootingCall) + ' → wrap ' + z(S.estWrap), 'Loc: ' + z(S.locName), 'Cast rows ' + S.cast.length + ' · Crew ' + S.crew.length + ' · Scenes ' + S.scenes.length];
+      var el = $('#cs2-review');
+      if (el) el.textContent = lines.join('\n');
+    }
+
+    function bind() {
+      var root = $('#sh-modal-body');
+      $$('.cs2-rail__btn', root).forEach(function (b) {
+        on(b, 'click', function () { setStep(parseInt(b.getAttribute('data-cs2-step'), 10) || 0); if (step === 7) refreshReview(); });
+      });
+      on(root, 'input', function () { persistFromDom(); });
+      on(root, 'change', function () { persistFromDom(); });
+      on(root, 'click', function (e) {
+        var t = e.target;
+        if (t.classList.contains('cs2-row-x')) {
+          var tr = t.closest('tr'); if (tr && tr.parentNode) tr.parentNode.removeChild(tr);
+          renumberTables(); persistFromDom();
+        }
+      });
+      var lf = $('#cs2-logo-file'), pf = $('#cs2-park-file');
+      if (lf) on(lf, 'change', function () { fileToB64(lf, 'cs2-logo-b64', 'cs2-logo-prev'); readScalars(); AH.CallSheetPro._S.logo = $('#cs2-logo-b64').value; saveState(AH.CallSheetPro._S); });
+      if (pf) on(pf, 'change', function () { fileToB64(pf, 'cs2-park-b64', 'cs2-park-prev'); readScalars(); AH.CallSheetPro._S.parkingPhoto = $('#cs2-park-b64').value; saveState(AH.CallSheetPro._S); });
+      AH.CallSheetPro._keyFn = function (e) {
+        if (!e.altKey) return;
+        var n = parseInt(e.key, 10); if (n >= 1 && n <= 8) { e.preventDefault(); setStep(n - 1); if (step === 7) refreshReview(); }
+      };
+      document.addEventListener('keydown', AH.CallSheetPro._keyFn);
+    }
+
+    function unbind() {
+      if (AH.CallSheetPro._keyFn) document.removeEventListener('keydown', AH.CallSheetPro._keyFn);
+      AH.CallSheetPro._keyFn = null;
+    }
+
+    function addCast() { $('#cs2-cast-body').insertAdjacentHTML('beforeend', rowCast({})); renumberTables(); }
+    function addCrew() { $('#cs2-crew-body').insertAdjacentHTML('beforeend', rowCrew({})); renumberTables(); }
+    function addScene() { $('#cs2-scene-body').insertAdjacentHTML('beforeend', rowScene({})); renumberTables(); }
+
+    function importStrip() {
+      var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+      AH.CallSheetPro._S.scenes = scenes.map(function (s) {
+        return { sceneNo: z(s.n), intExt: 'INT', dn: 'DAY', location: z(s.loc), description: z(s.title), castIn: '', pages: '1 1/8' };
+      });
+      renderTablesFromState(); persistFromDom();
+      toast('Stripboard → ' + scenes.length + ' scenes');
+    }
+
+    function importScriptScenes() {
+      var L = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+      AH.CallSheetPro._S.scenes = L.filter(function (l) { return l.t === 'scene'; }).map(function (l, i) {
+        return { sceneNo: 'S' + (i + 1), intExt: 'INT', dn: 'DAY', location: '', description: z(l.x), castIn: '', pages: '1 1/8' };
+      });
+      renderTablesFromState(); persistFromDom();
+      toast('Script → ' + AH.CallSheetPro._S.scenes.length + ' scene headings');
+    }
+
+    function importLocations() {
+      var S = AH.CallSheetPro._S;
+      var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+      var L0 = locs[0] || {};
+      if (L0.name || L0.n) S.locName = (L0.name || L0.n) + (L0.intExt ? ' · ' + L0.intExt : '');
+      if (L0.address || L0.addr) S.locAddr = L0.address || L0.addr || '';
+      if (L0.maps) S.mapsLink = L0.maps;
+      writeScalars(); persistFromDom();
+      toast('Locations · primary + maps applied');
+    }
+
+    function importKeyContacts() {
+      var S = AH.CallSheetPro._S;
       var crew = (typeof loadCrew === 'function' ? loadCrew() : null);
       var list = (crew && crew.length) ? crew : ((typeof loadCast === 'function' ? loadCast() : []) || []);
       var find = function (rx) {
@@ -11988,245 +12783,125 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       var upm = find(/\bUPM|UNIT\s+PRODUCTION/i);
       var lp = find(/\bLINE\s+PRODUCER|LINE\s+PROD/i);
       var ad = find(/\b1ST\s+ASSISTANT|\b1ST\s+AD|\bFIRST\s+AD|\bASSISTANT\s+DIRECTOR/i);
-      var u = $('#cs-upm'), l = $('#cs-line-producer'), d = $('#cs-ad');
-      if (u && upm) u.value = upm;
-      if (l && lp) l.value = lp;
-      if (d && ad) d.value = ad;
-      toast('Contacts · pulled AD / UPM / Line where detected');
-    },
-    saveDraft: function () {
-      var root = $('#sh-modal-body');
-      AH.Storage.local.set(AH.CallSheetStudio.storageKey(), AH.CallSheetStudio.capture());
-      var st = $('#doc-cs-draft-status');
-      if (st) st.textContent = 'Draft saved · ' + new Date().toLocaleTimeString();
-    },
-    refreshReview: function () {
-      var o = AH.CallSheetStudio.capture();
-      var V = function (id) { return (o[id] != null && o[id] !== '') ? String(o[id]) : '—'; };
-      var out = [];
-      out.push('DAY ' + V('cs-day') + ' · ' + V('cs-date'));
-      out.push('Calls: crew ' + V('cs-crewcall') + ' · cast ' + V('cs-castcall') + ' · shoot ' + V('cs-shoot'));
-      out.push('Location: ' + V('cs-loc'));
-      out.push('Scenes (preview): ' + (V('cs-scenes').slice(0, 220) + (String(V('cs-scenes')).length > 220 ? '…' : '')));
-      out.push('Safety: hospital ' + V('cs-nearest-hosp'));
-      var el = $('#cs-review-out');
-      if (el) el.textContent = out.join('\n');
-    },
-    switchTab: function (idx) {
-      $$('.doc-cs-tab').forEach(function (t, i) { t.classList.toggle('is-active', i === idx); });
-      $$('.doc-cs-pane').forEach(function (p, i) { p.classList.toggle('is-active', i === idx); });
-      if (idx === 5) AH.CallSheetStudio.refreshReview();
-    },
-    wire: function () {
-      var root = $('#sh-modal-body');
-      $$('.doc-cs-tab').forEach(function (btn, i) {
-        on(btn, 'click', function () { AH.CallSheetStudio.switchTab(i); });
-      });
-      var draft = AH.Storage.local.get(AH.CallSheetStudio.storageKey(), null) || {};
-      AH.CallSheetStudio.applyObject(root, draft);
-      if (AH.Docs._replayPayload) AH.CallSheetStudio.applyObject(root, AH.Docs._replayPayload);
-      var t = null;
-      function debSave() {
-        if (t) clearTimeout(t);
-        t = setTimeout(function () { AH.CallSheetStudio.saveDraft(); }, 500);
-      }
-      $$('[id^="cs-"]', root).forEach(function (el) {
-        on(el, 'input', debSave);
-        on(el, 'change', debSave);
-      });
-    },
-    buildHTML: function () {
-      function shField(id, label, type, ph) {
-        type = type || 'text';
-        return '<div class="sh-field"><label>' + clean(label) + '</label><input id="' + id + '" type="' + type + '" placeholder="' + clean(ph || '') + '"/></div>';
-      }
-      function taField(id, label, rows, ph) {
-        return '<div class="sh-field" style="grid-column:1/3;"><label>' + clean(label) + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '" placeholder="' + clean(ph || '') + '"></textarea></div>';
-      }
-      return (
-        '<div class="doc-cs-studio">' +
-          '<div class="doc-cs-studio__lead">Six-tab studio · auto-saves per production · imports stripboard, script scenes, locations, and key contacts. PDF merges these fields with live cast/crew tables.</div>' +
-          '<div class="doc-cs-studio__tabs">' +
-            ['Production', 'Times', 'Locations', 'Schedule', 'Safety', 'Review'].map(function (lbl, i) {
-              return '<button type="button" class="doc-cs-tab' + (i === 0 ? ' is-active' : '') + '">' + clean(lbl) + '</button>';
-            }).join('') +
-          '</div>' +
-          '<div class="doc-cs-pane is-active" data-cs-pane="0">' +
-            taField('cs-production-notice', 'Production notice (mandatory bar — e.g. forced call / ID policy)', 2, 'NO FORCED CALLS WITHOUT UPM APPROVAL…') +
-            shField('cs-banner-bar', 'Top confidential banner (optional)', 'text', 'CONFIDENTIAL — DO NOT POST…') +
-            '<div class="doc-cs-grid2">' +
-              shField('cs-day', 'Shoot day #', 'number', '1') +
-              shField('cs-date', 'Shoot date', 'date', '') +
-              shField('cs-upm', 'UPM', 'text', '') +
-              shField('cs-line-producer', 'Line producer', 'text', '') +
-              shField('cs-ad', '1st AD', 'text', '') +
-              shField('cs-director', 'Director on set', 'text', '') +
-              shField('cs-office-phone', 'Production office', 'tel', '') +
-              shField('cs-dispatch-phone', 'Set / dispatch', 'tel', '') +
-              shField('cs-radio-ch', 'Primary radio channel', 'text', 'CH 1') +
-            '</div>' +
-            taField('cs-unit-publicist', 'Unit publicist / on-set media rules', 2, '') +
-          '</div>' +
-          '<div class="doc-cs-pane" data-cs-pane="1">' +
-            '<div class="doc-cs-grid2">' +
-              shField('cs-crewcall', 'General crew call', 'time', '07:00') +
-              shField('cs-castcall', 'Cast / principals call', 'time', '07:30') +
-              shField('cs-shoot', 'Shooting call', 'time', '08:00') +
-              shField('cs-split', 'Split call', 'time', '') +
-              shField('cs-lunch-out', 'Lunch out', 'time', '12:30') +
-              shField('cs-lunch-in', 'Lunch in', 'time', '13:30') +
-              shField('cs-meal-wrap', 'Meal penalty / grace note', 'text', 'NDB if lunch not by 6th hour') +
-              shField('cs-first-shot', 'First shot target', 'time', '09:00') +
-              shField('cs-est-wrap', 'Estimated wrap', 'time', '19:30') +
-            '</div>' +
-            taField('cs-advance', 'Advance schedule / tomorrow note', 3, 'D2 company move · pre-call 05:30…') +
-          '</div>' +
-          '<div class="doc-cs-pane" data-cs-pane="2">' +
-            '<div class="doc-cs-grid2">' +
-              shField('cs-loc', 'Primary set / stage', 'text', '') +
-              shField('cs-int-ext', 'INT / EXT / stage', 'text', 'INT') +
-              shField('cs-loc-addr', 'Address / gate', 'text', '') +
-              shField('cs-maps-link', 'Maps link', 'url', 'https://maps…') +
-              shField('cs-parking', 'Parking / crew park', 'text', '') +
-              shField('cs-base-camp', 'Base camp', 'text', '') +
-              shField('cs-holding', 'Holding / extras', 'text', '') +
-              shField('cs-wifi-guest', 'Wi-Fi / guest policy', 'text', '') +
-            '</div>' +
-            taField('cs-bl', 'Breakfast / catering', 2, 'Base camp · hot breakfast 06:30–09:00') +
-            taField('cs-weather', 'Weather · sunrise / sunset · hazards', 2, '') +
-          '</div>' +
-          '<div class="doc-cs-pane" data-cs-pane="3">' +
-            '<div class="doc-cs-actions">' +
-              '<button type="button" onclick="AH.CallSheetStudio.importStripboard()">Import stripboard</button>' +
-              '<button type="button" onclick="AH.CallSheetStudio.importScriptScenes()">Import script scenes</button>' +
-              '<button type="button" onclick="AH.CallSheetStudio.importLocations()">Import locations</button>' +
-              '<button type="button" onclick="AH.CallSheetStudio.importKeyContacts()">Import key contacts</button>' +
-            '</div>' +
-            taField('cs-scenes', 'Scene schedule (one per line — scene #, title, location, day)', 10, '') +
-          '</div>' +
-          '<div class="doc-cs-pane" data-cs-pane="4">' +
-            '<div class="doc-cs-grid2">' +
-              shField('cs-nearest-hosp', 'Nearest hospital / ER', 'text', '') +
-              shField('cs-nearest-fire', 'Nearest fire station', 'text', '') +
-              shField('cs-police-nonemergency', 'Police non-emergency', 'text', '') +
-              shField('cs-set-medic', 'Set medic / first aid', 'text', '') +
-              shField('cs-poison-control', 'Poison control / tel', 'text', '') +
-            '</div>' +
-            taField('cs-safety-directive', 'Safety briefing / PPE / stunts / water / heat', 3, '') +
-            taField('cs-notes', 'Special instructions / COVID / intimacy / minors', 4, '') +
-          '</div>' +
-          '<div class="doc-cs-pane" data-cs-pane="5">' +
-            '<div class="doc-cs-review" id="cs-review-out">Review each tab, then generate PDF.</div>' +
-            '<div id="doc-cs-draft-status" style="margin-top:8px;font-family:var(--f-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-45);">Auto-saving</div>' +
-          '</div>' +
-        '</div>'
-      );
-    },
-    generatePDF: function () {
-      var o = AH.CallSheetStudio.capture();
-      var V = function (id) { return (o[id] != null ? String(o[id]) : '').trim(); };
-      var prod = getActiveProd();
-      var list = (typeof loadCast === 'function' ? loadCast() : []) || [];
-      var sc = AH.CallSheetStudio.splitCastCrew(list);
-      var cc = V('cs-castcall') || V('cs-crewcall');
-      var castRows = (sc.cast.length ? sc.cast : [{ n: '—', r: '—' }]).map(function (c) {
-        return '<tr><td>' + clean(c.role || c.r || '') + '</td><td>' + clean(c.name || c.n || '') + '</td><td>' + clean(c.cw || c.callTime || cc) + '</td><td>' + clean(c.t || c.transport || '—') + '</td></tr>';
+      if (upm) S.upm = S.upm || upm;
+      if (lp) S.lineProducer = S.lineProducer || lp;
+      if (ad) S.ad = S.ad || ad;
+      writeScalars(); persistFromDom();
+      toast('Key contacts · AD / UPM / line where detected');
+    }
+
+    function saveSnap() {
+      var snaps = AH.Storage.local.get(SNAPK(), []) || [];
+      var name = 'Snap ' + (snaps.length + 1);
+      snaps.push({ name: name, t: Date.now(), data: snapshot() });
+      if (snaps.length > 8) snaps = snaps.slice(-8);
+      AH.Storage.local.set(SNAPK(), snaps);
+      populateSnaps(); toast('Snapshot saved');
+    }
+    function loadSnap() {
+      var sel = $('#cs2-snap-sel'); if (!sel) return;
+      var snaps = AH.Storage.local.get(SNAPK(), []) || [];
+      var idx = parseInt(sel.value, 10); if (isNaN(idx) || !snaps[idx]) return;
+      AH.CallSheetPro._S = Object.assign(defaultState(), snaps[idx].data);
+      writeScalars(); renderTablesFromState(); saveState(AH.CallSheetPro._S);
+      toast('Snapshot loaded');
+    }
+    function populateSnaps() {
+      var sel = $('#cs2-snap-sel'); if (!sel) return;
+      var snaps = AH.Storage.local.get(SNAPK(), []) || [];
+      sel.innerHTML = '<option value="">Snapshots…</option>' + snaps.map(function (s, i) { return '<option value="' + i + '">' + esc(s.name) + '</option>'; }).join('');
+    }
+
+    function generatePDF() {
+      readScalars(); readTables();
+      var S = AH.CallSheetPro._S;
+      var isPic = S.mode === 'picture';
+      var logoHtml = (S.logo && isPic) ? '<div style="text-align:' + (S.logoPos === 'center' ? 'center' : (S.logoPos === 'right' ? 'right' : 'left')) + ';margin-bottom:10px;"><img src="' + S.logo + '" style="max-height:72px;"/></div>' : '';
+      var bannerHtml = (S.banner && isPic) ? '<div style="background:#111827;color:#fff;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">' + clean(S.banner) + '</div>' : '';
+      var parkImg = S.parkingPhoto ? '<div style="margin-top:8px;"><img src="' + S.parkingPhoto + '" style="max-width:100%;max-height:180px;border:1px solid #e5e7eb;border-radius:6px;"/></div>' : '';
+      var castRows = (S.cast.length ? S.cast : [{}]).map(function (r) {
+        return '<tr><td>' + esc(r.actor) + '</td><td>' + esc(r.character) + '</td><td>' + esc(r.status) + '</td><td>' + esc(r.call) + '</td><td>' + esc(r.pu) + '</td><td>' + esc(r.onloc) + '</td><td>' + esc(r.muhair) + '</td><td>' + esc(r.rehearse) + '</td><td>' + esc(r.setready) + '</td><td>' + esc(r.remarks) + '</td></tr>';
       }).join('');
-      var crewRows = (sc.crew.length ? sc.crew : [{ n: '—', r: '—', dept: '—' }]).map(function (c) {
-        return '<tr><td>' + clean(c.dept || 'DEPT') + '</td><td>' + clean(c.role || c.r || '') + '</td><td>' + clean(c.name || c.n || '') + '</td><td>' + clean(c.phone || c.p || '—') + '</td></tr>';
+      var crewRows = (S.crew.length ? S.crew : [{}]).map(function (r) {
+        return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.position) + '</td><td>' + esc(r.dept) + '</td><td>' + esc(r.call) + '</td><td>' + esc(r.remarks) + '</td></tr>';
       }).join('');
-      var notice = V('cs-production-notice');
-      var sceneBlock = (V('cs-scenes') || '').replace(/\n/g, '<br/>');
-      var body = PDF.header('Call Sheet', 'Day ' + (V('cs-day') || '1') + ' · ' + (prod.title || 'Untitled')) +
-        (notice ? PDF.section('Production notice', '<div class="pdf-p" style="font-weight:700;border-left:4px solid #22d3ee;padding-left:10px;">' + clean(notice) + '</div>') : '') +
-        (V('cs-banner-bar') ? PDF.section('Banner', '<div class="pdf-p" style="font-size:10px;opacity:0.85;">' + clean(V('cs-banner-bar')) + '</div>') : '') +
-        PDF.section('Production contacts', '<div class="pdf-grid2">' +
-          PDF.field('UPM', V('cs-upm')) +
-          PDF.field('Line producer', V('cs-line-producer')) +
-          PDF.field('1st AD', V('cs-ad')) +
-          PDF.field('Director', V('cs-director')) +
-          PDF.field('Office', V('cs-office-phone')) +
-          PDF.field('Dispatch', V('cs-dispatch-phone')) +
-          PDF.field('Radio CH', V('cs-radio-ch')) +
-          PDF.field('Unit publicist / media', V('cs-unit-publicist')) +
+      var sceneRows = (S.scenes.length ? S.scenes : [{}]).map(function (r) {
+        return '<tr><td>' + esc(r.sceneNo) + '</td><td>' + esc(r.intExt) + '</td><td>' + esc(r.dn) + '</td><td>' + esc(r.location) + '</td><td>' + esc(r.description) + '</td><td>' + esc(r.castIn) + '</td><td>' + esc(r.pages) + '</td></tr>';
+      }).join('');
+      var title = (S.production || getActiveProd().title || 'Untitled');
+      var headStyle = isPic ? 'border-bottom:3px solid #0ea5e9;padding-bottom:8px;' : '';
+      var body = PDF.header('Call Sheet', 'Day ' + z(S.dayNum) + ' · ' + title) +
+        (S.mandatory ? PDF.section('Production notice', '<div class="pdf-p" style="font-weight:700;border-left:4px solid #0ea5e9;padding-left:10px;">' + clean(S.mandatory) + '</div>') : '') +
+        (isPic ? '<div style="' + headStyle + '">' + bannerHtml + logoHtml + '</div>' : (S.banner ? PDF.section('Banner', '<div class="pdf-p" style="font-size:10px;">' + clean(S.banner) + '</div>') : '')) +
+        PDF.section('Identity', '<div class="pdf-grid2">' +
+          PDF.field('Code name', S.codeName) + PDF.field('Total days', S.totalDays) + PDF.field('Script ver.', S.scriptVersion) + PDF.field('Survey', S.survey) + PDF.field('Movie 2 note', S.movie2Day) +
         '</div>') +
-        PDF.section('Calls & meals', '<div class="pdf-grid2">' +
-          PDF.field('Date', V('cs-date')) +
-          PDF.field('Crew call', V('cs-crewcall')) +
-          PDF.field('Cast call', V('cs-castcall')) +
-          PDF.field('Shooting call', V('cs-shoot')) +
-          PDF.field('Split', V('cs-split') || '—') +
-          PDF.field('Lunch out → in', V('cs-lunch-out') + ' → ' + V('cs-lunch-in')) +
-          PDF.field('Meal / penalty note', V('cs-meal-wrap') || '—') +
-          PDF.field('First shot', V('cs-first-shot')) +
-          PDF.field('Est. wrap', V('cs-est-wrap')) +
-        '</div>') +
-        (V('cs-advance') ? PDF.section('Advance / tomorrow', '<div class="pdf-p">' + clean(V('cs-advance')) + '</div>') : '') +
-        PDF.section('Location & logistics', '<div class="pdf-grid2">' +
-          PDF.field('Set / stage', V('cs-loc')) +
-          PDF.field('INT / EXT', V('cs-int-ext')) +
-          PDF.field('Address / gate', V('cs-loc-addr')) +
-          PDF.field('Maps', V('cs-maps-link')) +
-          PDF.field('Parking', V('cs-parking')) +
-          PDF.field('Base camp', V('cs-base-camp')) +
-          PDF.field('Holding', V('cs-holding')) +
-          PDF.field('Wi-Fi / guests', V('cs-wifi-guest')) +
-          PDF.field('Breakfast / catering', V('cs-bl')) +
-          PDF.field('Weather / light', V('cs-weather')) +
-        '</div>') +
-        (sceneBlock ? PDF.section('Scene schedule', '<div class="pdf-p">' + sceneBlock + '</div>') : '') +
-        PDF.section('Cast (principals / featured)', '<table class="pdf-table"><thead><tr><th>Role</th><th>Name</th><th>Call</th><th>Pickup / notes</th></tr></thead><tbody>' + castRows + '</tbody></table>') +
-        PDF.section('Department heads & key crew', '<table class="pdf-table"><thead><tr><th>Dept</th><th>Role</th><th>Name</th><th>Phone</th></tr></thead><tbody>' + crewRows + '</tbody></table>') +
-        PDF.section('Emergency & safety', '<div class="pdf-grid2">' +
-          PDF.field('Hospital / ER', V('cs-nearest-hosp')) +
-          PDF.field('Fire', V('cs-nearest-fire')) +
-          PDF.field('Police', V('cs-police-nonemergency')) +
-          PDF.field('Set medic', V('cs-set-medic')) +
-          PDF.field('Poison control', V('cs-poison-control')) +
-        '</div>' +
-        '<div class="pdf-p" style="margin-top:8px;">' + clean(V('cs-safety-directive') || '—') + '</div>') +
-        PDF.section('Special instructions', '<div class="pdf-p">' + clean(V('cs-notes') || '—') + '</div>') +
+        PDF.section('Calls · hotel · meals', '<div class="pdf-grid2">' +
+          PDF.field('Date', S.date) + PDF.field('General', S.generalCall) + PDF.field('Crew', S.crewCall) + PDF.field('Cast', S.castCall) + PDF.field('Shoot', S.shootingCall) + PDF.field('Est. wrap', S.estWrap) +
+          PDF.field('Split', S.splitCall) + PDF.field('First shot', S.firstShot) + PDF.field('Meal / NDB', S.mealWrap) +
+          PDF.field('Hotel leave', S.hotelLeave) + PDF.field('Hotel', S.hotel) + PDF.field('Breakfast', S.breakfast) + PDF.field('Lunch', S.lunch) +
+          PDF.field('Lunch out/in', S.lunchOut + ' → ' + S.lunchIn) +
+        '</div>' + (S.advanceSchedule ? '<div class="pdf-p" style="margin-top:8px;"><strong>Advance / tomorrow</strong><br/>' + clean(S.advanceSchedule) + '</div>' : '')) +
+        PDF.section('Key personnel · comms', '<div class="pdf-grid2">' +
+          PDF.field('Directors', S.directors) + PDF.field('Producers', S.producers) + PDF.field('Exec prod.', S.execProducers) +
+          PDF.field('1st AD', S.ad) + PDF.field('Line producer', S.lineProducer) + PDF.field('Assoc prod.', S.assocProducer) + PDF.field('Writers', S.writers) + PDF.field('UPM', S.upm) +
+          PDF.field('Office', S.officePhone) + PDF.field('Dispatch', S.dispatchPhone) + PDF.field('Radio CH', S.radioCh) + PDF.field('Wi-Fi / guests', S.wifiGuest) +
+        '</div>' + (S.unitPublicist ? '<div class="pdf-p" style="margin-top:8px;">' + clean(S.unitPublicist) + '</div>' : '')) +
+        PDF.section('Location · weather · logistics', '<div class="pdf-grid2">' +
+          PDF.field('Location', S.locName) + PDF.field('Address', S.locAddr) + PDF.field('INT/EXT', S.intExtLoc) + PDF.field('Maps', S.mapsLink) +
+          PDF.field('Base camp', S.baseCamp) + PDF.field('Holding', S.holding) +
+          PDF.field('Wx high', S.weatherHigh) + PDF.field('Wx low', S.weatherLow) + PDF.field('Sunrise', S.sunrise) + PDF.field('Sunset', S.sunset) +
+        '</div>' + (S.weatherNotes ? '<div class="pdf-p">' + clean(S.weatherNotes) + '</div>' : '')) +
+        PDF.section('Emergency · safety agencies', '<div class="pdf-grid2">' +
+          PDF.field('Hospital / ER', S.hospital) + PDF.field('Fire', S.nearestFire) + PDF.field('Police', S.policeNonEmerg) +
+          PDF.field('Set medic', S.setMedic) + PDF.field('Poison ctrl', S.poisonControl) + PDF.field('Safety officer', S.emergency) +
+        '</div>' + (S.safetyDirective ? '<div class="pdf-p" style="margin-top:8px;">' + clean(S.safetyDirective) + '</div>' : '')) +
+        PDF.section('Daily + safety notes', '<div class="pdf-grid2">' + PDF.field('Daily notice', S.dailyNotice) + '</div><div class="pdf-p">' + clean(S.notes) + '</div>') +
+        PDF.section('Special requirements', '<div class="pdf-grid2">' + PDF.field('Props', S.props) + PDF.field('SPFX / VFX', S.spfx) + PDF.field('Electric', S.electric) + '</div>' +
+          '<div class="pdf-p"><strong>Stand-ins</strong><br/>' + clean(S.standins) + '</div><div class="pdf-p"><strong>Atmosphere</strong><br/>' + clean(S.atmosphere) + '</div>') +
+        PDF.section('Parking', '<div class="pdf-grid2">' + PDF.field('Address', S.parkingAddr) + PDF.field('Contact', S.parkingContact) + PDF.field('Crew', S.parkingCrew) + PDF.field('Cast', S.parkingCast) + '</div>' +
+          '<div class="pdf-p">' + clean(S.parkingNotes) + '</div>' + parkImg) +
+        PDF.section('Cast DOOD', '<table class="pdf-table"><thead><tr><th>Actor</th><th>Character</th><th>St</th><th>Call</th><th>PU</th><th>On loc</th><th>MU</th><th>Reh</th><th>Ready</th><th>Notes</th></tr></thead><tbody>' + castRows + '</tbody></table>') +
+        PDF.section('Crew', '<table class="pdf-table"><thead><tr><th>Name</th><th>Position</th><th>Dept</th><th>Call</th><th>Notes</th></tr></thead><tbody>' + crewRows + '</tbody></table>') +
+        PDF.section('Scene list', '<table class="pdf-table"><thead><tr><th>#</th><th>I/E</th><th>D/N</th><th>Location</th><th>Description</th><th>Cast</th><th>Pages</th></tr></thead><tbody>' + sceneRows + '</tbody></table>') +
         PDF.footer();
-      PDF.openDoc(body, 'Call_Sheet_' + slugify(prodTitle()) + '_D' + (V('cs-day') || '1'));
-      AH.Modal.close();
-      AH.Docs._log('Call Sheet · D' + (V('cs-day') || '1'), { payload: o, templateId: 'callSheet' });
-    },
-    open: function () {
+      PDF.openDoc(body, 'Call_Sheet_' + slugify(title) + '_D' + z(S.dayNum));
+      AH.Modal.close(); unbind();
+      AH.Docs._log('Call Sheet · D' + z(S.dayNum), { payload: S, templateId: 'callSheet' });
+    }
+
+    function open() {
       AH.Docs._lastTemplateId = 'callSheet';
-      AH.Modal.open('Call sheet studio · ' + clean(prodTitle()), AH.CallSheetStudio.buildHTML(), {
+      AH.CallSheetPro._S = loadState();
+      if (AH.Docs._replayPayload && typeof AH.Docs._replayPayload === 'object') {
+        if (AH.Docs._replayPayload.cast) { AH.CallSheetPro._S = Object.assign(defaultState(), AH.Docs._replayPayload); }
+        else mergeLegacyFlat(AH.Docs._replayPayload);
+      }
+      AH.Modal.open('Call sheet pro · ' + clean(prodTitle()), buildShellHTML(), {
         size: 'xl',
-        modalId: 'modal-cs-studio',
-        footer:
-          '<button type="button" class="btn btn--ghost" onclick="AH.Modal.close()">Cancel</button>' +
-          '<button type="button" class="btn btn--ghost" onclick="AH.CallSheetStudio.saveDraft();toast(\'Draft saved\')">Save draft</button>' +
-          '<button type="button" class="btn btn--primary" id="doc-cs-gen-btn">Generate PDF ↗</button>',
+        modalId: 'modal-cs2',
+        footer: '<button type="button" class="btn btn--ghost" onclick="AH.Modal.close();AH.CallSheetPro._close()">Close</button>' +
+          '<button type="button" class="btn btn--ghost" onclick="AH.CallSheetPro.refreshReview();AH.CallSheetPro.setStep(7)">Review</button>' +
+          '<button type="button" class="btn btn--primary" id="cs2-gen">Generate PDF</button>',
         onMount: function () {
-          AH.CallSheetStudio.wire();
-          var prod = getActiveProd();
+          writeScalars();
+          renderTablesFromState();
+          populateSnaps();
+          bind();
           var today = new Date().toISOString().slice(0, 10);
-          var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
-          var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
-          var L0 = locs[0] || {};
-          var sceneTxt = scenes.map(function (s) { return (s.n || '') + '\t' + (s.title || '') + (s.loc ? '\t@ ' + s.loc : ''); }).join('\n');
-          function setIf(id, v) { var e = $('#' + id); if (e && !e.value && v) e.value = v; }
-          setIf('cs-date', today);
-          setIf('cs-day', '1');
-          setIf('cs-crewcall', '07:00');
-          setIf('cs-castcall', '07:30');
-          setIf('cs-shoot', '08:00');
-          setIf('cs-scenes', sceneTxt);
-          setIf('cs-loc', [L0.name || L0.n, L0.intExt].filter(Boolean).join(' · '));
-          setIf('cs-loc-addr', L0.address || L0.addr || '');
-          setIf('cs-maps-link', L0.maps || '');
-          setIf('cs-director', prod.director || '');
-          var g = $('#doc-cs-gen-btn');
-          if (g) g.onclick = function () { try { AH.CallSheetStudio.generatePDF(); } catch (e) { toast('PDF build failed · ' + (e && e.message), 'error'); } };
-          AH.CallSheetStudio.switchTab(0);
+          if (!$('#cs2-form').querySelector('[data-k=\"date\"]').value) $('#cs2-form').querySelector('[data-k=\"date\"]').value = today;
+          $('#cs2-gen').onclick = function () { try { generatePDF(); } catch (e) { toast('PDF failed · ' + (e && e.message), 'error'); } };
+          setStep(0);
         }
       });
     }
-  };
-  AH.DocsUI.openCallSheetStudio = function () { AH.CallSheetStudio.open(); };
+
+    function _close() { unbind(); }
+
+    return { open: open, setStep: setStep, importSlate: importSlate, exportCastCsv: exportCastCsv, importCastCsv: importCastCsv, saveSnap: saveSnap, loadSnap: loadSnap, addCast: addCast, addCrew: addCrew, addScene: addScene, importStrip: importStrip, importScriptScenes: importScriptScenes, importLocations: importLocations, importKeyContacts: importKeyContacts, refreshReview: refreshReview, _close: _close };
+  })();
+
+  AH.DocsUI.openCallSheetStudio = function () { AH.CallSheetPro.open(); };
   AH.Docs._gens.callSheet = function () { AH.DocsUI.openCallSheetStudio(); };
 
   // ───────── 4. DAILY REPORT · comprehensive wrap log ─────────
