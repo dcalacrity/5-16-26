@@ -2268,6 +2268,67 @@ html[data-theme="light"] .vault-row { background: #fff; }
 }
 .doc-wizard__preview-wrap iframe { width: 100%; flex: 1; border: 0; background: #fff; }
 
+/* Live data mesh · documents coherence */
+.doc-coh-bar {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 14px;
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(23,255,197,0.22);
+  background: linear-gradient(135deg, rgba(23,255,197,0.06), rgba(20,175,223,0.05));
+}
+.doc-coh-bar__title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.doc-coh-bar__chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.doc-coh-chip {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--edge);
+  background: var(--glass-1);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;
+  text-align: left;
+}
+.doc-coh-chip:hover { transform: translateY(-2px); border-color: rgba(23,255,197,0.35); box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
+.doc-coh-chip.is-weak { opacity: 0.72; border-color: rgba(251,191,36,0.35); }
+.doc-coh-chip__v { font-family: var(--f-display); font-weight: 800; font-size: 17px; color: var(--mint); line-height: 1; }
+.doc-coh-chip.is-weak .doc-coh-chip__v { color: #fbbf24; }
+.doc-coh-chip__l { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-45); max-width: 140px; }
+.doc-coh-gaps {
+  width: 100%;
+  font-family: var(--f-body);
+  font-size: 12px;
+  color: var(--fg-60);
+  line-height: 1.45;
+}
+.doc-coh-gaps button {
+  margin: 0 6px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass-2);
+  color: var(--aqua);
+  font-size: 11px;
+  cursor: pointer;
+}
+.doc-coh-gaps button:hover { border-color: var(--mint); color: var(--mint); }
+.doc-card.doc-card--busy { pointer-events: none; opacity: 0.72; }
+.doc-card.doc-card--pulse { animation: docCardPulse 0.75s var(--ease-out) 1; }
+@keyframes docCardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(23,255,197,0); }
+  40% { box-shadow: 0 0 0 6px rgba(23,255,197,0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(23,255,197,0); }
+}
+
 @media (max-width: 1060px) {
   .doc-workflow { grid-template-columns: 1fr 1fr; }
   .doc-wizard { grid-template-columns: 1fr; }
@@ -10592,6 +10653,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     { id: 'scriptBreakdown',   cat: 'schedule',  title: 'Script Breakdown',     sub: 'Extract scenes + elements + page count', fn: 'AH.Docs.gen("scriptBreakdown")' },
     { id: 'shootingSchedule',  cat: 'schedule',  title: 'Shooting Schedule',    sub: 'Stripboard-derived day-by-day plan',     fn: 'AH.Docs.gen("shootingSchedule")' },
     { id: 'annotatedScript',   cat: 'schedule',  title: 'Annotated Script',     sub: 'Scene-by-scene annotations in Script Studio (import script first)', fn: "AH.Router.go('script-editor')" },
+    { id: 'timelineGantt',     cat: 'schedule',  title: 'Timeline (Gantt)',     sub: 'Milestones & critical path · opens Timeline workspace', fn: "AH.Router.go('gantt')" },
     { id: 'callSheet',         cat: 'schedule',  title: 'Call Sheet',           sub: 'Crew & cast call times · D1 D2 D3…',     fn: 'AH.Docs.gen("callSheet")' },
     { id: 'dailyReport',       cat: 'schedule',  title: 'Daily Production Rpt', sub: 'DPR · scenes shot, issues, pickup list', fn: 'AH.Docs.gen("dailyReport")' },
 
@@ -10701,6 +10763,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     scriptBreakdown:   { color: 'is-aqua',   icon: '📋', desc: 'Scene-by-scene breakdown with cast, props, wardrobe & special requirements pulled live from your Script Studio.', badges: [{ t: 'Live data', c: 'aqua' }] },
     shootingSchedule:  { color: 'is-aqua',   icon: '🎬', desc: 'Full stripboard with day breaks, scene order, locations & estimated page count per shooting day.',                badges: [{ t: 'Live data', c: 'aqua' }] },
     annotatedScript:   { color: 'is-aqua',   icon: '📄', desc: 'Open the script in Script Studio with full breakdown annotations and PDF export.',                                 badges: [{ t: 'Requires import', c: 'violet' }] },
+    timelineGantt:     { color: 'is-aqua',   icon: '📈', desc: 'Production timeline with tasks, owners, and progress — stays in sync with schedule and wrap milestones.',        badges: [{ t: 'Workspace', c: 'violet' }] },
     callSheet:         { color: 'is-aqua',   icon: '📞', desc: "Today's call sheet with crew calltime, scenes, locations, weather, parking & emergency contacts.",                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }] },
     dailyReport:       { color: 'is-aqua',   icon: '📊', desc: 'End-of-day DPR — pages shot, scenes completed, overtime, camera rolls & next-day goals.',                          badges: [{ t: 'Daily', c: 'gold' }] },
 
@@ -10770,29 +10833,26 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'fin':        { lbl: '💰 Financials',                  color: 'is-mint',   hint: 'Budget snapshots & vendor agreements' }
     };
 
+    var tmplOrder = 0;
     var sectionsHTML = DOC_CATEGORIES.map(function (c) {
       var items = (byCat[c.k] || []).slice();
-      if (filter !== 'all' && c.k !== filter) return '';
-      if (q) {
-        var ql = q.toLowerCase();
-        items = items.filter(function (it) {
-          var meta = DOC_META[it.id] || {};
-          return (it.title + ' ' + (it.sub || '') + ' ' + (meta.desc || '')).toLowerCase().indexOf(ql) >= 0;
-        });
-      }
-      if (sort === 'az') items.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
       if (!items.length) return '';
       var meta = SECTION_META[c.k] || { lbl: c.t, color: 'is-mint', hint: c.d };
       var cardsHTML = items.map(function (it) {
         var dm = DOC_META[it.id] || { color: meta.color, icon: '📄', desc: it.sub || '', badges: [] };
         var disabled = it.id === 'annotatedScript' && (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length);
         var cls = 'doc-card ' + (dm.color || meta.color) + (disabled ? ' is-disabled' : '');
-        var click = disabled ? "toast('Import a script in Script Studio first','warn')" : ('AH.Docs.gen(\'' + it.id + '\')');
+        var click = "AH.DocsUI.execTemplate('" + clean(it.id) + "')";
+        var hay = (it.title + ' ' + (it.sub || '') + ' ' + (dm.desc || '')).toLowerCase().replace(/"/g, ' ');
         var hasLive = ['callSheet','dailyReport','castAndCrew','scriptBreakdown','shootingSchedule','safetyReport'].indexOf(it.id) >= 0;
         var badges = '<span class="doc-card__badge is-mint">PDF</span>';
-        if (hasLive) badges += '<span class="doc-card__badge is-aqua">Live data</span>';
+        if (it.id === 'annotatedScript' || it.id === 'timelineGantt') {
+          badges = '<span class="doc-card__badge is-violet">Workspace</span>';
+        } else if (hasLive) {
+          badges += '<span class="doc-card__badge is-aqua">Live data</span>';
+        }
         (dm.badges || []).forEach(function (b) { badges += '<span class="doc-card__badge is-' + (b.c || 'mint') + '">' + clean(b.t) + '</span>'; });
-        return '<div class="' + cls + '" data-doc-id="' + clean(it.id) + '" data-doc-name="' + clean((it.title || '').toLowerCase()) + '" onclick="' + click + '">' +
+        return '<div class="' + cls + '" data-doc-id="' + clean(it.id) + '" data-doc-cat="' + clean(c.k) + '" data-doc-name="' + clean((it.title || '').toLowerCase()) + '" data-doc-order="' + (tmplOrder++) + '" data-doc-hay="' + clean(hay) + '" onclick="' + click + '">' +
           '<div class="doc-card__top">' +
             '<div class="doc-card__icon">' + (dm.icon || ICONS.doc) + '</div>' +
             '<div style="min-width:0;flex:1;">' +
@@ -10802,16 +10862,17 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           '</div>' +
           '<div class="doc-card__footer">' +
             '<div class="doc-card__badges">' + badges + '</div>' +
-            '<button type="button" class="doc-card__cta" onclick="event.stopPropagation(); ' + click + '">' + (disabled ? 'Open Studio ↗' : 'Generate ↗') + '</button>' +
+            '<button type="button" class="doc-card__cta" onclick="event.stopPropagation();' + click + '">' + (disabled ? 'Open Studio ↗' : (it.id === 'timelineGantt' || it.id === 'annotatedScript' ? 'Open ↗' : 'Generate ↗')) + '</button>' +
           '</div>' +
         '</div>';
       }).join('');
-      return '<div class="doc-section-hd ' + meta.color + '" data-doc-cat="' + c.k + '">' +
+      return '<div class="doc-hub-section" data-doc-cat="' + c.k + '">' +
+        '<div class="doc-section-hd ' + meta.color + '">' +
         '<div class="doc-section-hd__lbl">' + meta.lbl + ' <span class="doc-section-hd__count">' + items.length + '</span></div>' +
         '<div class="doc-section-hd__line"></div>' +
         '<div class="doc-section-hd__hint">' + clean(meta.hint) + '</div>' +
       '</div>' +
-      '<div class="doc-grid--rich">' + cardsHTML + '</div>';
+      '<div class="doc-grid--rich">' + cardsHTML + '</div></div>';
     }).join('');
 
     var chips = [['all','All'],['schedule','Schedule'],['agreements','Agreements'],['legal','Legal'],['compliance','Compliance'],['fin','Financials']].map(function (x) {
@@ -10822,26 +10883,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     }).join('');
 
     var vaultList = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort });
-    var vaultHTML = vaultList.length ? vaultList.map(function (e) {
-      var lt = e.linkedTo || {};
-      var totalLinks = (lt.cast || []).length + (lt.crew || []).length + (lt.loc || []).length + (lt.scene || []).length;
-      var stamp = new Date(e.updatedAt || e.createdAt || Date.now());
-      var status = e.status || 'generated';
-      return '<div class="vault-row" data-vault-id="' + clean(e.id) + '" onclick="AH.Docs.viewEntry(\'' + clean(e.id) + '\')">' +
-        '<div class="vault-row__icon">' + ICONS.doc + '</div>' +
-        '<div style="min-width:0;">' +
-          '<div class="vault-row__title">' + clean(e.title) + '</div>' +
-          '<div class="vault-row__sub">' + clean(e.sub || '') + (totalLinks ? ' · ' + totalLinks + ' linked' : '') + '</div>' +
-        '</div>' +
-        '<div class="vault-row__pill is-' + clean(status) + '">' + clean(status) + '</div>' +
-        '<div class="vault-row__time">' + stamp.toLocaleDateString() + '</div>' +
-        '<div class="vault-row__actions">' +
-          '<button type="button" class="vault-row__act" title="Re-print PDF" onclick="event.stopPropagation(); AH.Docs.rePrint(\'' + clean(e.id) + '\')">↗</button>' +
-          '<button type="button" class="vault-row__act" title="Edit & regenerate" onclick="event.stopPropagation(); AH.Docs.editEntry(\'' + clean(e.id) + '\')">✎</button>' +
-          '<button type="button" class="vault-row__act" title="Delete" onclick="event.stopPropagation(); AH.Docs.removeEntry(\'' + clean(e.id) + '\')">×</button>' +
-        '</div>' +
-      '</div>';
-    }).join('') : '<div class="section__sub" style="padding:18px;text-align:center;">No documents in the vault yet — generate one from above.</div>';
+    var vaultHTML = AH.Docs.buildVaultHTML();
 
     return (
       AH.Views.renderHero(m, {
@@ -10881,6 +10923,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
               '<div class="doc-workflow__body"><div class="doc-workflow__title">Archive</div><div class="doc-workflow__sub">' + (vault.length ? vault.length + ' in vault · ' + archived.length + ' archived' : 'Vault is empty') + '</div></div>' +
             '</div>' +
           '</div>' +
+          AH.Docs.coherenceBarHTML() +
           // Stats
           '<div class="doc-stats">' +
             '<div class="doc-stats__cell"><div class="doc-stats__num">' + DOC_TEMPLATES.length + '</div><div class="doc-stats__lbl">Templates</div></div>' +
@@ -10901,6 +10944,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
             '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'scriptBreakdown\')">📋 Breakdown</button>' +
             '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'ndaAgreement\')">🔒 NDA</button>' +
             '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'safetyReport\')">⛑️ Safety</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Router.go(\'gantt\')" title="Milestones &amp; critical path">📈 Timeline</button>' +
             '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.exportVaultJSON()" title="Download vault as JSON">📦 Export vault</button>' +
           '</div>' +
           // Filters
@@ -10910,6 +10954,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
               '<option value="default"' + (sort === 'default' ? ' selected' : '') + '>Default order</option>' +
               '<option value="az"' + (sort === 'az' ? ' selected' : '') + '>A → Z</option>' +
               '<option value="old"' + (sort === 'old' ? ' selected' : '') + '>Oldest first</option>' +
+              '<option value="recent"' + (sort === 'recent' ? ' selected' : '') + '>Recently updated</option>' +
             '</select>' +
           '</div>' +
           '<div class="docs-chip-row" id="docs-hub-filters">' + chips + '</div>' +
@@ -10920,7 +10965,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         '<div class="card" style="margin-top:14px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px;">' +
             '<div>' +
-              '<div class="section__title" style="margin-bottom:4px;">Document vault · ' + vaultList.length + '</div>' +
+              '<div class="section__title" style="margin-bottom:4px;">Document vault · <span id="docs-vault-count">' + vaultList.length + '</span></div>' +
               '<div class="section__sub">Every generated doc is persisted with payload, status, and linked production data.</div>' +
             '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -10936,6 +10981,22 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   });
   AH.hooks['documents:mount'] = function () {
     if (AH._docsQTimer) clearTimeout(AH._docsQTimer);
+    if (AH._docBusOff) {
+      try { AH._docBusOff(); } catch (_) {}
+      AH._docBusOff = null;
+    }
+    function syncFilterChips() {
+      var fl = AH.Storage.local.get('ah_docs_filter', 'all');
+      $$('#docs-hub-filters .docs-chip').forEach(function (x) {
+        x.classList.toggle('is-active', (x.getAttribute('data-docs-filter') || 'all') === fl);
+      });
+    }
+    function syncStatusChips() {
+      var st = AH.Storage.local.get('ah_docs_status', 'all');
+      $$('#docs-hub-status .docs-chip').forEach(function (x) {
+        x.classList.toggle('is-active', (x.getAttribute('data-docs-status') || 'all') === st);
+      });
+    }
     var qIn = $('#docs-hub-q');
     if (qIn) {
       on(qIn, 'input', function () {
@@ -10943,24 +11004,52 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         if (AH._docsQTimer) clearTimeout(AH._docsQTimer);
         AH._docsQTimer = setTimeout(function () {
           AH.Storage.local.set('ah_docs_q', v);
-          AH.Router.go('documents');
+          if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
+          if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
         }, 280);
       });
     }
     var srt = $('#docs-hub-sort');
-    if (srt) on(srt, 'change', function () { AH.Storage.local.set('ah_docs_sort', srt.value || 'default'); AH.Router.go('documents'); });
+    if (srt) on(srt, 'change', function () {
+      AH.Storage.local.set('ah_docs_sort', srt.value || 'default');
+      if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
+      if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+    });
     $$('#docs-hub-filters .docs-chip').forEach(function (b) {
       on(b, 'click', function () {
         AH.Storage.local.set('ah_docs_filter', b.getAttribute('data-docs-filter') || 'all');
-        AH.Router.go('documents');
+        syncFilterChips();
+        if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
       });
     });
     $$('#docs-hub-status .docs-chip').forEach(function (b) {
       on(b, 'click', function () {
         AH.Storage.local.set('ah_docs_status', b.getAttribute('data-docs-status') || 'all');
-        AH.Router.go('documents');
+        syncStatusChips();
+        if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
       });
     });
+    syncFilterChips();
+    syncStatusChips();
+    if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
+
+    var offs = [];
+    function wire(ev, fn) { if (AH.Bus && AH.Bus.on) offs.push(AH.Bus.on(ev, fn)); }
+    function softRefresh() {
+      if (!AH.Router || AH.Router.current !== 'documents') return;
+      try { if (AH.DocsUI.refreshCoherenceBar) AH.DocsUI.refreshCoherenceBar(); } catch (_) {}
+      try { if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault(); } catch (_) {}
+      try { if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters(); } catch (_) {}
+    }
+    wire('production:switched', softRefresh);
+    wire('doc:generated', softRefresh);
+    wire('doc:status-changed', softRefresh);
+    wire('cast:updated', softRefresh);
+    wire('location:updated', softRefresh);
+    wire('schedule:updated', softRefresh);
+    wire('script:saved', softRefresh);
+    wire('risk:updated', softRefresh);
+    AH._docBusOff = function () { offs.forEach(function (o) { try { if (o) o(); } catch (_) {} }); };
   };
 
   // ── AH.Docs · vault, packs, status actions, gen dispatcher ───────────────
@@ -11064,6 +11153,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       if (opts.status && opts.status !== 'all') entries = entries.filter(function (e) { return (e.status || 'generated') === opts.status; });
       if (opts.sort === 'az') entries.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
       else if (opts.sort === 'old') entries.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+      else if (opts.sort === 'recent') entries.sort(function (a, b) { return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0); });
       return entries;
     }
     return { list: list, save: save, add: add, update: update, remove: remove, get: get, findLinks: findLinks, query: query };
@@ -11095,6 +11185,120 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       });
     } catch (_) {}
     return links;
+  };
+
+  // Snapshot production + narrative data for Documents coherence UI & prefills.
+  AH.Docs.coherenceSnapshot = function () {
+    var pid = STATE.activeProdId;
+    var cast = (typeof loadCast === 'function' ? loadCast() : []) || [];
+    var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+    var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+    var shots = AH.Storage.local.get('ah_shots_' + pid, []) || [];
+    var risks = (typeof loadRisk === 'function' ? loadRisk() : []) || [];
+    var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+    var sceneLines = lines.filter(function (l) { return l.t === 'scene'; });
+    var firstScene = (sceneLines[0] && sceneLines[0].x) ? String(sceneLines[0].x) : '';
+    var gaps = [];
+    if (!cast.length) gaps.push({ t: 'Add cast / crew', fn: "AH.Router.go('cast-crew')" });
+    if (!scenes.length && !sceneLines.length) gaps.push({ t: 'Import script or build stripboard', fn: "AH.Router.go('script-editor')" });
+    if (!locs.length) gaps.push({ t: 'Log locations', fn: "AH.Router.go('locations')" });
+    if (!risks.length) gaps.push({ t: 'Capture risks (insurance)', fn: "AH.Router.go('risk')" });
+    return {
+      castN: cast.length, locN: locs.length, scStrip: scenes.length, scScript: sceneLines.length,
+      shotN: shots.length, riskN: risks.length, firstScene: firstScene, gaps: gaps
+    };
+  };
+
+  AH.Docs.coherenceBarHTML = function () {
+    var s = AH.Docs.coherenceSnapshot();
+    function chip(label, val, ok, fn) {
+      var w = ok ? '' : ' is-weak';
+      return '<button type="button" class="doc-coh-chip' + w + '" onclick="' + fn + '"><span class="doc-coh-chip__v">' + String(val) + '</span><span class="doc-coh-chip__l">' + label + '</span></button>';
+    }
+    var sc = Math.max(s.scStrip || 0, s.scScript || 0);
+    var html = '<div class="doc-coh-bar" id="docs-coh-bar">' +
+      '<div class="doc-coh-bar__title">Live data mesh · pulled into PDFs &amp; vault links</div>' +
+      '<div class="doc-coh-bar__chips">' +
+        chip('People', s.castN, s.castN > 0, "AH.Router.go('cast-crew')") +
+        chip('Scenes', sc, sc > 0, "AH.Router.go('schedule')") +
+        chip('Locations', s.locN, s.locN > 0, "AH.Router.go('locations')") +
+        chip('Shots', s.shotN, s.shotN > 0, "AH.Router.go('shotlist')") +
+        chip('Risks', s.riskN, s.riskN > 0, "AH.Router.go('risk')") +
+      '</div>';
+    if (s.gaps && s.gaps.length) {
+      html += '<div class="doc-coh-gaps"><strong style="color:var(--fg-80);">Fill gaps for stronger docs:</strong> ';
+      html += s.gaps.map(function (g) {
+        return '<button type="button" onclick="' + g.fn + '">' + clean(g.t) + '</button>';
+      }).join('');
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  };
+
+  AH.Docs.buildVaultHTML = function () {
+    var q = AH.Storage.local.get('ah_docs_q', '');
+    var statusFilter = AH.Storage.local.get('ah_docs_status', 'all');
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var vaultList = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort });
+    if (!vaultList.length) {
+      return '<div class="section__sub" style="padding:18px;text-align:center;">No documents in the vault yet — generate one from above.</div>';
+    }
+    return vaultList.map(function (e) {
+      var lt = e.linkedTo || {};
+      var totalLinks = (lt.cast || []).length + (lt.crew || []).length + (lt.loc || []).length + (lt.scene || []).length;
+      var stamp = new Date(e.updatedAt || e.createdAt || Date.now());
+      var status = e.status || 'generated';
+      return '<div class="vault-row" data-vault-id="' + clean(e.id) + '" onclick="AH.Docs.viewEntry(\'' + clean(e.id) + '\')">' +
+        '<div class="vault-row__icon">' + ICONS.doc + '</div>' +
+        '<div style="min-width:0;">' +
+          '<div class="vault-row__title">' + clean(e.title) + '</div>' +
+          '<div class="vault-row__sub">' + clean(e.sub || '') + (totalLinks ? ' · ' + totalLinks + ' linked' : '') + '</div>' +
+        '</div>' +
+        '<div class="vault-row__pill is-' + clean(status) + '">' + clean(status) + '</div>' +
+        '<div class="vault-row__time">' + stamp.toLocaleDateString() + '</div>' +
+        '<div class="vault-row__actions">' +
+          '<button type="button" class="vault-row__act" title="Re-print PDF" onclick="event.stopPropagation(); AH.Docs.rePrint(\'' + clean(e.id) + '\')">↗</button>' +
+          '<button type="button" class="vault-row__act" title="Edit & regenerate" onclick="event.stopPropagation(); AH.Docs.editEntry(\'' + clean(e.id) + '\')">✎</button>' +
+          '<button type="button" class="vault-row__act" title="Delete" onclick="event.stopPropagation(); AH.Docs.removeEntry(\'' + clean(e.id) + '\')">×</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  AH.Docs.applyFieldCoherence = function (fields) {
+    if (!fields || !fields.length) return;
+    var pid = STATE.activeProdId;
+    var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+    var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+    var cast = (typeof loadCast === 'function' ? loadCast() : []) || [];
+    var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+    var today = new Date().toISOString().slice(0, 10);
+    var sceneTxt = '';
+    if (scenes.length) {
+      sceneTxt = scenes.map(function (s) {
+        return (s.n || '') + ' · ' + (s.title || '') + (s.loc ? ' — ' + s.loc : '');
+      }).join('\n');
+    } else {
+      sceneTxt = lines.filter(function (l) { return l.t === 'scene'; }).map(function (l) { return l.x; }).join('\n');
+    }
+    var L0 = locs[0] || {};
+    var locLine = [L0.name || L0.n, L0.address].filter(Boolean).join(' · ');
+    fields.forEach(function (f) {
+      if (f.group) return;
+      var id = f.id;
+      if (id === 'cs-date' && (f.def == null || f.def === '')) f.def = today;
+      if (id === 'dpr-date' && (f.def == null || f.def === '')) f.def = today;
+      if (id === 'cs-scenes' && (f.def == null || f.def === '') && sceneTxt) f.def = sceneTxt.slice(0, 4000);
+      if (id === 'cs-loc' && (f.def == null || f.def === '') && locLine) f.def = locLine;
+      if (id === 'cs-loc-addr' && (f.def == null || f.def === '') && (L0.address || L0.addr)) f.def = L0.address || L0.addr || '';
+      if (id === 'dpr-scenes' && (f.def == null || f.def === '') && scenes.length) {
+        f.def = scenes.map(function (s) { return s.n; }).filter(Boolean).join(', ');
+      }
+      if ((id === 'nda-party' || id === 'tr-party' || id === 'cm-party') && (f.def == null || f.def === '') && cast[0]) {
+        f.def = cast[0].name || cast[0].n || '';
+      }
+    });
   };
 
   // Backward-compatible: existing generators call AH.Docs._log('Call Sheet · D1').
@@ -11173,7 +11377,6 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     AH.Docs.vault.update(id, { status: status });
     toast('Document · ' + status);
     AH.Modal.close();
-    if (AH.Router.current === 'documents') AH.Router.go('documents');
   };
   AH.Docs.rePrint = function (id) {
     var e = AH.Docs.vault.get(id); if (!e) return;
@@ -11197,15 +11400,15 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   AH.Docs.removeEntry = function (id) {
     AH.Modal.confirm('Delete document', 'Remove this vault entry? Already-exported PDFs are not affected.', function () {
       AH.Docs.vault.remove(id);
-      if (AH.Router.current === 'documents') AH.Router.go('documents');
       toast('Document removed');
+      if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
     });
   };
   AH.Docs.clearVault = function () {
     AH.Modal.confirm('Clear vault', 'Delete every vault entry for the active production?', function () {
       AH.Docs.vault.save([]);
-      if (AH.Router.current === 'documents') AH.Router.go('documents');
       toast('Vault cleared');
+      if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
     });
   };
   AH.Docs.exportVaultJSON = function () {
@@ -11253,6 +11456,79 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   AH.DocsUI.investorPack  = function () { AH.Docs._runPack('Investor Pack',  AH.Docs.packs.investor); };
   AH.DocsUI.onboardingPack= function () { AH.Docs._runPack('Onboarding Pack',AH.Docs.packs.onboarding); };
   AH.DocsUI.wrapPack      = function () { AH.Docs._runPack('Wrap Pack',     AH.Docs.packs.wrap); };
+
+  AH.DocsUI.execTemplate = function (id) {
+    if (!id) return;
+    if (id === 'annotatedScript') {
+      if (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length) {
+        toast('Import a script in Script Studio first', 'warn');
+        return;
+      }
+      AH.Router.go('script-editor');
+      return;
+    }
+    if (id === 'timelineGantt') {
+      AH.Router.go('gantt');
+      return;
+    }
+    AH.Docs.gen(id);
+  };
+
+  AH.DocsUI.refreshVault = function () {
+    var body = $('#docs-vault-body');
+    if (!body) return;
+    body.innerHTML = AH.Docs.buildVaultHTML();
+    var q = AH.Storage.local.get('ah_docs_q', '');
+    var statusFilter = AH.Storage.local.get('ah_docs_status', 'all');
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var n = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort }).length;
+    var countEl = $('#docs-vault-count');
+    if (countEl) countEl.textContent = String(n);
+  };
+
+  AH.DocsUI.refreshCoherenceBar = function () {
+    var el = $('#docs-coh-bar');
+    if (!el) return;
+    el.outerHTML = AH.Docs.coherenceBarHTML();
+  };
+
+  AH.DocsUI.applyAllDocsFilters = function () {
+    var filter = AH.Storage.local.get('ah_docs_filter', 'all');
+    var q = (AH.Storage.local.get('ah_docs_q', '') || '').toLowerCase().trim();
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var hub = $('#docs-hub-body');
+    if (!hub) return;
+    $$('.doc-hub-section', hub).forEach(function (sec) {
+      var cat = sec.getAttribute('data-doc-cat') || '';
+      var showSec = filter === 'all' || filter === cat;
+      if (!showSec) {
+        sec.style.display = 'none';
+        return;
+      }
+      var cards = $$('.doc-card', sec);
+      var visible = 0;
+      cards.forEach(function (card) {
+        var hay = (card.getAttribute('data-doc-hay') || '').toLowerCase();
+        var match = !q || hay.indexOf(q) >= 0;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      sec.style.display = visible ? '' : 'none';
+    });
+    $$('.doc-hub-section .doc-grid--rich', hub).forEach(function (grid) {
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.doc-card'));
+      if (sort === 'az') {
+        cards.sort(function (a, b) {
+          return (a.getAttribute('data-doc-name') || '').localeCompare(b.getAttribute('data-doc-name') || '');
+        });
+      } else {
+        cards.sort(function (a, b) {
+          return parseInt(a.getAttribute('data-doc-order') || '0', 10) - parseInt(b.getAttribute('data-doc-order') || '0', 10);
+        });
+      }
+      cards.forEach(function (c) { grid.appendChild(c); });
+    });
+  };
 
   // ── Helpers shared by template generators ─────────────────────────────
   function gv(id) { var e = $('#' + id); return e ? (e.value || '').trim() : ''; }
@@ -11333,6 +11609,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
   function fieldModal(title, fields, onGenerate, extra) {
     var tplId = AH.Docs._lastTemplateId || 'misc';
+    try { AH.Docs.applyFieldCoherence(fields); } catch (_) {}
     // Render fields. A field with `group: '...'` renders a section header instead.
     var hasGroups = fields.some(function (f) { return !!f.group; });
     var html = '';
@@ -11443,7 +11720,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           AH.Docs.vault.add(draftEntry);
           toast('Draft saved to vault');
           AH.Modal.close();
-          if (AH.Router.current === 'documents') AH.Router.go('documents');
+          if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
         };
         // Generate.
         $('#doc-gen-btn').onclick = function () {
@@ -12290,20 +12567,6 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       PDF.openDoc(body, 'IC_Agreement_' + slugify(gv('ic-name') || 'Contractor'));
       AH.Modal.close(); AH.Docs._log('IC Agreement');
     });
-  };
-
-  AH.DocsUI = {
-    shootDayPack: function () {
-      var steps = ['callSheet', 'dailyReport', 'shootingSchedule', 'safetyReport'];
-      var i = 0;
-      function next() {
-        if (i >= steps.length) { toast('Shoot day pack queued — check PDF preview'); return; }
-        try { AH.Docs.gen(steps[i]); } catch (e) { toast('Pack step failed · ' + steps[i], 'error'); }
-        i++;
-        setTimeout(next, 400);
-      }
-      next();
-    }
   };
 
   // ══════════════════════════════════════════════════════════════════════════
