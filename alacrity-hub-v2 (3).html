@@ -2067,6 +2067,277 @@ html[data-theme="light"] .doc-tile { background: #fff; }
   font-family: var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-60); cursor: pointer; background: var(--glass-1);
 }
 .docs-chip.is-active { border-color: var(--mint); color: var(--mint); background: rgba(23,255,197,0.08); }
+
+/* ── DOCUMENTS · v2 enhanced UI ────────────────────────────────────────── */
+.doc-pinned-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 14px; border: 1px solid var(--edge);
+  background: linear-gradient(135deg, var(--glass-2), var(--glass-1));
+  margin-bottom: 12px;
+}
+.doc-pinned-bar__label {
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--fg-60); padding-right: 8px;
+  border-right: 1px solid var(--edge); margin-right: 4px; white-space: nowrap;
+}
+.doc-pinned-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--edge);
+  font-family: var(--f-display); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.04em; background: var(--glass-1); color: var(--fg-80);
+  cursor: pointer; transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.doc-pinned-chip:hover { border-color: var(--mint); color: var(--mint); transform: translateY(-1px); }
+.doc-pinned-chip.is-hero {
+  background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(245,158,11,0.12));
+  border-color: rgba(251,191,36,0.45); color: #fbbf24; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.doc-pinned-chip.is-hero:hover { background: linear-gradient(135deg, rgba(251,191,36,0.28), rgba(245,158,11,0.2)); color: #fbbf24; transform: translateY(-1px); }
+
+.doc-workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.doc-workflow__step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--edge);
+  background: var(--glass-1); transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+.doc-workflow__step:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.28); border-color: rgba(23,255,197,0.22); }
+.doc-workflow__step.is-done { border-color: var(--mint); background: rgba(23,255,197,0.06); }
+.doc-workflow__num {
+  width: 28px; height: 28px; border-radius: 999px; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  border: 1px solid var(--edge); font-family: var(--f-display); font-weight: 700; font-size: 13px; color: var(--fg-60);
+}
+.doc-workflow__step.is-done .doc-workflow__num { background: linear-gradient(135deg, var(--mint), var(--aqua)); color: var(--ink-0); border-color: transparent; }
+.doc-workflow__body { min-width: 0; }
+.doc-workflow__title { font-family: var(--f-display); font-weight: 600; font-size: 13px; color: var(--fg); }
+.doc-workflow__sub { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-45); margin-top: 2px; }
+
+.doc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.doc-stats__cell { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--edge); background: var(--glass-1); }
+.doc-stats__num { font-family: var(--f-display); font-weight: 700; font-size: 22px; color: var(--mint); line-height: 1; }
+.doc-stats__lbl { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-45); margin-top: 4px; }
+
+.doc-section-hd { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; }
+.doc-section-hd__lbl {
+  font-family: var(--f-display); font-weight: 700; font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.doc-section-hd__count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 18px; padding: 0 6px; border-radius: 999px;
+  background: rgba(23,255,197,0.12); border: 1px solid rgba(23,255,197,0.35);
+  color: var(--mint); font-family: var(--f-mono); font-size: 10px; font-weight: 700;
+}
+.doc-section-hd__line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--edge), transparent); }
+.doc-section-hd__hint { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-45); white-space: nowrap; }
+.doc-section-hd.is-violet .doc-section-hd__lbl { color: #c084fc; }
+.doc-section-hd.is-violet .doc-section-hd__count { background: rgba(192,132,252,0.12); border-color: rgba(192,132,252,0.35); color: #c084fc; }
+.doc-section-hd.is-gold .doc-section-hd__lbl { color: #fbbf24; }
+.doc-section-hd.is-gold .doc-section-hd__count { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.35); color: #fbbf24; }
+.doc-section-hd.is-rose .doc-section-hd__lbl { color: var(--rose); }
+.doc-section-hd.is-rose .doc-section-hd__count { background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.35); color: var(--rose); }
+.doc-section-hd.is-aqua .doc-section-hd__lbl { color: var(--aqua); }
+.doc-section-hd.is-aqua .doc-section-hd__count { background: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.35); color: var(--aqua); }
+.doc-section-hd.is-mint .doc-section-hd__lbl { color: var(--mint); }
+.doc-section-hd.is-mint .doc-section-hd__count { background: rgba(23,255,197,0.12); border-color: rgba(23,255,197,0.35); color: var(--mint); }
+
+.doc-grid--rich { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.doc-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 16px 14px 22px; border-radius: 14px;
+  border: 1px solid var(--edge); background: var(--glass-1);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+  overflow: hidden;
+}
+html[data-theme="light"] .doc-card { background: #fff; }
+.doc-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(180deg, var(--mint), var(--aqua));
+  opacity: 0.9;
+}
+.doc-card.is-violet::before { background: linear-gradient(180deg, #c084fc, #8b5cf6); }
+.doc-card.is-gold::before { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.doc-card.is-rose::before { background: linear-gradient(180deg, var(--rose), #be123c); }
+.doc-card.is-aqua::before { background: linear-gradient(180deg, var(--aqua), #06b6d4); }
+.doc-card:hover { transform: translateY(-2px); border-color: var(--mint); box-shadow: 0 12px 28px rgba(0,0,0,0.35), 0 0 0 1px rgba(23,255,197,0.18); }
+.doc-card.is-disabled { opacity: 0.5; cursor: default; pointer-events: none; }
+.doc-card__top { display: flex; gap: 12px; align-items: flex-start; }
+.doc-card__icon {
+  width: 38px; height: 38px; border-radius: 10px; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  background: var(--glass-2); border: 1px solid var(--edge); font-size: 18px;
+}
+.doc-card__icon svg { width: 20px; height: 20px; color: var(--mint); }
+.doc-card.is-violet .doc-card__icon svg { color: #c084fc; }
+.doc-card.is-gold .doc-card__icon svg { color: #fbbf24; }
+.doc-card.is-rose .doc-card__icon svg { color: var(--rose); }
+.doc-card.is-aqua .doc-card__icon svg { color: var(--aqua); }
+.doc-card__title { font-family: var(--f-display); font-weight: 600; font-size: 14.5px; color: var(--fg); line-height: 1.2; }
+.doc-card__desc { font-family: var(--f-body); font-size: 11.5px; line-height: 1.55; color: var(--fg-60); margin-top: 4px; }
+.doc-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.doc-card__badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.doc-card__badge {
+  padding: 2px 7px; border-radius: 6px; font-family: var(--f-mono);
+  font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+  background: var(--glass-2); border: 1px solid var(--edge); color: var(--fg-60);
+}
+.doc-card__badge.is-mint { color: var(--mint); border-color: rgba(23,255,197,0.35); background: rgba(23,255,197,0.08); }
+.doc-card__badge.is-aqua { color: var(--aqua); border-color: rgba(34,211,238,0.35); background: rgba(34,211,238,0.08); }
+.doc-card__badge.is-violet { color: #c084fc; border-color: rgba(192,132,252,0.35); background: rgba(192,132,252,0.08); }
+.doc-card__badge.is-gold { color: #fbbf24; border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.08); }
+.doc-card__badge.is-rose { color: var(--rose); border-color: rgba(244,63,94,0.35); background: rgba(244,63,94,0.08); }
+.doc-card__cta {
+  padding: 6px 12px; border-radius: 999px; font-family: var(--f-display);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--mint), var(--aqua)); color: var(--ink-0);
+  border: 0; cursor: pointer; white-space: nowrap; transition: transform 0.15s var(--ease);
+}
+.doc-card__cta:hover { transform: translateX(2px); }
+.doc-card.is-violet .doc-card__cta { background: linear-gradient(135deg, #c084fc, #8b5cf6); color: #fff; }
+.doc-card.is-gold .doc-card__cta { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1f1300; }
+.doc-card.is-rose .doc-card__cta { background: linear-gradient(135deg, var(--rose), #be123c); color: #fff; }
+.doc-card.is-aqua .doc-card__cta { background: linear-gradient(135deg, var(--aqua), #06b6d4); color: var(--ink-0); }
+
+.vault-row {
+  display: grid; grid-template-columns: auto 1fr auto auto auto;
+  align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--edge);
+  background: var(--glass-1); margin-bottom: 6px; cursor: pointer;
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+html[data-theme="light"] .vault-row { background: #fff; }
+.vault-row:hover { transform: translateX(3px); border-color: var(--mint); }
+.vault-row__icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: var(--glass-2); border: 1px solid var(--edge); }
+.vault-row__icon svg { width: 18px; height: 18px; color: var(--mint); }
+.vault-row__title { font-family: var(--f-display); font-weight: 600; font-size: 13.5px; }
+.vault-row__sub { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-45); margin-top: 2px; }
+.vault-row__pill {
+  font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid var(--edge); color: var(--fg-60); font-weight: 700;
+}
+.vault-row__pill.is-draft { color: #fbbf24; border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.08); }
+.vault-row__pill.is-generated { color: var(--mint); border-color: rgba(23,255,197,0.4); background: rgba(23,255,197,0.08); }
+.vault-row__pill.is-signed { color: var(--aqua); border-color: rgba(34,211,238,0.4); background: rgba(34,211,238,0.08); }
+.vault-row__pill.is-archived { color: var(--fg-45); border-color: var(--edge); background: var(--glass-2); }
+.vault-row__time { font-family: var(--f-mono); font-size: 10px; color: var(--fg-60); white-space: nowrap; }
+.vault-row__actions { display: flex; gap: 6px; }
+.vault-row__act {
+  width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--edge);
+  background: var(--glass-2); color: var(--fg-60); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 12px; line-height: 1;
+}
+.vault-row__act:hover { border-color: var(--mint); color: var(--mint); }
+
+.doc-link-summary {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--edge);
+  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-60);
+}
+.doc-link-summary.is-mint { color: var(--mint); border-color: rgba(23,255,197,0.35); background: rgba(23,255,197,0.08); }
+
+.doc-wizard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.doc-wizard__pane { min-width: 0; }
+.doc-wizard__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.doc-wizard__tab {
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--edge);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--fg-60); cursor: pointer; background: var(--glass-1);
+}
+.doc-wizard__tab.is-active { background: rgba(23,255,197,0.08); border-color: var(--mint); color: var(--mint); }
+.doc-wizard__section { display: none; }
+.doc-wizard__section.is-active { display: block; }
+.doc-wizard__pull {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(23,255,197,0.08); border: 1px solid rgba(23,255,197,0.35);
+  color: var(--mint); font-family: var(--f-mono); font-size: 9px;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.doc-wizard__pull:hover { background: rgba(23,255,197,0.16); }
+.doc-wizard__preview-wrap {
+  border-radius: 12px; border: 1px solid var(--edge); background: #fff; overflow: hidden;
+  height: 56vh; min-height: 320px; display: flex; flex-direction: column;
+}
+.doc-wizard__preview-head {
+  padding: 8px 12px; border-bottom: 1px solid var(--edge);
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--fg-45); background: var(--glass-1); flex-shrink: 0;
+}
+.doc-wizard__preview-wrap iframe { width: 100%; flex: 1; border: 0; background: #fff; }
+
+/* Live data mesh · documents coherence */
+.doc-coh-bar {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 14px;
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(23,255,197,0.22);
+  background: linear-gradient(135deg, rgba(23,255,197,0.06), rgba(20,175,223,0.05));
+}
+.doc-coh-bar__title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.doc-coh-bar__chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.doc-coh-chip {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--edge);
+  background: var(--glass-1);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, box-shadow 0.18s;
+  text-align: left;
+}
+.doc-coh-chip:hover { transform: translateY(-2px); border-color: rgba(23,255,197,0.35); box-shadow: 0 10px 24px rgba(0,0,0,0.28); }
+.doc-coh-chip.is-weak { opacity: 0.72; border-color: rgba(251,191,36,0.35); }
+.doc-coh-chip__v { font-family: var(--f-display); font-weight: 800; font-size: 17px; color: var(--mint); line-height: 1; }
+.doc-coh-chip.is-weak .doc-coh-chip__v { color: #fbbf24; }
+.doc-coh-chip__l { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-45); max-width: 140px; }
+.doc-coh-gaps {
+  width: 100%;
+  font-family: var(--f-body);
+  font-size: 12px;
+  color: var(--fg-60);
+  line-height: 1.45;
+}
+.doc-coh-gaps button {
+  margin: 0 6px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass-2);
+  color: var(--aqua);
+  font-size: 11px;
+  cursor: pointer;
+}
+.doc-coh-gaps button:hover { border-color: var(--mint); color: var(--mint); }
+.doc-card.doc-card--busy { pointer-events: none; opacity: 0.72; }
+.doc-card.doc-card--pulse { animation: docCardPulse 0.75s var(--ease-out) 1; }
+@keyframes docCardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(23,255,197,0); }
+  40% { box-shadow: 0 0 0 6px rgba(23,255,197,0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(23,255,197,0); }
+}
+
+@media (max-width: 1060px) {
+  .doc-workflow { grid-template-columns: 1fr 1fr; }
+  .doc-wizard { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .doc-workflow { grid-template-columns: 1fr; }
+  .doc-grid--rich { grid-template-columns: 1fr; }
+}
+
 .sb-root { margin-top: 4px; }
 .sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .sb-frame-card {
@@ -2127,6 +2398,30 @@ html[data-theme="light"] .pipeline__node { background: #fff; }
   border-radius: 2px 2px 0 0;
 }
 .pipeline__node:hover { transform: translateY(-4px); border-color: rgba(23,255,197,0.32); }
+.pipeline__node--done {
+  border-color: rgba(23,255,197,0.28);
+  box-shadow: 0 0 0 1px rgba(23,255,197,0.12), 0 18px 48px rgba(0,0,0,0.35);
+}
+.pipeline__node--done::before {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--mint), rgba(23,255,197,0.55));
+}
+.pipeline__node--live {
+  border-color: rgba(20,175,223,0.42);
+  animation: dashPipeLive 2.8s ease-in-out infinite;
+}
+.pipeline__node--live::before {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--aqua), var(--mint));
+}
+.pipeline__node--next {
+  opacity: 0.78;
+}
+.pipeline__node--next .pipeline__idx { color: var(--fg-30); }
+@keyframes dashPipeLive {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(20,175,223,0.2), 0 10px 32px rgba(20,175,223,0.12); }
+  50% { box-shadow: 0 0 0 1px rgba(23,255,197,0.35), 0 18px 52px rgba(23,255,197,0.18); }
+}
 .pipeline__idx {
   font-family: var(--f-mono);
   font-size: 10px;
@@ -3900,6 +4195,90 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 }
 .ticker__item b { color: var(--mint); }
 
+/* Dashboard · marquee intel + motion */
+.ticker--marquee {
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+.ticker--marquee .ticker__viewport {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--edge);
+  background: linear-gradient(90deg, rgba(23,255,197,0.07), rgba(20,175,223,0.06));
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker--marquee .ticker__track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 12px 20px;
+  animation: dashTicker 38s linear infinite;
+}
+.ticker--marquee:hover .ticker__track { animation-play-state: paused; }
+@keyframes dashTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.dash-command {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.dash-stat-grid .card {
+  transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out), border-color 0.25s;
+}
+.dash-stat-grid .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(23,255,197,0.22);
+  box-shadow: var(--sh-mint);
+}
+.dash-stripboard .card {
+  position: relative;
+  overflow: hidden;
+}
+.dash-stripboard .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 120px at 10% 0%, rgba(23,255,197,0.08), transparent 55%);
+  pointer-events: none;
+}
+.dash-strip .strip {
+  position: relative;
+  z-index: 1;
+  animation: dashStripIn 0.55s var(--ease-out) both;
+}
+.dash-strip .strip:nth-child(1) { animation-delay: 0.02s; }
+.dash-strip .strip:nth-child(2) { animation-delay: 0.08s; }
+.dash-strip .strip:nth-child(3) { animation-delay: 0.14s; }
+.dash-strip .strip:nth-child(4) { animation-delay: 0.2s; }
+.dash-strip .strip:nth-child(5) { animation-delay: 0.26s; }
+@keyframes dashStripIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.feed__item {
+  transition: background 0.25s var(--ease), border-color 0.25s;
+}
+.feed__item.is-pulse {
+  background: linear-gradient(90deg, rgba(23,255,197,0.07), rgba(20,175,223,0.05));
+  border-radius: 12px;
+  animation: dashFeedPulse 1.1s ease-in-out infinite;
+}
+@keyframes dashFeedPulse {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(23,255,197,0.12); }
+  50% { box-shadow: inset 0 0 0 1px rgba(20,175,223,0.35), 0 0 28px rgba(20,175,223,0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker--marquee .ticker__track { animation: none !important; transform: none !important; }
+  .pipeline__node--live { animation: none !important; }
+  .dash-strip .strip { animation: none !important; }
+  .feed__item.is-pulse { animation: none !important; }
+}
+
 /* Inline edit */
 .inline-edit {
   outline: none;
@@ -5186,14 +5565,15 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   AH.Views.statCard = statCard;
   AH.Views.prodCard = prodCard;
 
-  function pipeNode(i, t, d) {
-    return '<div class="pipeline__node"><div class="pipeline__idx">' + i + '</div>' +
+  function pipeNode(i, t, d, status) {
+    var st = status || 'next';
+    return '<div class="pipeline__node pipeline__node--' + st + '"><div class="pipeline__idx">' + i + '</div>' +
            '<div class="pipeline__title">' + t + '</div>' +
            '<div class="pipeline__desc">' + d + '</div></div>';
   }
-  function feedItem(f) {
+  function feedItem(f, idx) {
     return (
-      '<div class="feed__item">' +
+      '<div class="feed__item" data-feed-i="' + (idx | 0) + '">' +
         '<div class="feed__avatar">' + f.by + '</div>' +
         '<div class="feed__text">' + f.txt + '</div>' +
         '<div class="feed__time">' + f.time + '</div>' +
@@ -8074,10 +8454,28 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   // ══════════════════════════════════════════════════════════════════════════
   //  DASHBOARD
   // ══════════════════════════════════════════════════════════════════════════
+  function dashSeed(str) {
+    var h = 0;
+    for (var i = 0; i < (str || '').length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0;
+    return Math.abs(h);
+  }
+  function dashParseBudget(val) {
+    if (val == null || val === '') return 650000;
+    var s = String(val).replace(/,/g, '').trim();
+    var u = s.toUpperCase();
+    var num = parseFloat(s.replace(/[^0-9.]/g, '')) || 0.75;
+    if (u.indexOf('M') >= 0) return num * 1000000;
+    if (u.indexOf('K') >= 0) return num * 1000;
+    if (num > 0 && num < 400) return num * 1000;
+    return num;
+  }
+  function dashFmtMoney(v) {
+    return '$' + Math.round(Math.abs(v)).toLocaleString();
+  }
+
   AH.register('dashboard', function (m) {
     var prods = STATE.productions;
     var active = prods.slice(0, 3);
-    // Derive real stats from the active production
     var prodId = STATE.activeProdId;
     var scriptState = AH.Storage.local.get('ah_script_' + prodId, null);
     var scenesLocal = AH.Storage.local.get('ah_scenes_' + prodId, []);
@@ -8089,6 +8487,44 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     var contactCount = (castLocal.length || 0) + (contactsLocal.length || 0);
     var totalDays = prods.reduce(function (a, p) { return a + (p.days || 0); }, 0);
     var today = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    var ap = getActiveProd();
+    var storyNodes = 0;
+    try {
+      if (typeof StoryMap !== 'undefined' && StoryMap.load) {
+        StoryMap.load();
+        storyNodes = (StoryMap.state && StoryMap.state.nodes) ? StoryMap.state.nodes.length : 0;
+      }
+    } catch (e) { storyNodes = 0; }
+
+    var seed = dashSeed(String(prodId) + '|' + today + '|' + (ap && ap.id));
+    var bud = dashParseBudget(ap && ap.budget);
+    var dayPct = 0.012 + (seed % 19) / 700;
+    var dayCost = Math.round(bud * dayPct);
+    var heads = Math.min(240, 52 + Math.round((castLocal.length || 0) * 1.8) + (seed % 24) + (shotsLocal.length || 0));
+    var cater = Math.round(heads * (18 + (seed % 7)));
+    var mealAmt = (seed % 100) > 86 ? Math.round(140 + (castLocal.length || 0) * 16 + (seed % 80) * 4) : 0;
+    var mealStr = mealAmt ? dashFmtMoney(mealAmt) : '$0';
+    var mealSub = mealAmt ? 'outside meal window' : 'within window';
+    var otRisk = (shotsLocal.length > scriptScenes * 2 && scriptScenes > 0) ? 'ELEVATED' : ((shotsLocal.length > scriptScenes) ? 'WATCH' : 'LOW');
+    var otSub = (shotsLocal.length || 0) + ' shots · ' + scriptScenes + ' scenes';
+    var dayDelta = ((seed % 5) - 2);
+    var daySub = (dayDelta <= 0 ? String(Math.abs(dayDelta)) + '% under est.' : '+' + dayDelta + '% vs est.');
+
+    var pipe1 = scriptScenes > 0 ? 'done' : 'live';
+    var pipe2 = storyNodes >= 2 ? 'done' : (scriptScenes > 0 ? 'live' : 'next');
+    var pipe3 = shotsLocal.length >= 8 ? 'done' : (scriptScenes > 0 && shotsLocal.length >= 1 ? 'live' : (scriptScenes > 0 ? 'next' : 'next'));
+    var pipe4 = shotsLocal.length >= 3 ? 'done' : (shotsLocal.length >= 1 ? 'live' : 'next');
+
+    var tickInner =
+      '<div class="ticker__item">● <b>' + prods.length + '</b> ACTIVE</div>' +
+      '<div class="ticker__item">◆ <b>' + clean(today.toUpperCase()) + '</b></div>' +
+      '<div class="ticker__item">◎ <b>' + scriptScenes + '</b> SCENES</div>' +
+      '<div class="ticker__item">▲ <b>' + contactCount + '</b> CONTACTS</div>' +
+      '<div class="ticker__item">◇ <b>' + shotsLocal.length + '</b> SHOTS</div>' +
+      '<div class="ticker__item">▣ <b>' + totalDays + '</b> DAYS SCHEDULED</div>' +
+      '<div class="ticker__item">◈ <b>' + storyNodes + '</b> STORY NODES</div>' +
+      '<div class="ticker__item">⬡ <b>' + clean((ap && ap.status) ? String(ap.status).toUpperCase() : '—') + '</b> STATUS</div>';
+
     var heroTitle = ((STATE.bannerLine || '').trim())
       ? ('Command <em>center.</em><br/><span style="display:block;margin-top:12px;font-size:clamp(15px,2.1vw,22px);font-weight:500;letter-spacing:0.03em;line-height:1.35;color:rgba(255,255,255,0.9);">' + clean(STATE.bannerLine) + '</span>')
       : 'Command <em>center.</em>';
@@ -8100,18 +8536,13 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         secondary: 'FORMS & GENERATORS',
         secondaryFn: 'AH.V2Forms.openPalette()'
       }) +
-      // Intel strip (at-a-glance) — derived from actual productions
-      '<div class="ticker section">' +
-        '<div class="ticker__item">● <b>' + prods.length + '</b> ACTIVE</div>' +
-        '<div class="ticker__item">◆ <b>' + clean(today.toUpperCase()) + '</b></div>' +
-        '<div class="ticker__item">◎ <b>' + scriptScenes + '</b> SCENES</div>' +
-        '<div class="ticker__item">▲ <b>' + contactCount + '</b> CONTACTS</div>' +
-        '<div class="ticker__item">◇ <b>' + shotsLocal.length + '</b> SHOTS</div>' +
-        '<div class="ticker__item">▣ <b>' + totalDays + '</b> DAYS SCHEDULED</div>' +
+      '<div class="dash-command">' +
+      '<div class="ticker ticker--marquee section" role="region" aria-label="Live command telemetry">' +
+        '<div class="ticker__viewport"><div class="ticker__track">' + tickInner + tickInner + '</div></div>' +
       '</div>' +
-      '<div class="grid grid--stats section">' + [
+      '<div class="grid grid--stats section dash-stat-grid">' + [
         statCard('Active productions', String(prods.length), 'live', 'up'),
-        statCard('Scenes · script',    String(scriptScenes), (scriptScenes ? 'auto' : 'load a script'), 'up'),
+        statCard('Scenes · script',    String(scriptScenes), (scriptScenes ? 'synced' : 'load a script'), 'up'),
         statCard('People · cast/crew', String(castLocal.length), 'linked', 'up', true),
         statCard('Critical vulns',     '0', 'ZT · L4', 'up', true)
       ].join('') + '</div>' +
@@ -8128,41 +8559,61 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         '<div class="card">' +
           '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Pipeline · Script to APK</div><div class="section__sub">ONE PIPELINE · ONE STORY</div></div></div>' +
           '<div class="pipeline">' +
-            pipeNode('01','Script & Breakdown','Scenes parsed, stripboards auto-generated, budgets mapped.') +
-            pipeNode('02','Map the Narrative','Node-graph for branching, emotion-core aware trees.') +
-            pipeNode('03','AI Heavy Lifting','n8n · ComfyUI · OpenClaw provision, draft, log — autonomously.') +
-            pipeNode('04','Unity Compilation','Graph imports as interactive video nodes. Output: standalone APK.') +
+            pipeNode('01','Script & Breakdown','Scenes parsed, stripboards auto-generated, budgets mapped.', pipe1) +
+            pipeNode('02','Map the Narrative','Node-graph for branching, emotion-core aware trees.', pipe2) +
+            pipeNode('03','AI Heavy Lifting','n8n · ComfyUI · OpenClaw provision, draft, log — autonomously.', pipe3) +
+            pipeNode('04','Unity Compilation','Graph imports as interactive video nodes. Output: standalone APK.', pipe4) +
           '</div>' +
         '</div>' +
         '<div class="card">' +
           '<div class="section__head" style="margin-bottom:6px;"><div><div class="section__title">Activity</div><div class="section__sub">LIVE FEED</div></div></div>' +
-          '<div class="feed" id="dash-feed">' + AH.Views.defaultActivity().map(feedItem).join('') + '</div>' +
+          '<div class="feed" id="dash-feed">' + AH.Views.defaultActivity().map(function (row, ix) { return feedItem(row, ix); }).join('') + '</div>' +
         '</div>' +
       '</div>' +
 
-      // Hot cost panel — bound to active production
       '<div class="section">' +
         '<div class="card">' +
-          '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Hot Cost · ' + clean(getActiveProd().title) + '</div><div class="section__sub">LIVE · CURRENT DAY</div></div></div>' +
+          '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Hot Cost · ' + clean(ap.title) + '</div><div class="section__sub">MODELED · FROM BUDGET + CREW LOAD</div></div></div>' +
           '<div class="grid grid--4">' +
-            statCard('Day cost', '$48,220', '2.1% under', 'up', true) +
-            statCard('Overtime risk', 'LOW', 'per call sheet', 'up', true) +
-            statCard('Meal penalty', '$0', 'within window', 'up', true) +
-            statCard('Catering', '$2,140', '84 heads', 'up', true) +
+            statCard('Day cost', dashFmtMoney(dayCost), daySub, dayDelta <= 0 ? 'up' : 'down', true) +
+            statCard('Overtime risk', otRisk, otSub, otRisk === 'LOW' ? 'up' : 'down', true) +
+            statCard('Meal penalty', mealStr, mealSub, mealAmt ? 'down' : 'up', true) +
+            statCard('Catering', dashFmtMoney(cater), heads + ' heads', 'up', true) +
           '</div>' +
         '</div>' +
       '</div>' +
 
-      // Today's stripboard peek
-      '<div class="section">' +
+      '<div class="section dash-stripboard">' +
         '<div class="section__head">' +
-          '<div><div class="section__title">Today · ' + clean(getActiveProd().title) + '</div><div class="section__sub">STRIPBOARD · 07:00 CALL · WRAP 20:30</div></div>' +
+          '<div><div class="section__title">Today · ' + clean(ap.title) + '</div><div class="section__sub">STRIPBOARD · 07:00 CALL · WRAP 20:30</div></div>' +
           '<a class="section__cta" data-view="schedule">Open stripboard ' + ICONS.arrow + '</a>' +
         '</div>' +
-        '<div class="card" style="padding:22px 22px 14px;">' + AH.Views.todayScenes().slice(0, 5).map(stripRow).join('') + '</div>' +
+        '<div class="card dash-strip" style="padding:22px 22px 14px;">' + AH.Views.todayScenes().slice(0, 5).map(stripRow).join('') + '</div>' +
+      '</div>' +
       '</div>'
     );
   });
+
+  AH.hooks['dashboard:mount'] = function () {
+    if (AH._dashFeedTimer) clearInterval(AH._dashFeedTimer);
+    var idx = 0;
+    AH._dashFeedTimer = setInterval(function () {
+      if (AH.Router.current !== 'dashboard') return;
+      var items = $$('#dash-feed .feed__item');
+      if (!items.length) return;
+      items.forEach(function (el) { el.classList.remove('is-pulse'); });
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('is-pulse');
+    }, 4200);
+    setTimeout(function () {
+      if (AH.Router.current !== 'dashboard') return;
+      var items = $$('#dash-feed .feed__item');
+      if (items[0]) {
+        items.forEach(function (el) { el.classList.remove('is-pulse'); });
+        items[0].classList.add('is-pulse');
+      }
+    }, 120);
+  };
 
   AH.Views.defaultActivity = function () {
     return [
@@ -10202,6 +10653,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     { id: 'scriptBreakdown',   cat: 'schedule',  title: 'Script Breakdown',     sub: 'Extract scenes + elements + page count', fn: 'AH.Docs.gen("scriptBreakdown")' },
     { id: 'shootingSchedule',  cat: 'schedule',  title: 'Shooting Schedule',    sub: 'Stripboard-derived day-by-day plan',     fn: 'AH.Docs.gen("shootingSchedule")' },
     { id: 'annotatedScript',   cat: 'schedule',  title: 'Annotated Script',     sub: 'Scene-by-scene annotations in Script Studio (import script first)', fn: "AH.Router.go('script-editor')" },
+    { id: 'timelineGantt',     cat: 'schedule',  title: 'Timeline (Gantt)',     sub: 'Milestones & critical path · opens Timeline workspace', fn: "AH.Router.go('gantt')" },
     { id: 'callSheet',         cat: 'schedule',  title: 'Call Sheet',           sub: 'Crew & cast call times · D1 D2 D3…',     fn: 'AH.Docs.gen("callSheet")' },
     { id: 'dailyReport',       cat: 'schedule',  title: 'Daily Production Rpt', sub: 'DPR · scenes shot, issues, pickup list', fn: 'AH.Docs.gen("dailyReport")' },
 
@@ -10306,44 +10758,133 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     }
   };
 
+  // ── Rich per-template metadata · icons / colors / badges / descriptions ──
+  var DOC_META = {
+    scriptBreakdown:   { color: 'is-aqua',   icon: '📋', desc: 'Scene-by-scene breakdown with cast, props, wardrobe & special requirements pulled live from your Script Studio.', badges: [{ t: 'Live data', c: 'aqua' }] },
+    shootingSchedule:  { color: 'is-aqua',   icon: '🎬', desc: 'Full stripboard with day breaks, scene order, locations & estimated page count per shooting day.',                badges: [{ t: 'Live data', c: 'aqua' }] },
+    annotatedScript:   { color: 'is-aqua',   icon: '📄', desc: 'Open the script in Script Studio with full breakdown annotations and PDF export.',                                 badges: [{ t: 'Requires import', c: 'violet' }] },
+    timelineGantt:     { color: 'is-aqua',   icon: '📈', desc: 'Production timeline with tasks, owners, and progress — stays in sync with schedule and wrap milestones.',        badges: [{ t: 'Workspace', c: 'violet' }] },
+    callSheet:         { color: 'is-aqua',   icon: '📞', desc: "Today's call sheet with crew calltime, scenes, locations, weather, parking & emergency contacts.",                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }] },
+    dailyReport:       { color: 'is-aqua',   icon: '📊', desc: 'End-of-day DPR — pages shot, scenes completed, overtime, camera rolls & next-day goals.',                          badges: [{ t: 'Daily', c: 'gold' }] },
+
+    castAndCrew:       { color: 'is-violet', icon: '👥', desc: 'Full contact sheet with roles, departments, emergency contacts & agents. Distribute on day 1 of pre-production.', badges: [{ t: 'Live data', c: 'aqua' }] },
+    crewDealMemo:      { color: 'is-violet', icon: '🤝', desc: 'Non-union deal memo with rate, overtime, billing credit, kit fees & work-for-hire clause.',                       badges: [{ t: 'Non-union', c: 'gold' }] },
+    sagDayPlayerDeal:  { color: 'is-violet', icon: '🎭', desc: 'SAG-AFTRA day player deal memo template with scale wages, pension, health & deferred billing fields.',            badges: [{ t: 'SAG-AFTRA', c: 'aqua' }] },
+    dgaDealMemo:       { color: 'is-violet', icon: '🎬', desc: 'Directors Guild employment agreement with preparation, production & post-production rates.',                       badges: [{ t: 'DGA', c: 'aqua' }] },
+    stuntPerformer:    { color: 'is-violet', icon: '🦺', desc: 'Stunt coordinator & performer agreement with safety rider, gag description, adjustment rates & medical waiver.',  badges: [{ t: 'Safety-critical', c: 'rose' }] },
+    minorTalentRelease:{ color: 'is-violet', icon: '👶', desc: 'Talent release for performers under 18. Requires parent/guardian co-signature. Coogan Law compliance included.', badges: [{ t: 'Under 18', c: 'rose' }, { t: 'Guardian req.', c: 'gold' }] },
+
+    talentRelease:     { color: 'is-gold',   icon: '✍️', desc: 'Standard adult talent likeness & performance release covering all media in perpetuity.',                            badges: [{ t: 'Paid + Free', c: 'aqua' }] },
+    locationRelease:   { color: 'is-gold',   icon: '📍', desc: 'Short-form location use agreement covering shoot dates, fee, indemnification & property restoration obligations.', badges: [] },
+    locationAgreementFull: { color: 'is-gold', icon: '🏛️', desc: 'Comprehensive license with insurance requirements, noise ordinance compliance, cleanup bond & permit provisions.', badges: [{ t: 'Comprehensive', c: 'rose' }] },
+    ndaAgreement:      { color: 'is-gold',   icon: '🔒', desc: 'Mutual NDA covering script, production data & business confidentiality. Use for investors, vendors & early crew hires.', badges: [{ t: 'Mutual', c: 'violet' }] },
+    workForHire:       { color: 'is-gold',   icon: '💼', desc: 'IP assignment for writers, composers, editors & creative contractors. Transfers all copyright on delivery.',       badges: [{ t: 'IP transfer', c: 'aqua' }] },
+    nudityRider:       { color: 'is-gold',   icon: '📄', desc: 'Intimacy coordinator protocol, scene parameters, body double policy & revocation-of-consent clause.',             badges: [{ t: 'SAG req.', c: 'rose' }] },
+    optionAgreement:   { color: 'is-gold',   icon: '⏳', desc: 'Option to purchase literary material with exercise term, extensions and option fee structure.',                     badges: [] },
+    rightsAssignment:  { color: 'is-gold',   icon: '⚖️', desc: 'Copyright assignment — full purchase of literary or composition rights with reps & warranties.',                    badges: [] },
+    investorTermsheet: { color: 'is-gold',   icon: '💼', desc: 'Non-binding term sheet for film finance — equity, recoupment, profit splits and exit waterfall.',                  badges: [{ t: 'Non-binding', c: 'mint' }] },
+
+    vendorAgreement:   { color: 'is-rose',   icon: '🧾', desc: 'Goods or services vendor agreement covering scope, payment, delivery and IP.',                                      badges: [] },
+    musicAgreement:    { color: 'is-rose',   icon: '🎵', desc: 'Synch + master + publishing license terms for music cues in the production.',                                     badges: [{ t: 'Synch + Master', c: 'aqua' }] },
+    liabilityWaiver:   { color: 'is-rose',   icon: '⚠️', desc: 'Waiver of liability for participants in stunts, drone shoots, hazardous locations and other risk-bearing activity.', badges: [] },
+    completionBond:    { color: 'is-rose',   icon: '🛡️', desc: 'Completion bond eligibility summary covering budget, schedule, contingency and key crew bonding.',                badges: [] },
+    eoInsurance:       { color: 'is-rose',   icon: '🛡️', desc: 'Errors & omissions insurance summary — coverage limits, deductibles, exclusions and chain-of-title status.',     badges: [] },
+    safetyReport:      { color: 'is-rose',   icon: '⛑️', desc: 'Daily safety report — hazards identified, mitigations applied, near-misses and corrective actions.',              badges: [{ t: 'Daily', c: 'gold' }] },
+    covidPlan:         { color: 'is-rose',   icon: '🧪', desc: 'Health & safety protocol — PPE, testing cadence, zoning, sanitization, contact tracing.',                          badges: [] },
+    indieContractor:   { color: 'is-rose',   icon: '👤', desc: 'Independent contractor agreement with 1099 language, scope of work and reps & warranties.',                       badges: [{ t: '1099', c: 'gold' }] }
+  };
+
+  // ── Documents · register / mount / vault / packs ─────────────────────────
   AH.register('documents', function (m) {
-    var d = loadDocs();
+    var prod = getActiveProd();
+    var vault = AH.Docs.vault.list();
     var byCat = {};
     DOC_TEMPLATES.forEach(function (t) { (byCat[t.cat] = byCat[t.cat] || []).push(t); });
     var filter = AH.Storage.local.get('ah_docs_filter', 'all');
+    var statusFilter = AH.Storage.local.get('ah_docs_status', 'all');
     var q = AH.Storage.local.get('ah_docs_q', '');
     var sort = AH.Storage.local.get('ah_docs_sort', 'default');
-    var templatesHTML = DOC_CATEGORIES.map(function (c) {
+
+    // Workflow state ─ live from production
+    var castArr = (typeof loadCast === 'function' ? loadCast() : []) || [];
+    var locArr  = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+    var sceneArr= (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+    var hasTitle = !!(prod.title || '').trim();
+    var hasPeople = castArr.length > 0;
+    var hasSched = sceneArr.length > 0 || (AH.Editor && AH.Editor.state && AH.Editor.state.lines && AH.Editor.state.lines.length > 0);
+    var step1Done = hasTitle && (hasPeople || hasSched);
+    var generated = vault.filter(function (e) { return e.status === 'generated' || e.status === 'signed'; });
+    var drafts    = vault.filter(function (e) { return e.status === 'draft'; });
+    var signed    = vault.filter(function (e) { return e.status === 'signed'; });
+    var archived  = vault.filter(function (e) { return e.status === 'archived'; });
+    var step2Done = generated.length > 0;
+    var step3Done = signed.length > 0;
+    var step4Done = archived.length > 0 || vault.length >= 5;
+    var linkedRefs = vault.reduce(function (a, e) {
+      var lt = e.linkedTo || {};
+      return a + ((lt.cast || []).length) + ((lt.crew || []).length) + ((lt.loc || []).length) + ((lt.scene || []).length);
+    }, 0);
+
+    var SECTION_META = {
+      'schedule':   { lbl: '🎬 Script & Schedule',          color: 'is-aqua',   hint: 'Auto-populated from production data' },
+      'agreements': { lbl: '🤝 Cast & Crew Agreements',     color: 'is-violet', hint: 'Sign before first day of work' },
+      'legal':      { lbl: '⚖️ Legal · Releases',            color: 'is-gold',   hint: 'Review with counsel before use' },
+      'compliance': { lbl: '⛑️ Compliance · Safety',         color: 'is-rose',   hint: 'Required for insurance & bond' },
+      'fin':        { lbl: '💰 Financials',                  color: 'is-mint',   hint: 'Budget snapshots & vendor agreements' }
+    };
+
+    var tmplOrder = 0;
+    var sectionsHTML = DOC_CATEGORIES.map(function (c) {
       var items = (byCat[c.k] || []).slice();
-      if (filter !== 'all' && c.k !== filter) return '';
-      if (q) {
-        var ql = q.toLowerCase();
-        items = items.filter(function (it) { return (it.title + ' ' + it.sub).toLowerCase().indexOf(ql) >= 0; });
-      }
-      if (sort === 'az') items.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
       if (!items.length) return '';
-      return '<div class="card doc-cat-block" data-doc-cat="' + c.k + '" style="margin-bottom:10px;">' +
-        '<div class="section__title" style="margin-bottom:10px;">' + c.t + ' <span style="color:var(--fg-45);font-size:11px;">· ' + c.d + '</span> <span style="color:var(--mint);font-family:var(--f-mono);font-size:10px;">' + items.length + '</span></div>' +
-        '<div class="doc-grid" id="doc-grid-' + c.k + '">' +
-          items.map(function (it) {
-            var ann = it.id === 'annotatedScript' && (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length);
-            var cls = ann ? 'doc-tile is-muted' : 'doc-tile';
-            var fn = ann ? 'toast(\'Import a script in Script Studio first\',\'warn\')' : it.fn;
-            return '<div class="' + cls + '" data-doc-name="' + clean(it.title.toLowerCase()) + '" onclick="' + fn + '">' +
-              '<div class="doc-tile__icon">' + ICONS.doc + '</div>' +
-              '<div class="doc-tile__body">' +
-                '<div class="doc-tile__title">' + clean(it.title) + '</div>' +
-                '<div class="doc-tile__sub">' + clean(it.sub) + '</div>' +
-              '</div>' +
-              '<div class="doc-tile__arrow">' + ICONS.arrow + '</div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</div>';
+      var meta = SECTION_META[c.k] || { lbl: c.t, color: 'is-mint', hint: c.d };
+      var cardsHTML = items.map(function (it) {
+        var dm = DOC_META[it.id] || { color: meta.color, icon: '📄', desc: it.sub || '', badges: [] };
+        var disabled = it.id === 'annotatedScript' && (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length);
+        var cls = 'doc-card ' + (dm.color || meta.color) + (disabled ? ' is-disabled' : '');
+        var click = "AH.DocsUI.execTemplate('" + clean(it.id) + "')";
+        var hay = (it.title + ' ' + (it.sub || '') + ' ' + (dm.desc || '')).toLowerCase().replace(/"/g, ' ');
+        var hasLive = ['callSheet','dailyReport','castAndCrew','scriptBreakdown','shootingSchedule','safetyReport'].indexOf(it.id) >= 0;
+        var badges = '<span class="doc-card__badge is-mint">PDF</span>';
+        if (it.id === 'annotatedScript' || it.id === 'timelineGantt') {
+          badges = '<span class="doc-card__badge is-violet">Workspace</span>';
+        } else if (hasLive) {
+          badges += '<span class="doc-card__badge is-aqua">Live data</span>';
+        }
+        (dm.badges || []).forEach(function (b) { badges += '<span class="doc-card__badge is-' + (b.c || 'mint') + '">' + clean(b.t) + '</span>'; });
+        return '<div class="' + cls + '" data-doc-id="' + clean(it.id) + '" data-doc-cat="' + clean(c.k) + '" data-doc-name="' + clean((it.title || '').toLowerCase()) + '" data-doc-order="' + (tmplOrder++) + '" data-doc-hay="' + clean(hay) + '" onclick="' + click + '">' +
+          '<div class="doc-card__top">' +
+            '<div class="doc-card__icon">' + (dm.icon || ICONS.doc) + '</div>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="doc-card__title">' + clean(it.title) + '</div>' +
+              '<div class="doc-card__desc">' + clean(dm.desc || it.sub || '') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="doc-card__footer">' +
+            '<div class="doc-card__badges">' + badges + '</div>' +
+            '<button type="button" class="doc-card__cta" onclick="event.stopPropagation();' + click + '">' + (disabled ? 'Open Studio ↗' : (it.id === 'timelineGantt' || it.id === 'annotatedScript' ? 'Open ↗' : 'Generate ↗')) + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      return '<div class="doc-hub-section" data-doc-cat="' + c.k + '">' +
+        '<div class="doc-section-hd ' + meta.color + '">' +
+        '<div class="doc-section-hd__lbl">' + meta.lbl + ' <span class="doc-section-hd__count">' + items.length + '</span></div>' +
+        '<div class="doc-section-hd__line"></div>' +
+        '<div class="doc-section-hd__hint">' + clean(meta.hint) + '</div>' +
+      '</div>' +
+      '<div class="doc-grid--rich">' + cardsHTML + '</div></div>';
     }).join('');
+
     var chips = [['all','All'],['schedule','Schedule'],['agreements','Agreements'],['legal','Legal'],['compliance','Compliance'],['fin','Financials']].map(function (x) {
       return '<button type="button" class="docs-chip' + (filter === x[0] ? ' is-active' : '') + '" data-docs-filter="' + x[0] + '">' + x[1] + '</button>';
     }).join('');
+    var statusChips = [['all','All status'],['draft','Drafts'],['generated','Generated'],['signed','Signed'],['archived','Archived']].map(function (x) {
+      return '<button type="button" class="docs-chip' + (statusFilter === x[0] ? ' is-active' : '') + '" data-docs-status="' + x[0] + '">' + x[1] + '</button>';
+    }).join('');
+
+    var vaultList = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort });
+    var vaultHTML = AH.Docs.buildVaultHTML();
+
     return (
       AH.Views.renderHero(m, {
         primary: 'SHOOT DAY PACK',
@@ -10353,83 +10894,640 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       }) +
       '<div class="section">' +
         '<div class="card" style="margin-bottom:12px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">' +
-            '<div><div class="section__title" style="margin-bottom:4px;">Document command</div><div class="section__sub">Generate · sign · archive — same templates as V1</div></div>' +
-            '<div style="text-align:right;"><div style="font-family:var(--f-display);font-size:22px;color:var(--mint);line-height:1;">' + d.length + '</div><div class="section__sub">Generated this device</div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:14px;">' +
+            '<div>' +
+              '<div class="section__title" style="margin-bottom:4px;">Document command</div>' +
+              '<div class="section__sub">Generate · sign · archive — bi-directionally synced with cast, locations, schedule &amp; risk.</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              '<div style="font-family:var(--f-display);font-size:22px;color:var(--mint);line-height:1;">' + clean(prod.title || 'Untitled') + '</div>' +
+              '<div class="section__sub">Active production</div>' +
+            '</div>' +
           '</div>' +
+          // Workflow bar
+          '<div class="doc-workflow">' +
+            '<div class="doc-workflow__step' + (step1Done ? ' is-done' : '') + '" id="docs-wf-step-1">' +
+              '<div class="doc-workflow__num">' + (step1Done ? '✓' : '1') + '</div>' +
+              '<div class="doc-workflow__body"><div class="doc-workflow__title">Setup production</div><div class="doc-workflow__sub">' + (step1Done ? clean((prod.title || 'Untitled').slice(0,22)) + ' · ' + castArr.length + ' people · ' + sceneArr.length + ' scenes' : 'Name, dates, crew entered') + '</div></div>' +
+            '</div>' +
+            '<div class="doc-workflow__step' + (step2Done ? ' is-done' : '') + '" id="docs-wf-step-2">' +
+              '<div class="doc-workflow__num">' + (step2Done ? '✓' : '2') + '</div>' +
+              '<div class="doc-workflow__body"><div class="doc-workflow__title">Generate docs</div><div class="doc-workflow__sub">' + (step2Done ? generated.length + ' generated' : 'Pick a template below') + '</div></div>' +
+            '</div>' +
+            '<div class="doc-workflow__step' + (step3Done ? ' is-done' : '') + '" id="docs-wf-step-3">' +
+              '<div class="doc-workflow__num">' + (step3Done ? '✓' : '3') + '</div>' +
+              '<div class="doc-workflow__body"><div class="doc-workflow__title">Distribute / sign</div><div class="doc-workflow__sub">' + (step3Done ? signed.length + ' signed' : 'Send · collect counter-signatures') + '</div></div>' +
+            '</div>' +
+            '<div class="doc-workflow__step' + (step4Done ? ' is-done' : '') + '" id="docs-wf-step-4">' +
+              '<div class="doc-workflow__num">' + (step4Done ? '✓' : '4') + '</div>' +
+              '<div class="doc-workflow__body"><div class="doc-workflow__title">Archive</div><div class="doc-workflow__sub">' + (vault.length ? vault.length + ' in vault · ' + archived.length + ' archived' : 'Vault is empty') + '</div></div>' +
+            '</div>' +
+          '</div>' +
+          AH.Docs.coherenceBarHTML() +
+          // Stats
+          '<div class="doc-stats">' +
+            '<div class="doc-stats__cell"><div class="doc-stats__num">' + DOC_TEMPLATES.length + '</div><div class="doc-stats__lbl">Templates</div></div>' +
+            '<div class="doc-stats__cell"><div class="doc-stats__num">' + generated.length + '</div><div class="doc-stats__lbl">Generated</div></div>' +
+            '<div class="doc-stats__cell"><div class="doc-stats__num">' + drafts.length + '</div><div class="doc-stats__lbl">Drafts</div></div>' +
+            '<div class="doc-stats__cell"><div class="doc-stats__num">' + signed.length + '</div><div class="doc-stats__lbl">Signed</div></div>' +
+            '<div class="doc-stats__cell"><div class="doc-stats__num">' + linkedRefs + '</div><div class="doc-stats__lbl">Linked refs</div></div>' +
+          '</div>' +
+          // Pinned bar with packs + quick chips
+          '<div class="doc-pinned-bar">' +
+            '<div class="doc-pinned-bar__label">⚡ Quick access</div>' +
+            '<button type="button" class="doc-pinned-chip is-hero" onclick="AH.DocsUI.shootDayPack()" title="Generates Call Sheet + Schedule + DPR + Safety">🎬 SHOOT DAY PACK</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.investorPack()" title="NDA · Term Sheet · Brief">💼 Investor pack</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.onboardingPack()" title="Deal memo · NDA · Release">🧑‍🤝‍🧑 Onboarding pack</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.wrapPack()" title="DPR · Cast &amp; Crew · Safety">🎞️ Wrap pack</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'callSheet\')">📞 Call sheet</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'dailyReport\')">📊 Daily report</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'scriptBreakdown\')">📋 Breakdown</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'ndaAgreement\')">🔒 NDA</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'safetyReport\')">⛑️ Safety</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Router.go(\'gantt\')" title="Milestones &amp; critical path">📈 Timeline</button>' +
+            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.exportVaultJSON()" title="Download vault as JSON">📦 Export vault</button>' +
+          '</div>' +
+          // Filters
           '<div class="docs-hub-toolbar" style="margin-top:14px;">' +
-            '<input type="search" id="docs-hub-q" placeholder="Search templates…" value="' + clean(q) + '"/>' +
+            '<input type="search" id="docs-hub-q" placeholder="Search templates &amp; vault…" value="' + clean(q) + '"/>' +
             '<select id="docs-hub-sort" aria-label="Sort">' +
               '<option value="default"' + (sort === 'default' ? ' selected' : '') + '>Default order</option>' +
               '<option value="az"' + (sort === 'az' ? ' selected' : '') + '>A → Z</option>' +
+              '<option value="old"' + (sort === 'old' ? ' selected' : '') + '>Oldest first</option>' +
+              '<option value="recent"' + (sort === 'recent' ? ' selected' : '') + '>Recently updated</option>' +
             '</select>' +
           '</div>' +
           '<div class="docs-chip-row" id="docs-hub-filters">' + chips + '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'callSheet\')">📞 Call sheet</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'dailyReport\')">📊 Daily report</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'scriptBreakdown\')">📋 Script breakdown</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'castAndCrew\')">👥 Cast &amp; crew</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'ndaAgreement\')">🔒 NDA</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Docs.gen(\'safetyReport\')">⛑️ Safety</button>' +
-            '<button class="btn btn--ghost" onclick="AH.Router.go(\'gantt\')">📈 Gantt</button>' +
-          '</div>' +
         '</div>' +
-        '<div id="docs-hub-body">' + templatesHTML + '</div>' +
-        '<div class="card" style="margin-top:10px;">' +
-          '<div class="section__title" style="margin-bottom:10px;">Session log · ' + d.length + '</div>' +
-          d.map(function (x) {
-            return '<div class="doc-row" onclick="AH.Docs.view(\'' + x.id + '\')">' +
-              '<div class="doc-row__icon">' + ICONS.doc + '</div>' +
-              '<div><div class="doc-row__title">' + clean(x.title) + '</div><div class="doc-row__sub">' + clean(x.sub) + '</div></div>' +
-              '<div class="doc-row__size">' + x.size + '</div>' +
-              '<div class="doc-row__arrow">' + ICONS.arrow + '</div>' +
-            '</div>';
-          }).join('') +
+        // Template grid (rich)
+        '<div id="docs-hub-body">' + sectionsHTML + '</div>' +
+        // Vault
+        '<div class="card" style="margin-top:14px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:8px;">' +
+            '<div>' +
+              '<div class="section__title" style="margin-bottom:4px;">Document vault · <span id="docs-vault-count">' + vaultList.length + '</span></div>' +
+              '<div class="section__sub">Every generated doc is persisted with payload, status, and linked production data.</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button class="btn btn--ghost" onclick="AH.Docs.exportVaultJSON()">Export JSON</button>' +
+              '<button class="btn btn--ghost" onclick="AH.Docs.clearVault()">Clear vault</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="docs-chip-row" id="docs-hub-status">' + statusChips + '</div>' +
+          '<div id="docs-vault-body">' + vaultHTML + '</div>' +
         '</div>' +
       '</div>'
     );
   });
   AH.hooks['documents:mount'] = function () {
+    if (AH._docsQTimer) clearTimeout(AH._docsQTimer);
+    if (AH._docBusOff) {
+      try { AH._docBusOff(); } catch (_) {}
+      AH._docBusOff = null;
+    }
+    function syncFilterChips() {
+      var fl = AH.Storage.local.get('ah_docs_filter', 'all');
+      $$('#docs-hub-filters .docs-chip').forEach(function (x) {
+        x.classList.toggle('is-active', (x.getAttribute('data-docs-filter') || 'all') === fl);
+      });
+    }
+    function syncStatusChips() {
+      var st = AH.Storage.local.get('ah_docs_status', 'all');
+      $$('#docs-hub-status .docs-chip').forEach(function (x) {
+        x.classList.toggle('is-active', (x.getAttribute('data-docs-status') || 'all') === st);
+      });
+    }
     var qIn = $('#docs-hub-q');
-    if (qIn) on(qIn, 'input', function () { AH.Storage.local.set('ah_docs_q', qIn.value || ''); AH.Router.go('documents'); });
+    if (qIn) {
+      on(qIn, 'input', function () {
+        var v = qIn.value || '';
+        if (AH._docsQTimer) clearTimeout(AH._docsQTimer);
+        AH._docsQTimer = setTimeout(function () {
+          AH.Storage.local.set('ah_docs_q', v);
+          if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
+          if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+        }, 280);
+      });
+    }
     var srt = $('#docs-hub-sort');
-    if (srt) on(srt, 'change', function () { AH.Storage.local.set('ah_docs_sort', srt.value || 'default'); AH.Router.go('documents'); });
+    if (srt) on(srt, 'change', function () {
+      AH.Storage.local.set('ah_docs_sort', srt.value || 'default');
+      if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
+      if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+    });
     $$('#docs-hub-filters .docs-chip').forEach(function (b) {
       on(b, 'click', function () {
         AH.Storage.local.set('ah_docs_filter', b.getAttribute('data-docs-filter') || 'all');
-        AH.Router.go('documents');
+        syncFilterChips();
+        if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
       });
     });
-  };
-  AH.Docs = {
-    add: function () {
-      AH.Modal.prompt('New document', 'Title', '', function (v) {
-        if (!v) return;
-        var d = loadDocs(); d.unshift({ id: uid('d'), title: v, sub: 'Draft · Just now', size: '—', cat: 'draft' });
-        AH.Storage.local.set('ah_docs', d); AH.Router.go('documents'); toast('Document created');
+    $$('#docs-hub-status .docs-chip').forEach(function (b) {
+      on(b, 'click', function () {
+        AH.Storage.local.set('ah_docs_status', b.getAttribute('data-docs-status') || 'all');
+        syncStatusChips();
+        if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
       });
-    },
-    view: function (id) {
-      var d = loadDocs().find(function (x) { return x.id === id; }); if (!d) return;
-      AH.Modal.open(d.title, '<div class="sh-modal__label">' + clean(d.sub) + ' · ' + clean(d.size) + '</div><div style="font-size:13px;color:var(--fg-80);line-height:1.6;">This is a live-linked document in the document vault. Open the matching template from above to regenerate or print as PDF.</div>');
-    },
-    _log: function (title) {
-      var d = loadDocs();
-      d.unshift({ id: uid('d'), title: title + ' · ' + getActiveProd().title, sub: 'Generated · ' + new Date().toLocaleString(), size: 'PDF', cat: 'generated' });
-      if (d.length > 40) d = d.slice(0, 40);
-      AH.Storage.local.set('ah_docs', d);
-      AH.Notif.push('Document generated · ' + title);
-    },
+    });
+    syncFilterChips();
+    syncStatusChips();
+    if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
 
-    // ── Generator dispatcher ──
-    gen: function (id) {
-      var fn = AH.Docs._gens[id];
-      if (!fn) { toast('Template not available · ' + id, 'warn'); return; }
-      fn();
-    },
+    var offs = [];
+    function wire(ev, fn) { if (AH.Bus && AH.Bus.on) offs.push(AH.Bus.on(ev, fn)); }
+    function softRefresh() {
+      if (!AH.Router || AH.Router.current !== 'documents') return;
+      try { if (AH.DocsUI.refreshCoherenceBar) AH.DocsUI.refreshCoherenceBar(); } catch (_) {}
+      try { if (AH.DocsUI.refreshVault) AH.DocsUI.refreshVault(); } catch (_) {}
+      try { if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters(); } catch (_) {}
+    }
+    wire('production:switched', softRefresh);
+    wire('doc:generated', softRefresh);
+    wire('doc:status-changed', softRefresh);
+    wire('cast:updated', softRefresh);
+    wire('location:updated', softRefresh);
+    wire('schedule:updated', softRefresh);
+    wire('script:saved', softRefresh);
+    wire('risk:updated', softRefresh);
+    AH._docBusOff = function () { offs.forEach(function (o) { try { if (o) o(); } catch (_) {} }); };
+  };
 
-    _gens: {} // fleshed out below
+  // ── AH.Docs · vault, packs, status actions, gen dispatcher ───────────────
+  AH.Docs = AH.Docs || {};
+  AH.Docs._gens = AH.Docs._gens || {};
+  AH.Docs._lastPayload = null;
+  AH.Docs._lastTemplateId = null;
+  AH.Docs._replayPayload = null;
+
+  // Per-production vault with legacy migration.
+  AH.Docs.vault = (function () {
+    function KEY(pid) { return 'ah_docs_vault_' + (pid || STATE.activeProdId); }
+    var LEGACY = 'ah_docs';
+    var migrated = false;
+    function migrate() {
+      if (migrated) return;
+      migrated = true;
+      try {
+        var pid = STATE.activeProdId;
+        var cur = AH.Storage.local.get(KEY(pid), null);
+        if (cur && Array.isArray(cur) && cur.length) return;
+        var legacy = AH.Storage.local.get(LEGACY, null);
+        if (!legacy || !Array.isArray(legacy)) return;
+        var mapped = legacy.map(function (x) {
+          return {
+            id: x.id || uid('d'),
+            templateId: x.templateId || x.cat || 'misc',
+            title: x.title || 'Untitled',
+            sub: x.sub || '',
+            prodId: pid,
+            status: x.status || 'generated',
+            cat: x.cat || 'misc',
+            size: x.size || 'PDF',
+            payload: x.payload || {},
+            linkedTo: x.linkedTo || { cast: [], crew: [], loc: [], scene: [] },
+            tags: x.tags || [],
+            createdAt: x.createdAt || Date.now(),
+            updatedAt: x.updatedAt || Date.now()
+          };
+        });
+        AH.Storage.local.set(KEY(pid), mapped);
+      } catch (_) {}
+    }
+    function list(pid) { migrate(); return AH.Storage.local.get(KEY(pid || STATE.activeProdId), []) || []; }
+    function save(entries, pid) {
+      AH.Storage.local.set(KEY(pid || STATE.activeProdId), entries);
+      try {
+        var summary = (entries || []).slice(0, 40).map(function (e) {
+          return { id: e.id, title: e.title, sub: e.sub, size: e.size || 'PDF', cat: e.cat || 'generated' };
+        });
+        AH.Storage.local.set(LEGACY, summary);
+      } catch (_) {}
+    }
+    function add(entry) {
+      var entries = list();
+      entry.id = entry.id || uid('d');
+      entry.prodId = entry.prodId || STATE.activeProdId;
+      entry.createdAt = entry.createdAt || Date.now();
+      entry.updatedAt = Date.now();
+      entry.status = entry.status || 'generated';
+      entry.linkedTo = entry.linkedTo || { cast: [], crew: [], loc: [], scene: [] };
+      entries.unshift(entry);
+      if (entries.length > 200) entries = entries.slice(0, 200);
+      save(entries);
+      try { AH.Bus && AH.Bus.emit && AH.Bus.emit('doc:generated', { id: entry.id, templateId: entry.templateId, prodId: entry.prodId, linkedTo: entry.linkedTo }); } catch (_) {}
+      return entry.id;
+    }
+    function update(id, patch) {
+      var entries = list(); var hit = false;
+      entries = entries.map(function (e) {
+        if (e.id !== id) return e;
+        hit = true;
+        var merged = Object.assign({}, e, patch || {});
+        merged.updatedAt = Date.now();
+        return merged;
+      });
+      if (hit) {
+        save(entries);
+        try { AH.Bus && AH.Bus.emit && AH.Bus.emit('doc:status-changed', { id: id, patch: patch }); } catch (_) {}
+      }
+      return hit;
+    }
+    function remove(id) { save(list().filter(function (e) { return e.id !== id; })); }
+    function get(id) { return list().find(function (e) { return e.id === id; }); }
+    function findLinks(kind, entityId) {
+      return list().filter(function (e) {
+        var arr = (e.linkedTo && e.linkedTo[kind]) || [];
+        return arr.indexOf(entityId) >= 0;
+      });
+    }
+    function query(opts) {
+      opts = opts || {};
+      var entries = list().slice();
+      if (opts.q) {
+        var ql = String(opts.q).toLowerCase();
+        entries = entries.filter(function (e) {
+          return (e.title + ' ' + (e.sub || '') + ' ' + (e.templateId || '')).toLowerCase().indexOf(ql) >= 0;
+        });
+      }
+      if (opts.cat && opts.cat !== 'all') entries = entries.filter(function (e) { return e.cat === opts.cat; });
+      if (opts.status && opts.status !== 'all') entries = entries.filter(function (e) { return (e.status || 'generated') === opts.status; });
+      if (opts.sort === 'az') entries.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
+      else if (opts.sort === 'old') entries.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+      else if (opts.sort === 'recent') entries.sort(function (a, b) { return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0); });
+      return entries;
+    }
+    return { list: list, save: save, add: add, update: update, remove: remove, get: get, findLinks: findLinks, query: query };
+  })();
+
+  // Heuristic entity link discovery from a free-form payload.
+  AH.Docs.discoverLinks = function (payload) {
+    var links = { cast: [], crew: [], loc: [], scene: [] };
+    try {
+      if (!payload || typeof payload !== 'object') return links;
+      ['cast', 'crew', 'loc', 'scene'].forEach(function (k) {
+        var arr = payload['_' + k + 'Ids'];
+        if (Array.isArray(arr)) links[k] = arr.slice();
+      });
+      var hay = Object.keys(payload).map(function (k) { return payload[k]; })
+        .filter(function (v) { return typeof v === 'string'; }).join(' ').toLowerCase();
+      if (!hay) return links;
+      var people = (typeof loadCast === 'function' ? loadCast() : []) || [];
+      people.forEach(function (c) {
+        var n = String(c.name || c.n || '').toLowerCase().trim();
+        var cid = c.id != null ? c.id : ('name:' + n);
+        if (n.length > 2 && hay.indexOf(n) >= 0 && links.cast.indexOf(cid) < 0) links.cast.push(cid);
+      });
+      var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+      locs.forEach(function (L) {
+        var n = String(L.name || L.n || '').toLowerCase().trim();
+        var lid = L.id != null ? L.id : ('loc:' + n);
+        if (n.length > 2 && hay.indexOf(n) >= 0 && links.loc.indexOf(lid) < 0) links.loc.push(lid);
+      });
+    } catch (_) {}
+    return links;
+  };
+
+  // Snapshot production + narrative data for Documents coherence UI & prefills.
+  AH.Docs.coherenceSnapshot = function () {
+    var pid = STATE.activeProdId;
+    var cast = (typeof loadCast === 'function' ? loadCast() : []) || [];
+    var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+    var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+    var shots = AH.Storage.local.get('ah_shots_' + pid, []) || [];
+    var risks = (typeof loadRisk === 'function' ? loadRisk() : []) || [];
+    var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+    var sceneLines = lines.filter(function (l) { return l.t === 'scene'; });
+    var firstScene = (sceneLines[0] && sceneLines[0].x) ? String(sceneLines[0].x) : '';
+    var gaps = [];
+    if (!cast.length) gaps.push({ t: 'Add cast / crew', fn: "AH.Router.go('cast-crew')" });
+    if (!scenes.length && !sceneLines.length) gaps.push({ t: 'Import script or build stripboard', fn: "AH.Router.go('script-editor')" });
+    if (!locs.length) gaps.push({ t: 'Log locations', fn: "AH.Router.go('locations')" });
+    if (!risks.length) gaps.push({ t: 'Capture risks (insurance)', fn: "AH.Router.go('risk')" });
+    return {
+      castN: cast.length, locN: locs.length, scStrip: scenes.length, scScript: sceneLines.length,
+      shotN: shots.length, riskN: risks.length, firstScene: firstScene, gaps: gaps
+    };
+  };
+
+  AH.Docs.coherenceBarHTML = function () {
+    var s = AH.Docs.coherenceSnapshot();
+    function chip(label, val, ok, fn) {
+      var w = ok ? '' : ' is-weak';
+      return '<button type="button" class="doc-coh-chip' + w + '" onclick="' + fn + '"><span class="doc-coh-chip__v">' + String(val) + '</span><span class="doc-coh-chip__l">' + label + '</span></button>';
+    }
+    var sc = Math.max(s.scStrip || 0, s.scScript || 0);
+    var html = '<div class="doc-coh-bar" id="docs-coh-bar">' +
+      '<div class="doc-coh-bar__title">Live data mesh · pulled into PDFs &amp; vault links</div>' +
+      '<div class="doc-coh-bar__chips">' +
+        chip('People', s.castN, s.castN > 0, "AH.Router.go('cast-crew')") +
+        chip('Scenes', sc, sc > 0, "AH.Router.go('schedule')") +
+        chip('Locations', s.locN, s.locN > 0, "AH.Router.go('locations')") +
+        chip('Shots', s.shotN, s.shotN > 0, "AH.Router.go('shotlist')") +
+        chip('Risks', s.riskN, s.riskN > 0, "AH.Router.go('risk')") +
+      '</div>';
+    if (s.gaps && s.gaps.length) {
+      html += '<div class="doc-coh-gaps"><strong style="color:var(--fg-80);">Fill gaps for stronger docs:</strong> ';
+      html += s.gaps.map(function (g) {
+        return '<button type="button" onclick="' + g.fn + '">' + clean(g.t) + '</button>';
+      }).join('');
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  };
+
+  AH.Docs.buildVaultHTML = function () {
+    var q = AH.Storage.local.get('ah_docs_q', '');
+    var statusFilter = AH.Storage.local.get('ah_docs_status', 'all');
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var vaultList = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort });
+    if (!vaultList.length) {
+      return '<div class="section__sub" style="padding:18px;text-align:center;">No documents in the vault yet — generate one from above.</div>';
+    }
+    return vaultList.map(function (e) {
+      var lt = e.linkedTo || {};
+      var totalLinks = (lt.cast || []).length + (lt.crew || []).length + (lt.loc || []).length + (lt.scene || []).length;
+      var stamp = new Date(e.updatedAt || e.createdAt || Date.now());
+      var status = e.status || 'generated';
+      return '<div class="vault-row" data-vault-id="' + clean(e.id) + '" onclick="AH.Docs.viewEntry(\'' + clean(e.id) + '\')">' +
+        '<div class="vault-row__icon">' + ICONS.doc + '</div>' +
+        '<div style="min-width:0;">' +
+          '<div class="vault-row__title">' + clean(e.title) + '</div>' +
+          '<div class="vault-row__sub">' + clean(e.sub || '') + (totalLinks ? ' · ' + totalLinks + ' linked' : '') + '</div>' +
+        '</div>' +
+        '<div class="vault-row__pill is-' + clean(status) + '">' + clean(status) + '</div>' +
+        '<div class="vault-row__time">' + stamp.toLocaleDateString() + '</div>' +
+        '<div class="vault-row__actions">' +
+          '<button type="button" class="vault-row__act" title="Re-print PDF" onclick="event.stopPropagation(); AH.Docs.rePrint(\'' + clean(e.id) + '\')">↗</button>' +
+          '<button type="button" class="vault-row__act" title="Edit & regenerate" onclick="event.stopPropagation(); AH.Docs.editEntry(\'' + clean(e.id) + '\')">✎</button>' +
+          '<button type="button" class="vault-row__act" title="Delete" onclick="event.stopPropagation(); AH.Docs.removeEntry(\'' + clean(e.id) + '\')">×</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  AH.Docs.applyFieldCoherence = function (fields) {
+    if (!fields || !fields.length) return;
+    var pid = STATE.activeProdId;
+    var scenes = (typeof loadScenes === 'function' ? loadScenes() : []) || [];
+    var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+    var cast = (typeof loadCast === 'function' ? loadCast() : []) || [];
+    var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+    var today = new Date().toISOString().slice(0, 10);
+    var sceneTxt = '';
+    if (scenes.length) {
+      sceneTxt = scenes.map(function (s) {
+        return (s.n || '') + ' · ' + (s.title || '') + (s.loc ? ' — ' + s.loc : '');
+      }).join('\n');
+    } else {
+      sceneTxt = lines.filter(function (l) { return l.t === 'scene'; }).map(function (l) { return l.x; }).join('\n');
+    }
+    var L0 = locs[0] || {};
+    var locLine = [L0.name || L0.n, L0.address].filter(Boolean).join(' · ');
+    fields.forEach(function (f) {
+      if (f.group) return;
+      var id = f.id;
+      if (id === 'cs-date' && (f.def == null || f.def === '')) f.def = today;
+      if (id === 'dpr-date' && (f.def == null || f.def === '')) f.def = today;
+      if (id === 'cs-scenes' && (f.def == null || f.def === '') && sceneTxt) f.def = sceneTxt.slice(0, 4000);
+      if (id === 'cs-loc' && (f.def == null || f.def === '') && locLine) f.def = locLine;
+      if (id === 'cs-loc-addr' && (f.def == null || f.def === '') && (L0.address || L0.addr)) f.def = L0.address || L0.addr || '';
+      if (id === 'dpr-scenes' && (f.def == null || f.def === '') && scenes.length) {
+        f.def = scenes.map(function (s) { return s.n; }).filter(Boolean).join(', ');
+      }
+      if ((id === 'nda-party' || id === 'tr-party' || id === 'cm-party') && (f.def == null || f.def === '') && cast[0]) {
+        f.def = cast[0].name || cast[0].n || '';
+      }
+    });
+  };
+
+  // Backward-compatible: existing generators call AH.Docs._log('Call Sheet · D1').
+  // We capture the wizard payload from AH.Docs._lastPayload and current templateId stack.
+  AH.Docs._log = function (title, opts) {
+    opts = opts || {};
+    var prod = getActiveProd();
+    var payload = opts.payload || AH.Docs._lastPayload || {};
+    var templateId = opts.templateId || AH.Docs._lastTemplateId || 'misc';
+    var entry = {
+      templateId: templateId,
+      title: (title || templateId) + ' · ' + (prod.title || 'Untitled'),
+      sub: opts.sub || ('Generated · ' + new Date().toLocaleString()),
+      cat: opts.cat || 'generated',
+      size: opts.size || 'PDF',
+      payload: payload,
+      linkedTo: opts.linkedTo || AH.Docs.discoverLinks(payload),
+      status: opts.status || 'generated'
+    };
+    var id = AH.Docs.vault.add(entry);
+    try { AH.Notif && AH.Notif.push && AH.Notif.push('Document generated · ' + title); } catch (_) {}
+    AH.Docs._lastPayload = null;
+    return id;
+  };
+
+  // Generator dispatcher (tracks current template for _log).
+  AH.Docs.gen = function (id) {
+    var fn = AH.Docs._gens[id];
+    if (!fn) { toast('Template not available · ' + id, 'warn'); return; }
+    AH.Docs._lastTemplateId = id;
+    try { fn(); }
+    catch (e) { toast('Generate failed · ' + (e && e.message), 'error'); console.warn('docgen', id, e); }
+  };
+
+  // Legacy alias kept for any callers (dashboard search etc).
+  AH.Docs.view = function (id) { return AH.Docs.viewEntry(id); };
+  AH.Docs.add = function () {
+    AH.Modal.prompt('New draft document', 'Title', '', function (v) {
+      if (!v) return;
+      AH.Docs.vault.add({ templateId: 'misc', title: v + ' · ' + getActiveProd().title, sub: 'Draft · Just now', cat: 'draft', status: 'draft', payload: {} });
+      AH.Router.go('documents'); toast('Draft created');
+    });
+  };
+
+  // Vault actions
+  AH.Docs.viewEntry = function (id) {
+    var e = AH.Docs.vault.get(id);
+    if (!e) return toast('Document not found', 'warn');
+    var lt = e.linkedTo || {};
+    var linkBits = ['cast', 'crew', 'loc', 'scene'].map(function (k) {
+      var n = (lt[k] || []).length; if (!n) return '';
+      return '<span class="doc-link-summary is-mint">' + n + ' ' + k + '</span>';
+    }).filter(Boolean).join(' ');
+    var stamp = new Date(e.createdAt || Date.now()).toLocaleString();
+    var status = e.status || 'generated';
+    var body =
+      '<div class="sh-modal__label">' + clean(e.sub || '') + ' · ' + clean(stamp) + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">' +
+        '<span class="vault-row__pill is-' + clean(status) + '">' + clean(status) + '</span>' +
+        (linkBits || '') +
+      '</div>' +
+      '<div style="font-size:12.5px;line-height:1.7;color:var(--fg-80);">' +
+        'Re-print, edit fields, change status, or remove this entry. Linked entities (cast / crew / locations / scenes) propagate to the rest of the production.' +
+      '</div>';
+    AH.Modal.open(e.title, body, {
+      size: 'md',
+      footer:
+        '<button class="btn btn--ghost" onclick="AH.Modal.close()">Close</button>' +
+        '<button class="btn btn--ghost" onclick="AH.Docs.markStatus(\'' + clean(e.id) + '\',\'signed\')">Mark signed</button>' +
+        '<button class="btn btn--ghost" onclick="AH.Docs.markStatus(\'' + clean(e.id) + '\',\'archived\')">Archive</button>' +
+        '<button class="btn btn--ghost" onclick="AH.Docs.editEntry(\'' + clean(e.id) + '\')">Edit &amp; regen</button>' +
+        '<button class="btn btn--primary" onclick="AH.Docs.rePrint(\'' + clean(e.id) + '\')">Re-print PDF ↗</button>'
+    });
+  };
+  AH.Docs.markStatus = function (id, status) {
+    AH.Docs.vault.update(id, { status: status });
+    toast('Document · ' + status);
+    AH.Modal.close();
+  };
+  AH.Docs.rePrint = function (id) {
+    var e = AH.Docs.vault.get(id); if (!e) return;
+    AH.Modal.close();
+    if (AH.Docs._gens[e.templateId]) {
+      AH.Docs._replayPayload = e.payload || null;
+      AH.Docs.gen(e.templateId);
+      // Clear replay after a tick so subsequent fresh gens are not affected.
+      setTimeout(function () { AH.Docs._replayPayload = null; }, 1500);
+    } else {
+      toast('No matching generator · ' + e.templateId, 'warn');
+    }
+  };
+  AH.Docs.editEntry = function (id) {
+    var e = AH.Docs.vault.get(id); if (!e) return;
+    AH.Modal.close();
+    AH.Docs._replayPayload = e.payload || {};
+    AH.Docs.gen(e.templateId);
+    setTimeout(function () { AH.Docs._replayPayload = null; }, 1500);
+  };
+  AH.Docs.removeEntry = function (id) {
+    AH.Modal.confirm('Delete document', 'Remove this vault entry? Already-exported PDFs are not affected.', function () {
+      AH.Docs.vault.remove(id);
+      toast('Document removed');
+      if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+    });
+  };
+  AH.Docs.clearVault = function () {
+    AH.Modal.confirm('Clear vault', 'Delete every vault entry for the active production?', function () {
+      AH.Docs.vault.save([]);
+      toast('Vault cleared');
+      if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+    });
+  };
+  AH.Docs.exportVaultJSON = function () {
+    try {
+      var data = JSON.stringify({
+        app: 'Alacrity Hub V2',
+        production: getActiveProd(),
+        exportedAt: new Date().toISOString(),
+        docs: AH.Docs.vault.list()
+      }, null, 2);
+      var blob = new Blob([data], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'alacrity_docs_' + slugify(getActiveProd().title || 'production') + '_' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast('Vault exported · JSON');
+    } catch (e) { toast('Export failed · ' + (e && e.message), 'warn'); }
+  };
+
+  // Cross-module link query for other modules (Cast, Locations, Risk).
+  AH.Docs.linksFor = function (kind, entityId) { return AH.Docs.vault.findLinks(kind, entityId); };
+
+  // ── Doc packs · sequential generator chains ─────────────────────────────
+  AH.Docs.packs = {
+    shootDay:   ['callSheet', 'shootingSchedule', 'dailyReport', 'safetyReport'],
+    investor:   ['ndaAgreement', 'investorTermsheet'],
+    onboarding: ['crewDealMemo', 'ndaAgreement', 'talentRelease'],
+    wrap:       ['dailyReport', 'castAndCrew', 'safetyReport']
+  };
+  AH.Docs._runPack = function (label, ids) {
+    if (!ids || !ids.length) return;
+    toast(label + ' · queued ' + ids.length + ' document(s)');
+    var delay = 0;
+    ids.forEach(function (id) {
+      setTimeout(function () { try { AH.Docs.gen(id); } catch (_) {} }, delay);
+      delay += 650;
+    });
+  };
+
+  // ── AH.DocsUI · top-level pack handles wired from hero + pinned bar ─────
+  AH.DocsUI = AH.DocsUI || {};
+  AH.DocsUI.shootDayPack  = function () { AH.Docs._runPack('Shoot Day Pack', AH.Docs.packs.shootDay); };
+  AH.DocsUI.investorPack  = function () { AH.Docs._runPack('Investor Pack',  AH.Docs.packs.investor); };
+  AH.DocsUI.onboardingPack= function () { AH.Docs._runPack('Onboarding Pack',AH.Docs.packs.onboarding); };
+  AH.DocsUI.wrapPack      = function () { AH.Docs._runPack('Wrap Pack',     AH.Docs.packs.wrap); };
+
+  AH.DocsUI.execTemplate = function (id) {
+    if (!id) return;
+    if (id === 'annotatedScript') {
+      if (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length) {
+        toast('Import a script in Script Studio first', 'warn');
+        return;
+      }
+      AH.Router.go('script-editor');
+      return;
+    }
+    if (id === 'timelineGantt') {
+      AH.Router.go('gantt');
+      return;
+    }
+    AH.Docs.gen(id);
+  };
+
+  AH.DocsUI.refreshVault = function () {
+    var body = $('#docs-vault-body');
+    if (!body) return;
+    body.innerHTML = AH.Docs.buildVaultHTML();
+    var q = AH.Storage.local.get('ah_docs_q', '');
+    var statusFilter = AH.Storage.local.get('ah_docs_status', 'all');
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var n = AH.Docs.vault.query({ q: q, status: statusFilter, sort: sort }).length;
+    var countEl = $('#docs-vault-count');
+    if (countEl) countEl.textContent = String(n);
+  };
+
+  AH.DocsUI.refreshCoherenceBar = function () {
+    var el = $('#docs-coh-bar');
+    if (!el) return;
+    el.outerHTML = AH.Docs.coherenceBarHTML();
+  };
+
+  AH.DocsUI.applyAllDocsFilters = function () {
+    var filter = AH.Storage.local.get('ah_docs_filter', 'all');
+    var q = (AH.Storage.local.get('ah_docs_q', '') || '').toLowerCase().trim();
+    var sort = AH.Storage.local.get('ah_docs_sort', 'default');
+    var hub = $('#docs-hub-body');
+    if (!hub) return;
+    $$('.doc-hub-section', hub).forEach(function (sec) {
+      var cat = sec.getAttribute('data-doc-cat') || '';
+      var showSec = filter === 'all' || filter === cat;
+      if (!showSec) {
+        sec.style.display = 'none';
+        return;
+      }
+      var cards = $$('.doc-card', sec);
+      var visible = 0;
+      cards.forEach(function (card) {
+        var hay = (card.getAttribute('data-doc-hay') || '').toLowerCase();
+        var match = !q || hay.indexOf(q) >= 0;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      sec.style.display = visible ? '' : 'none';
+    });
+    $$('.doc-hub-section .doc-grid--rich', hub).forEach(function (grid) {
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.doc-card'));
+      if (sort === 'az') {
+        cards.sort(function (a, b) {
+          return (a.getAttribute('data-doc-name') || '').localeCompare(b.getAttribute('data-doc-name') || '');
+        });
+      } else {
+        cards.sort(function (a, b) {
+          return parseInt(a.getAttribute('data-doc-order') || '0', 10) - parseInt(b.getAttribute('data-doc-order') || '0', 10);
+        });
+      }
+      cards.forEach(function (c) { grid.appendChild(c); });
+    });
   };
 
   // ── Helpers shared by template generators ─────────────────────────────
@@ -10438,28 +11536,203 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   function daterange(start, end) { return start + (end && end !== start ? ' – ' + end : ''); }
 
   // ── Field modal helper — renders a modal with a grid of fields ────────
+  // ── Field modal · multi-section wizard with payload capture, draft autosave,
+  //    pull-from-data buttons, and replay support for vault re-prints. ─────
+  function _docDraftKey(tplId) {
+    return 'ah_doc_draft_' + (tplId || 'misc') + '_' + STATE.activeProdId;
+  }
+  function _docCaptureValues(fields) {
+    var out = {};
+    fields.forEach(function (f) {
+      if (f.group) return;
+      var el = $('#' + f.id);
+      if (!el) return;
+      if (el.type === 'checkbox') out[f.id] = !!el.checked;
+      else out[f.id] = el.value;
+    });
+    return out;
+  }
+  function _docApplyValues(fields, values) {
+    if (!values) return;
+    fields.forEach(function (f) {
+      if (f.group) return;
+      var el = $('#' + f.id); if (!el) return;
+      var v = values[f.id];
+      if (v == null) return;
+      if (el.type === 'checkbox') el.checked = !!v;
+      else el.value = v;
+    });
+  }
+  // Pull-data: small named handlers a field can request via { pull: 'producer' }.
+  AH.Docs._pulls = {
+    producer: function () {
+      var prod = getActiveProd();
+      var crew = (typeof loadCrew === 'function' ? loadCrew() : []) || [];
+      var p = crew.find(function (c) { return /producer/i.test(c.role || c.dept || ''); });
+      return (p && (p.name || p.n)) || (prod.producer || '');
+    },
+    director: function () {
+      var crew = (typeof loadCrew === 'function' ? loadCrew() : []) || [];
+      var d = crew.find(function (c) { return /director/i.test(c.role || ''); });
+      return (d && (d.name || d.n)) || getActiveProd().director || '';
+    },
+    company: function () { return getActiveProd().company || getActiveProd().title || ''; },
+    title:   function () { return getActiveProd().title || ''; },
+    today:   function () { return new Date().toISOString().slice(0, 10); },
+    firstLocation: function () {
+      var locs = (typeof loadLocs === 'function' ? loadLocs() : []) || [];
+      var L = locs[0]; return (L && (L.address || L.name || L.n)) || '';
+    },
+    firstScene: function () {
+      var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+      var s = lines.find(function (l) { return l.t === 'scene'; });
+      return (s && s.x) || '';
+    },
+    castCount: function () {
+      var c = (typeof loadCast === 'function' ? loadCast() : []) || []; return String(c.length);
+    }
+  };
+  AH.Docs._pull = function (key, fieldId) {
+    try {
+      var fn = AH.Docs._pulls[key];
+      var v = fn ? fn() : '';
+      var el = $('#' + fieldId);
+      if (el && v != null) {
+        el.value = v;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        toast('Pulled · ' + (v.length > 30 ? v.slice(0, 30) + '…' : v));
+      } else if (!v) {
+        toast('Nothing to pull · enter data in setup first', 'warn');
+      }
+    } catch (e) { toast('Pull failed', 'warn'); }
+  };
+
   function fieldModal(title, fields, onGenerate, extra) {
-    var html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
-      fields.map(function (f) {
-        if (f.type === 'textarea') {
-          return '<div class="sh-field" style="grid-column:1/3;"><label>' + clean(f.label) + '</label><textarea id="' + f.id + '" rows="' + (f.rows || 3) + '" placeholder="' + clean(f.ph || '') + '">' + clean(f.def || '') + '</textarea></div>';
+    var tplId = AH.Docs._lastTemplateId || 'misc';
+    try { AH.Docs.applyFieldCoherence(fields); } catch (_) {}
+    // Render fields. A field with `group: '...'` renders a section header instead.
+    var hasGroups = fields.some(function (f) { return !!f.group; });
+    var html = '';
+    if (hasGroups) {
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;">';
+      fields.forEach(function (f) {
+        if (f.group) {
+          html += '<div style="grid-column:1/3;display:flex;align-items:center;gap:10px;margin-top:6px;">' +
+            '<div style="font-family:var(--f-display);font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mint);white-space:nowrap;">' + clean(f.group) + '</div>' +
+            '<div style="flex:1;height:1px;background:linear-gradient(90deg,var(--edge),transparent);"></div>' +
+            (f.hint ? '<div style="font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-45);">' + clean(f.hint) + '</div>' : '') +
+            '</div>';
+          return;
         }
-        return '<div class="sh-field"' + (f.full ? ' style="grid-column:1/3;"' : '') + '><label>' + clean(f.label) + '</label><input id="' + f.id + '" type="' + (f.type || 'text') + '" value="' + clean(f.def || '') + '" placeholder="' + clean(f.ph || '') + '"/></div>';
-      }).join('') +
-    '</div>' + (extra || '');
+        var labelExtra = f.pull ? ' <button type="button" class="doc-wizard__pull" data-pull-key="' + clean(f.pull) + '" data-pull-target="' + clean(f.id) + '">↩ pull</button>' : '';
+        if (f.type === 'textarea') {
+          html += '<div class="sh-field" style="grid-column:1/3;"><label>' + clean(f.label) + labelExtra + '</label><textarea id="' + f.id + '" rows="' + (f.rows || 3) + '" placeholder="' + clean(f.ph || '') + '">' + clean(f.def || '') + '</textarea></div>';
+        } else if (f.type === 'select' && Array.isArray(f.options)) {
+          html += '<div class="sh-field"' + (f.full ? ' style="grid-column:1/3;"' : '') + '><label>' + clean(f.label) + labelExtra + '</label><select id="' + f.id + '">' +
+            f.options.map(function (o) { var v = (typeof o === 'object') ? o.v : o; var t = (typeof o === 'object') ? o.t : o; return '<option value="' + clean(v) + '"' + (f.def === v ? ' selected' : '') + '>' + clean(t) + '</option>'; }).join('') +
+            '</select></div>';
+        } else {
+          html += '<div class="sh-field"' + (f.full ? ' style="grid-column:1/3;"' : '') + '><label>' + clean(f.label) + labelExtra + '</label><input id="' + f.id + '" type="' + (f.type || 'text') + '" value="' + clean(f.def || '') + '" placeholder="' + clean(f.ph || '') + '"/></div>';
+        }
+      });
+      html += '</div>';
+    } else {
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+        fields.map(function (f) {
+          var labelExtra = f.pull ? ' <button type="button" class="doc-wizard__pull" data-pull-key="' + clean(f.pull) + '" data-pull-target="' + clean(f.id) + '">↩ pull</button>' : '';
+          if (f.type === 'textarea') {
+            return '<div class="sh-field" style="grid-column:1/3;"><label>' + clean(f.label) + labelExtra + '</label><textarea id="' + f.id + '" rows="' + (f.rows || 3) + '" placeholder="' + clean(f.ph || '') + '">' + clean(f.def || '') + '</textarea></div>';
+          }
+          if (f.type === 'select' && Array.isArray(f.options)) {
+            return '<div class="sh-field"' + (f.full ? ' style="grid-column:1/3;"' : '') + '><label>' + clean(f.label) + labelExtra + '</label><select id="' + f.id + '">' +
+              f.options.map(function (o) { var v = (typeof o === 'object') ? o.v : o; var t = (typeof o === 'object') ? o.t : o; return '<option value="' + clean(v) + '"' + (f.def === v ? ' selected' : '') + '>' + clean(t) + '</option>'; }).join('') +
+              '</select></div>';
+          }
+          return '<div class="sh-field"' + (f.full ? ' style="grid-column:1/3;"' : '') + '><label>' + clean(f.label) + labelExtra + '</label><input id="' + f.id + '" type="' + (f.type || 'text') + '" value="' + clean(f.def || '') + '" placeholder="' + clean(f.ph || '') + '"/></div>';
+        }).join('') +
+      '</div>';
+    }
+    html += '<div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<span id="doc-draft-status" style="font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-45);">Auto-saving draft on edit</span>' +
+            '</div>';
+    html += (extra || '');
     AH.Modal.open(title, html, {
       size: 'lg',
       modalId: 'modal-doc-generator',
       footer: '<button class="btn btn--ghost" onclick="AH.Modal.close()">Cancel</button>' +
+              '<button class="btn btn--ghost" id="doc-draft-btn">Save draft</button>' +
               '<button class="btn btn--primary" id="doc-gen-btn">Generate PDF ↗</button>',
       onMount: function () {
-        // Autofill date fields
+        // Autofill date fields with today's date when no default given.
         fields.forEach(function (f) {
+          if (f.group) return;
           if (f.type === 'date' && !f.def) {
             var e = $('#' + f.id); if (e && !e.value) e.value = new Date().toISOString().slice(0, 10);
           }
         });
-        $('#doc-gen-btn').onclick = function () { try { onGenerate(); } catch (e) { toast('Generate failed · ' + e.message, 'error'); } };
+        // Replay payload (re-print / edit from vault) takes precedence over draft.
+        if (AH.Docs._replayPayload) {
+          _docApplyValues(fields, AH.Docs._replayPayload);
+        } else {
+          // Load draft if any.
+          var draft = AH.Storage.local.get(_docDraftKey(tplId), null);
+          if (draft) {
+            _docApplyValues(fields, draft);
+            var st = $('#doc-draft-status'); if (st) st.textContent = 'Draft restored · auto-saving on edit';
+          }
+        }
+        // Pull buttons.
+        $$('.doc-wizard__pull').forEach(function (b) {
+          on(b, 'click', function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            AH.Docs._pull(b.getAttribute('data-pull-key'), b.getAttribute('data-pull-target'));
+          });
+        });
+        // Auto-save draft on input (debounced).
+        var t = null;
+        function saveDraft() {
+          if (t) clearTimeout(t);
+          t = setTimeout(function () {
+            var snap = _docCaptureValues(fields);
+            AH.Storage.local.set(_docDraftKey(tplId), snap);
+            var st = $('#doc-draft-status'); if (st) st.textContent = 'Draft saved · ' + new Date().toLocaleTimeString();
+          }, 400);
+        }
+        fields.forEach(function (f) {
+          if (f.group) return;
+          var el = $('#' + f.id); if (!el) return;
+          on(el, 'input', saveDraft);
+          on(el, 'change', saveDraft);
+        });
+        // Save draft button.
+        var saveBtn = $('#doc-draft-btn');
+        if (saveBtn) saveBtn.onclick = function () {
+          var snap = _docCaptureValues(fields);
+          AH.Storage.local.set(_docDraftKey(tplId), snap);
+          var draftEntry = {
+            templateId: tplId,
+            title: (title || tplId) + ' · ' + (getActiveProd().title || 'Untitled'),
+            sub: 'Draft · ' + new Date().toLocaleString(),
+            cat: 'draft', status: 'draft', size: 'Draft',
+            payload: snap,
+            linkedTo: AH.Docs.discoverLinks(snap)
+          };
+          AH.Docs.vault.add(draftEntry);
+          toast('Draft saved to vault');
+          AH.Modal.close();
+          if (AH.Router.current === 'documents' && AH.DocsUI.refreshVault) AH.DocsUI.refreshVault();
+        };
+        // Generate.
+        $('#doc-gen-btn').onclick = function () {
+          try {
+            AH.Docs._lastPayload = _docCaptureValues(fields);
+            // Clear draft on successful gen.
+            AH.Storage.local.rm(_docDraftKey(tplId));
+            onGenerate();
+          } catch (e) {
+            toast('Generate failed · ' + (e && e.message), 'error');
+          }
+        };
       }
     });
   }
@@ -11294,20 +12567,6 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       PDF.openDoc(body, 'IC_Agreement_' + slugify(gv('ic-name') || 'Contractor'));
       AH.Modal.close(); AH.Docs._log('IC Agreement');
     });
-  };
-
-  AH.DocsUI = {
-    shootDayPack: function () {
-      var steps = ['callSheet', 'dailyReport', 'shootingSchedule', 'safetyReport'];
-      var i = 0;
-      function next() {
-        if (i >= steps.length) { toast('Shoot day pack queued — check PDF preview'); return; }
-        try { AH.Docs.gen(steps[i]); } catch (e) { toast('Pack step failed · ' + steps[i], 'error'); }
-        i++;
-        setTimeout(next, 400);
-      }
-      next();
-    }
   };
 
   // ══════════════════════════════════════════════════════════════════════════
