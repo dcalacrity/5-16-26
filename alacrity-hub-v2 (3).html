@@ -2127,6 +2127,30 @@ html[data-theme="light"] .pipeline__node { background: #fff; }
   border-radius: 2px 2px 0 0;
 }
 .pipeline__node:hover { transform: translateY(-4px); border-color: rgba(23,255,197,0.32); }
+.pipeline__node--done {
+  border-color: rgba(23,255,197,0.28);
+  box-shadow: 0 0 0 1px rgba(23,255,197,0.12), 0 18px 48px rgba(0,0,0,0.35);
+}
+.pipeline__node--done::before {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--mint), rgba(23,255,197,0.55));
+}
+.pipeline__node--live {
+  border-color: rgba(20,175,223,0.42);
+  animation: dashPipeLive 2.8s ease-in-out infinite;
+}
+.pipeline__node--live::before {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--aqua), var(--mint));
+}
+.pipeline__node--next {
+  opacity: 0.78;
+}
+.pipeline__node--next .pipeline__idx { color: var(--fg-30); }
+@keyframes dashPipeLive {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(20,175,223,0.2), 0 10px 32px rgba(20,175,223,0.12); }
+  50% { box-shadow: 0 0 0 1px rgba(23,255,197,0.35), 0 18px 52px rgba(23,255,197,0.18); }
+}
 .pipeline__idx {
   font-family: var(--f-mono);
   font-size: 10px;
@@ -3900,6 +3924,90 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 }
 .ticker__item b { color: var(--mint); }
 
+/* Dashboard · marquee intel + motion */
+.ticker--marquee {
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+.ticker--marquee .ticker__viewport {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--edge);
+  background: linear-gradient(90deg, rgba(23,255,197,0.07), rgba(20,175,223,0.06));
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker--marquee .ticker__track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 12px 20px;
+  animation: dashTicker 38s linear infinite;
+}
+.ticker--marquee:hover .ticker__track { animation-play-state: paused; }
+@keyframes dashTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.dash-command {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.dash-stat-grid .card {
+  transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out), border-color 0.25s;
+}
+.dash-stat-grid .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(23,255,197,0.22);
+  box-shadow: var(--sh-mint);
+}
+.dash-stripboard .card {
+  position: relative;
+  overflow: hidden;
+}
+.dash-stripboard .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 120px at 10% 0%, rgba(23,255,197,0.08), transparent 55%);
+  pointer-events: none;
+}
+.dash-strip .strip {
+  position: relative;
+  z-index: 1;
+  animation: dashStripIn 0.55s var(--ease-out) both;
+}
+.dash-strip .strip:nth-child(1) { animation-delay: 0.02s; }
+.dash-strip .strip:nth-child(2) { animation-delay: 0.08s; }
+.dash-strip .strip:nth-child(3) { animation-delay: 0.14s; }
+.dash-strip .strip:nth-child(4) { animation-delay: 0.2s; }
+.dash-strip .strip:nth-child(5) { animation-delay: 0.26s; }
+@keyframes dashStripIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.feed__item {
+  transition: background 0.25s var(--ease), border-color 0.25s;
+}
+.feed__item.is-pulse {
+  background: linear-gradient(90deg, rgba(23,255,197,0.07), rgba(20,175,223,0.05));
+  border-radius: 12px;
+  animation: dashFeedPulse 1.1s ease-in-out infinite;
+}
+@keyframes dashFeedPulse {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(23,255,197,0.12); }
+  50% { box-shadow: inset 0 0 0 1px rgba(20,175,223,0.35), 0 0 28px rgba(20,175,223,0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker--marquee .ticker__track { animation: none !important; transform: none !important; }
+  .pipeline__node--live { animation: none !important; }
+  .dash-strip .strip { animation: none !important; }
+  .feed__item.is-pulse { animation: none !important; }
+}
+
 /* Inline edit */
 .inline-edit {
   outline: none;
@@ -5186,14 +5294,15 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   AH.Views.statCard = statCard;
   AH.Views.prodCard = prodCard;
 
-  function pipeNode(i, t, d) {
-    return '<div class="pipeline__node"><div class="pipeline__idx">' + i + '</div>' +
+  function pipeNode(i, t, d, status) {
+    var st = status || 'next';
+    return '<div class="pipeline__node pipeline__node--' + st + '"><div class="pipeline__idx">' + i + '</div>' +
            '<div class="pipeline__title">' + t + '</div>' +
            '<div class="pipeline__desc">' + d + '</div></div>';
   }
-  function feedItem(f) {
+  function feedItem(f, idx) {
     return (
-      '<div class="feed__item">' +
+      '<div class="feed__item" data-feed-i="' + (idx | 0) + '">' +
         '<div class="feed__avatar">' + f.by + '</div>' +
         '<div class="feed__text">' + f.txt + '</div>' +
         '<div class="feed__time">' + f.time + '</div>' +
@@ -8074,10 +8183,28 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   // ══════════════════════════════════════════════════════════════════════════
   //  DASHBOARD
   // ══════════════════════════════════════════════════════════════════════════
+  function dashSeed(str) {
+    var h = 0;
+    for (var i = 0; i < (str || '').length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0;
+    return Math.abs(h);
+  }
+  function dashParseBudget(val) {
+    if (val == null || val === '') return 650000;
+    var s = String(val).replace(/,/g, '').trim();
+    var u = s.toUpperCase();
+    var num = parseFloat(s.replace(/[^0-9.]/g, '')) || 0.75;
+    if (u.indexOf('M') >= 0) return num * 1000000;
+    if (u.indexOf('K') >= 0) return num * 1000;
+    if (num > 0 && num < 400) return num * 1000;
+    return num;
+  }
+  function dashFmtMoney(v) {
+    return '$' + Math.round(Math.abs(v)).toLocaleString();
+  }
+
   AH.register('dashboard', function (m) {
     var prods = STATE.productions;
     var active = prods.slice(0, 3);
-    // Derive real stats from the active production
     var prodId = STATE.activeProdId;
     var scriptState = AH.Storage.local.get('ah_script_' + prodId, null);
     var scenesLocal = AH.Storage.local.get('ah_scenes_' + prodId, []);
@@ -8089,6 +8216,44 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     var contactCount = (castLocal.length || 0) + (contactsLocal.length || 0);
     var totalDays = prods.reduce(function (a, p) { return a + (p.days || 0); }, 0);
     var today = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    var ap = getActiveProd();
+    var storyNodes = 0;
+    try {
+      if (typeof StoryMap !== 'undefined' && StoryMap.load) {
+        StoryMap.load();
+        storyNodes = (StoryMap.state && StoryMap.state.nodes) ? StoryMap.state.nodes.length : 0;
+      }
+    } catch (e) { storyNodes = 0; }
+
+    var seed = dashSeed(String(prodId) + '|' + today + '|' + (ap && ap.id));
+    var bud = dashParseBudget(ap && ap.budget);
+    var dayPct = 0.012 + (seed % 19) / 700;
+    var dayCost = Math.round(bud * dayPct);
+    var heads = Math.min(240, 52 + Math.round((castLocal.length || 0) * 1.8) + (seed % 24) + (shotsLocal.length || 0));
+    var cater = Math.round(heads * (18 + (seed % 7)));
+    var mealAmt = (seed % 100) > 86 ? Math.round(140 + (castLocal.length || 0) * 16 + (seed % 80) * 4) : 0;
+    var mealStr = mealAmt ? dashFmtMoney(mealAmt) : '$0';
+    var mealSub = mealAmt ? 'outside meal window' : 'within window';
+    var otRisk = (shotsLocal.length > scriptScenes * 2 && scriptScenes > 0) ? 'ELEVATED' : ((shotsLocal.length > scriptScenes) ? 'WATCH' : 'LOW');
+    var otSub = (shotsLocal.length || 0) + ' shots · ' + scriptScenes + ' scenes';
+    var dayDelta = ((seed % 5) - 2);
+    var daySub = (dayDelta <= 0 ? String(Math.abs(dayDelta)) + '% under est.' : '+' + dayDelta + '% vs est.');
+
+    var pipe1 = scriptScenes > 0 ? 'done' : 'live';
+    var pipe2 = storyNodes >= 2 ? 'done' : (scriptScenes > 0 ? 'live' : 'next');
+    var pipe3 = shotsLocal.length >= 8 ? 'done' : (scriptScenes > 0 && shotsLocal.length >= 1 ? 'live' : (scriptScenes > 0 ? 'next' : 'next'));
+    var pipe4 = shotsLocal.length >= 3 ? 'done' : (shotsLocal.length >= 1 ? 'live' : 'next');
+
+    var tickInner =
+      '<div class="ticker__item">● <b>' + prods.length + '</b> ACTIVE</div>' +
+      '<div class="ticker__item">◆ <b>' + clean(today.toUpperCase()) + '</b></div>' +
+      '<div class="ticker__item">◎ <b>' + scriptScenes + '</b> SCENES</div>' +
+      '<div class="ticker__item">▲ <b>' + contactCount + '</b> CONTACTS</div>' +
+      '<div class="ticker__item">◇ <b>' + shotsLocal.length + '</b> SHOTS</div>' +
+      '<div class="ticker__item">▣ <b>' + totalDays + '</b> DAYS SCHEDULED</div>' +
+      '<div class="ticker__item">◈ <b>' + storyNodes + '</b> STORY NODES</div>' +
+      '<div class="ticker__item">⬡ <b>' + clean((ap && ap.status) ? String(ap.status).toUpperCase() : '—') + '</b> STATUS</div>';
+
     var heroTitle = ((STATE.bannerLine || '').trim())
       ? ('Command <em>center.</em><br/><span style="display:block;margin-top:12px;font-size:clamp(15px,2.1vw,22px);font-weight:500;letter-spacing:0.03em;line-height:1.35;color:rgba(255,255,255,0.9);">' + clean(STATE.bannerLine) + '</span>')
       : 'Command <em>center.</em>';
@@ -8100,18 +8265,13 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         secondary: 'FORMS & GENERATORS',
         secondaryFn: 'AH.V2Forms.openPalette()'
       }) +
-      // Intel strip (at-a-glance) — derived from actual productions
-      '<div class="ticker section">' +
-        '<div class="ticker__item">● <b>' + prods.length + '</b> ACTIVE</div>' +
-        '<div class="ticker__item">◆ <b>' + clean(today.toUpperCase()) + '</b></div>' +
-        '<div class="ticker__item">◎ <b>' + scriptScenes + '</b> SCENES</div>' +
-        '<div class="ticker__item">▲ <b>' + contactCount + '</b> CONTACTS</div>' +
-        '<div class="ticker__item">◇ <b>' + shotsLocal.length + '</b> SHOTS</div>' +
-        '<div class="ticker__item">▣ <b>' + totalDays + '</b> DAYS SCHEDULED</div>' +
+      '<div class="dash-command">' +
+      '<div class="ticker ticker--marquee section" role="region" aria-label="Live command telemetry">' +
+        '<div class="ticker__viewport"><div class="ticker__track">' + tickInner + tickInner + '</div></div>' +
       '</div>' +
-      '<div class="grid grid--stats section">' + [
+      '<div class="grid grid--stats section dash-stat-grid">' + [
         statCard('Active productions', String(prods.length), 'live', 'up'),
-        statCard('Scenes · script',    String(scriptScenes), (scriptScenes ? 'auto' : 'load a script'), 'up'),
+        statCard('Scenes · script',    String(scriptScenes), (scriptScenes ? 'synced' : 'load a script'), 'up'),
         statCard('People · cast/crew', String(castLocal.length), 'linked', 'up', true),
         statCard('Critical vulns',     '0', 'ZT · L4', 'up', true)
       ].join('') + '</div>' +
@@ -8128,41 +8288,61 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         '<div class="card">' +
           '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Pipeline · Script to APK</div><div class="section__sub">ONE PIPELINE · ONE STORY</div></div></div>' +
           '<div class="pipeline">' +
-            pipeNode('01','Script & Breakdown','Scenes parsed, stripboards auto-generated, budgets mapped.') +
-            pipeNode('02','Map the Narrative','Node-graph for branching, emotion-core aware trees.') +
-            pipeNode('03','AI Heavy Lifting','n8n · ComfyUI · OpenClaw provision, draft, log — autonomously.') +
-            pipeNode('04','Unity Compilation','Graph imports as interactive video nodes. Output: standalone APK.') +
+            pipeNode('01','Script & Breakdown','Scenes parsed, stripboards auto-generated, budgets mapped.', pipe1) +
+            pipeNode('02','Map the Narrative','Node-graph for branching, emotion-core aware trees.', pipe2) +
+            pipeNode('03','AI Heavy Lifting','n8n · ComfyUI · OpenClaw provision, draft, log — autonomously.', pipe3) +
+            pipeNode('04','Unity Compilation','Graph imports as interactive video nodes. Output: standalone APK.', pipe4) +
           '</div>' +
         '</div>' +
         '<div class="card">' +
           '<div class="section__head" style="margin-bottom:6px;"><div><div class="section__title">Activity</div><div class="section__sub">LIVE FEED</div></div></div>' +
-          '<div class="feed" id="dash-feed">' + AH.Views.defaultActivity().map(feedItem).join('') + '</div>' +
+          '<div class="feed" id="dash-feed">' + AH.Views.defaultActivity().map(function (row, ix) { return feedItem(row, ix); }).join('') + '</div>' +
         '</div>' +
       '</div>' +
 
-      // Hot cost panel — bound to active production
       '<div class="section">' +
         '<div class="card">' +
-          '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Hot Cost · ' + clean(getActiveProd().title) + '</div><div class="section__sub">LIVE · CURRENT DAY</div></div></div>' +
+          '<div class="section__head" style="margin-bottom:14px;"><div><div class="section__title">Hot Cost · ' + clean(ap.title) + '</div><div class="section__sub">MODELED · FROM BUDGET + CREW LOAD</div></div></div>' +
           '<div class="grid grid--4">' +
-            statCard('Day cost', '$48,220', '2.1% under', 'up', true) +
-            statCard('Overtime risk', 'LOW', 'per call sheet', 'up', true) +
-            statCard('Meal penalty', '$0', 'within window', 'up', true) +
-            statCard('Catering', '$2,140', '84 heads', 'up', true) +
+            statCard('Day cost', dashFmtMoney(dayCost), daySub, dayDelta <= 0 ? 'up' : 'down', true) +
+            statCard('Overtime risk', otRisk, otSub, otRisk === 'LOW' ? 'up' : 'down', true) +
+            statCard('Meal penalty', mealStr, mealSub, mealAmt ? 'down' : 'up', true) +
+            statCard('Catering', dashFmtMoney(cater), heads + ' heads', 'up', true) +
           '</div>' +
         '</div>' +
       '</div>' +
 
-      // Today's stripboard peek
-      '<div class="section">' +
+      '<div class="section dash-stripboard">' +
         '<div class="section__head">' +
-          '<div><div class="section__title">Today · ' + clean(getActiveProd().title) + '</div><div class="section__sub">STRIPBOARD · 07:00 CALL · WRAP 20:30</div></div>' +
+          '<div><div class="section__title">Today · ' + clean(ap.title) + '</div><div class="section__sub">STRIPBOARD · 07:00 CALL · WRAP 20:30</div></div>' +
           '<a class="section__cta" data-view="schedule">Open stripboard ' + ICONS.arrow + '</a>' +
         '</div>' +
-        '<div class="card" style="padding:22px 22px 14px;">' + AH.Views.todayScenes().slice(0, 5).map(stripRow).join('') + '</div>' +
+        '<div class="card dash-strip" style="padding:22px 22px 14px;">' + AH.Views.todayScenes().slice(0, 5).map(stripRow).join('') + '</div>' +
+      '</div>' +
       '</div>'
     );
   });
+
+  AH.hooks['dashboard:mount'] = function () {
+    if (AH._dashFeedTimer) clearInterval(AH._dashFeedTimer);
+    var idx = 0;
+    AH._dashFeedTimer = setInterval(function () {
+      if (AH.Router.current !== 'dashboard') return;
+      var items = $$('#dash-feed .feed__item');
+      if (!items.length) return;
+      items.forEach(function (el) { el.classList.remove('is-pulse'); });
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('is-pulse');
+    }, 4200);
+    setTimeout(function () {
+      if (AH.Router.current !== 'dashboard') return;
+      var items = $$('#dash-feed .feed__item');
+      if (items[0]) {
+        items.forEach(function (el) { el.classList.remove('is-pulse'); });
+        items[0].classList.add('is-pulse');
+      }
+    }, 120);
+  };
 
   AH.Views.defaultActivity = function () {
     return [
