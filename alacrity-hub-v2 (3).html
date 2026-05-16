@@ -11707,7 +11707,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     shootingSchedule:  { color: 'is-aqua',   icon: '🎬', desc: 'Full stripboard with day breaks, scene order, locations & estimated page count per shooting day.',                badges: [{ t: 'Live data', c: 'aqua' }] },
     annotatedScript:   { color: 'is-aqua',   icon: '📄', desc: 'Open the script in Script Studio with full breakdown annotations and PDF export.',                                 badges: [{ t: 'Requires import', c: 'violet' }] },
     timelineGantt:     { color: 'is-aqua',   icon: '📈', desc: 'Production timeline with tasks, owners, and progress — stays in sync with schedule and wrap milestones.',        badges: [{ t: 'Workspace', c: 'violet' }] },
-    callSheet:         { color: 'is-aqua',   icon: '📞', desc: 'Elite studio: eight-step rail, readiness meter, live proof column, DOOD grids, crew/cast CSV, slate + strip imports, picture/official PDF.',                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }, { t: 'Studio', c: 'violet' }] },
+    callSheet:         { color: 'is-aqua',   icon: '📞', desc: 'Elite studio: eight-step rail, readiness meter, live proof column, DOOD grids, crew/cast CSV, XLSX template + import, PDF text + image import, slate + strip imports, picture/official PDF.',                  badges: [{ t: 'Live data', c: 'aqua' }, { t: 'Daily', c: 'gold' }, { t: 'Studio', c: 'violet' }] },
     dailyReport:       { color: 'is-aqua',   icon: '📊', desc: 'Full wrap DPR: times & meals, leadership, camera/sound/lab, coverage, locations, safety, talent/OT, equipment, and forward notes to editorial.',                          badges: [{ t: 'Daily', c: 'gold' }, { t: 'Wrap log', c: 'aqua' }] },
 
     castAndCrew:       { color: 'is-violet', icon: '👥', desc: 'Full contact sheet with roles, departments, emergency contacts & agents. Distribute on day 1 of pre-production.', badges: [{ t: 'Live data', c: 'aqua' }] },
@@ -12810,6 +12810,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     var step = 0;
     var persistT = null;
     var previewT = null;
+    var pendingImageB64 = null;
 
     function z(v) { return v == null ? '' : String(v); }
     function esc(s) { return clean(s == null ? '' : String(s)); }
@@ -13155,6 +13156,328 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       reader.readAsText(file);
     }
 
+    // ── XLSX template + import (parity with V1 CallSheetBuilder sheets) ───
+    function ensureXlsx(cb) {
+      if (typeof XLSX !== 'undefined') { cb(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = function () { cb(); };
+      s.onerror = function () { toast('Could not load SheetJS library', 'error'); };
+      document.head.appendChild(s);
+    }
+    function infoLabelMap() {
+      return [
+        ['Production Title', 'production'],
+        ['Code Name / Alias', 'codeName'],
+        ['Shoot Day #', 'dayNum'],
+        ['Total Shoot Days', 'totalDays'],
+        ['Movie 2 Day', 'movie2Day'],
+        ['Date (YYYY-MM-DD)', 'date'],
+        ['Date', 'date'],
+        ['Script Version', 'scriptVersion'],
+        ['Survey #', 'survey'],
+        ['General Call (HH:MM)', 'generalCall'],
+        ['General Call', 'generalCall'],
+        ['Crew Call (HH:MM)', 'crewCall'],
+        ['Crew Call', 'crewCall'],
+        ['Shooting Call (HH:MM)', 'shootingCall'],
+        ['Shooting Call', 'shootingCall'],
+        ['Est. Wrap (HH:MM)', 'estWrap'],
+        ['Est. Wrap', 'estWrap'],
+        ['Hotel Leave (HH:MM)', 'hotelLeave'],
+        ['Hotel Name / Room', 'hotel'],
+        ['Crew Breakfast', 'breakfast'],
+        ['Crew Lunch', 'lunch'],
+        ['Director', 'directors'],
+        ['Producer', 'producers'],
+        ['Exec. Producer', 'execProducers'],
+        ['1st AD', 'ad'],
+        ['Line Producer', 'lineProducer'],
+        ['Assoc. Producer', 'assocProducer'],
+        ['Writer', 'writers'],
+        ['Location Name', 'locName'],
+        ['Location Address', 'locAddr'],
+        ['Weather High', 'weatherHigh'],
+        ['Weather Low', 'weatherLow'],
+        ['Sunrise', 'sunrise'],
+        ['Sunset', 'sunset'],
+        ['Nearest Hospital', 'hospital'],
+        ['Emergency Contact', 'emergency'],
+        ['Mandatory Notice', 'mandatory'],
+        ['Daily Notice', 'dailyNotice'],
+        ['Special Notes', 'notes'],
+        ['Confidential Banner', 'banner'],
+        ['Props', 'props'],
+        ['SPFX', 'spfx'],
+        ['Electric Req', 'electric'],
+        ['Standins', 'standins'],
+        ['Standins Report (HH:MM)', 'standinsTime'],
+        ['Atmosphere', 'atmosphere'],
+        ['Parking Address', 'parkingAddr'],
+        ['Parking Contact', 'parkingContact'],
+        ['Crew Parking', 'parkingCrew'],
+        ['Cast Parking', 'parkingCast'],
+        ['Parking Notes', 'parkingNotes']
+      ];
+    }
+    function applyProductionInfoMap(S, m) {
+      infoLabelMap().forEach(function (pair) {
+        var lab = pair[0], key = pair[1];
+        var v = m[lab];
+        if (v != null && String(v).trim() !== '') S[key] = String(v).trim();
+      });
+    }
+    function importXlsx(file) {
+      if (!file) return;
+      ensureXlsx(function () {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var wb = XLSX.read(reader.result, { type: 'array' });
+            var S = AH.CallSheetPro._S;
+            var parts = [];
+            var ws1 = wb.Sheets['PRODUCTION INFO'] || wb.Sheets['CALL SHEET'] || null;
+            if (ws1) {
+              var rows = XLSX.utils.sheet_to_json(ws1, { header: 1, defval: '' });
+              var map = {};
+              rows.forEach(function (r) { if (r[0] && r[1] != null) map[String(r[0]).trim()] = String(r[1]).trim(); });
+              applyProductionInfoMap(S, map);
+              parts.push('production block');
+            }
+            var ws2 = wb.Sheets['CAST CALL TIMES'];
+            if (ws2) {
+              var rows2 = XLSX.utils.sheet_to_json(ws2, { header: 1, defval: '' });
+              var hi = rows2.findIndex(function (r) { return String(r[1] || '').includes('NAME') || String(r[0] || '').includes('#'); });
+              if (hi < 0) hi = 1;
+              var castOut = [];
+              rows2.slice(hi + 1).forEach(function (r) {
+                var n = String(r[1] || '').trim();
+                if (!n || n === 'NAME') return;
+                castOut.push({
+                  actor: n,
+                  character: String(r[2] || '').trim(),
+                  status: String(r[3] || '').trim(),
+                  call: String(r[4] || '').replace(/[^0-9:]/g, '') || '',
+                  pu: String(r[5] || '').replace(/[^0-9:]/g, '') || '',
+                  onloc: String(r[6] || '').replace(/[^0-9:]/g, '') || '',
+                  muhair: String(r[7] || '').replace(/[^0-9:]/g, '') || '',
+                  rehearse: String(r[8] || '').replace(/[^0-9:]/g, '') || '',
+                  setready: String(r[9] || '').replace(/[^0-9:]/g, '') || '',
+                  remarks: String(r[10] || '').trim()
+                });
+              });
+              if (castOut.length) { S.cast = castOut; parts.push(castOut.length + ' cast'); }
+            }
+            var ws3 = wb.Sheets['CREW CALL TIMES'];
+            if (ws3) {
+              var rows3 = XLSX.utils.sheet_to_json(ws3, { header: 1, defval: '' });
+              var hi3 = rows3.findIndex(function (r) { return String(r[0] || '').includes('NAME'); });
+              if (hi3 < 0) hi3 = 2;
+              var crewOut = [];
+              rows3.slice(hi3 + 1).forEach(function (r) {
+                var n = String(r[0] || '').trim();
+                if (!n || n === 'NAME') return;
+                crewOut.push({
+                  name: n,
+                  position: String(r[1] || '').trim(),
+                  dept: String(r[2] || '').trim(),
+                  call: String(r[3] || '').replace(/[^0-9:]/g, '') || '',
+                  remarks: String(r[4] || '').trim()
+                });
+              });
+              if (crewOut.length) { S.crew = crewOut; parts.push(crewOut.length + ' crew'); }
+            }
+            var ws4 = wb.Sheets['SHOOTING SCHEDULE'];
+            if (ws4) {
+              var rows4 = XLSX.utils.sheet_to_json(ws4, { header: 1, defval: '' });
+              var hi4 = rows4.findIndex(function (r) { return String(r[0] || '').toUpperCase().indexOf('SCENE') >= 0; });
+              if (hi4 < 0) hi4 = 1;
+              var scOut = [];
+              rows4.slice(hi4 + 1).forEach(function (r) {
+                var num = String(r[0] || '').trim(), loc = String(r[3] || '').trim();
+                if (!num && !loc) return;
+                var ie = String(r[1] || 'INT').trim().toUpperCase();
+                if (['INT', 'EXT', 'INT/EXT'].indexOf(ie) < 0) ie = 'INT';
+                var dn = String(r[2] || 'DAY').trim().toUpperCase();
+                if (['DAY', 'NIGHT', 'DAWN', 'DUSK'].indexOf(dn) < 0) dn = 'DAY';
+                scOut.push({
+                  sceneNo: num,
+                  intExt: ie,
+                  dn: dn,
+                  location: loc,
+                  description: String(r[4] || '').trim(),
+                  castIn: String(r[5] || '').trim(),
+                  pages: String(r[6] || '').trim()
+                });
+              });
+              if (scOut.length) { S.scenes = scOut; parts.push(scOut.length + ' scenes'); }
+            }
+            writeScalars(); renderTablesFromState(); saveState(S); schedulePreview(true);
+            toast(parts.length ? ('XLSX · ' + parts.join(', ')) : 'XLSX read — no matching sheets', parts.length ? 'success' : 'warn');
+          } catch (e) { toast('XLSX import failed · ' + (e && e.message), 'error'); }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+    }
+    function exportTemplateXlsx() {
+      ensureXlsx(function () {
+        try {
+          var S = AH.CallSheetPro._S;
+          readScalars(); readTables();
+          S = AH.CallSheetPro._S;
+          var wb = XLSX.utils.book_new();
+          var infoRows = [['Field', 'Value']];
+          infoLabelMap().forEach(function (p) { infoRows.push([p[0], z(S[p[1]])]); });
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(infoRows), 'PRODUCTION INFO');
+          var castHead = [['#', 'NAME', 'CHARACTER', 'STATUS', 'CALL', 'PU', 'ON LOC', 'MU/HAIR', 'REHEARSE', 'SET READY', 'REMARKS']];
+          var castBody = (S.cast.length ? S.cast : [{}]).map(function (r, i) {
+            return [i + 1, r.actor, r.character, r.status, r.call, r.pu, r.onloc, r.muhair, r.rehearse, r.setready, r.remarks];
+          });
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(castHead.concat(castBody)), 'CAST CALL TIMES');
+          var crewHead = [['NAME', 'POSITION', 'DEPT', 'CALL', 'REMARKS']];
+          var crewBody = (S.crew.length ? S.crew : [{}]).map(function (r) {
+            return [r.name, r.position, r.dept, r.call, r.remarks];
+          });
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(crewHead.concat(crewBody)), 'CREW CALL TIMES');
+          var scHead = [['SCENE', 'I/E', 'D/N', 'LOCATION', 'DESCRIPTION', 'CAST IN', 'PAGES']];
+          var scBody = (S.scenes.length ? S.scenes : [{}]).map(function (r) {
+            return [r.sceneNo, r.intExt, r.dn, r.location, r.description, r.castIn, r.pages];
+          });
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(scHead.concat(scBody)), 'SHOOTING SCHEDULE');
+          var fn = slugify(z(S.production) || prodTitle() || 'production') + '_CallSheet_Day' + z(S.dayNum) + '.xlsx';
+          XLSX.writeFile(wb, fn);
+          toast('XLSX template exported', 'success');
+        } catch (e) { toast('XLSX export failed · ' + (e && e.message), 'error'); }
+      });
+    }
+
+    function applyHeuristicTextToState(S, raw) {
+      var lines = String(raw || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var joined = lines.join('\n');
+      var kv = {};
+      lines.forEach(function (ln) {
+        var m = ln.match(/^([^:]{2,80}):\s*(.+)$/);
+        if (m) kv[m[1].trim().toLowerCase()] = m[2].trim();
+      });
+      function pick(keys) {
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i].toLowerCase();
+          if (kv[k]) return kv[k];
+        }
+        return '';
+      }
+      var t;
+      if ((t = pick(['production title', 'production', 'show title', 'project']))) S.production = t;
+      if ((t = pick(['shoot day #', 'day #', 'day', 'shoot day']))) S.dayNum = t.replace(/\D/g, '') || t;
+      if ((t = pick(['date', 'shoot date']))) { if (/^\d{4}-\d{2}-\d{2}/.test(t) || /\d{1,2}\/\d{1,2}\/\d{2,4}/.test(t)) S.date = t.slice(0, 10); }
+      if ((t = pick(['crew call', 'general crew call']))) S.crewCall = t.replace(/[^\d:]/g, '').slice(0, 5) || t.slice(0, 12);
+      if ((t = pick(['shooting call', 'shoot call']))) S.shootingCall = t.replace(/[^\d:]/g, '').slice(0, 5) || t.slice(0, 12);
+      if ((t = pick(['location', 'set address', 'primary location']))) S.locName = t;
+      if ((t = pick(['hospital', 'nearest hospital']))) S.hospital = t;
+      if ((t = pick(['parking']))) S.parkingAddr = t;
+      if (joined.length > 400 && !S.notes) S.notes = 'Imported PDF text (excerpt)\n\n' + joined.slice(0, 12000);
+      else if (joined.length && !S.dailyNotice) S.dailyNotice = joined.slice(0, 2000);
+    }
+
+    function importPdfOrImage(file) {
+      if (!file) return;
+      var name = (file.name || '').toLowerCase();
+      if (file.type.indexOf('image/') === 0 || /\.(png|jpe?g|gif|webp|bmp)$/i.test(name)) {
+        if (file.size > 2200000) { toast('Image too large · use under 2MB', 'warn'); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          pendingImageB64 = String(reader.result || '');
+          AH.Modal.open('Attach imported image', '<p style="font-size:13px;line-height:1.6;color:var(--fg-80);">Choose where to place this scan or reference still.</p>', {
+            size: 'sm',
+            footer:
+              '<button type="button" class="btn btn--ghost" onclick="AH.CallSheetPro.cancelPendingImageImport()">Cancel</button>' +
+              '<button type="button" class="btn btn--ghost" onclick="AH.CallSheetPro.applyImportImageChoice(\'logo\')">Production logo</button>' +
+              '<button type="button" class="btn btn--primary" onclick="AH.CallSheetPro.applyImportImageChoice(\'parking\')">Parking map / photo</button>'
+          });
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(name)) {
+        if (typeof Editor === 'undefined' || !Editor._loadPdfJs) {
+          toast('PDF import unavailable in this build', 'warn');
+          return;
+        }
+        toast('Extracting text from PDF…', 'success');
+        Editor._loadPdfJs().then(function (pdfjsLib) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            pdfjsLib.getDocument({ data: fr.result }).promise.then(function (pdf) {
+              var acc = [];
+              function appendPageLines(pageNum) {
+                return pdf.getPage(pageNum).then(function (page) {
+                  return page.getTextContent().then(function (content) {
+                    var items = content.items.map(function (it) {
+                      return { str: it.str, x: Math.round(it.transform[4]), y: Math.round(it.transform[5]), w: it.width || 0 };
+                    });
+                    var lineMap = {};
+                    items.forEach(function (it) { var key = Math.round(it.y / 2) * 2; (lineMap[key] = lineMap[key] || []).push(it); });
+                    Object.keys(lineMap).map(Number).sort(function (a, b) { return b - a; }).forEach(function (y) {
+                      var row = lineMap[y].sort(function (a, b) { return a.x - b.x; });
+                      var combined = '';
+                      for (var i = 0; i < row.length; i++) {
+                        if (i > 0) { var gap = row[i].x - (row[i - 1].x + row[i - 1].w); if (gap > 3) combined += ' '; }
+                        combined += row[i].str;
+                      }
+                      var t = combined.trim();
+                      if (t) acc.push(t);
+                    });
+                  });
+                });
+              }
+              var chain = Promise.resolve();
+              for (var pg = 1; pg <= pdf.numPages; pg++) {
+                (function (p) { chain = chain.then(function () { return appendPageLines(p); }); })(pg);
+              }
+              return chain.then(function () {
+                var blob = acc.join('\n');
+                if (!blob.trim()) { toast('PDF had no extractable text (may be scanned)', 'warn'); return; }
+                readScalars(); readTables();
+                applyHeuristicTextToState(AH.CallSheetPro._S, blob);
+                writeScalars(); renderTablesFromState(); saveState(AH.CallSheetPro._S); schedulePreview(true);
+                toast('PDF text merged · review fields & grids', 'success');
+              });
+            }).catch(function (e) { toast('PDF parse failed · ' + (e && e.message), 'error'); });
+          };
+          fr.readAsArrayBuffer(file);
+        }).catch(function (e) { toast('pdf.js load failed · ' + (e && e.message), 'error'); });
+        return;
+      }
+      toast('Unsupported file type', 'warn');
+    }
+
+    function applyImportImageChoice(kind) {
+      AH.Modal.close();
+      var dataUrl = pendingImageB64;
+      pendingImageB64 = null;
+      if (!dataUrl) return;
+      var S = AH.CallSheetPro._S;
+      if (kind === 'logo') {
+        S.logo = dataUrl;
+        var lb = $('#cs2-logo-b64'); if (lb) lb.value = dataUrl;
+        var li = $('#cs2-logo-prev'); if (li) { li.src = dataUrl; li.style.display = 'block'; }
+        S.mode = 'picture';
+        var mp = $('#cs2-mode-picture'), mo = $('#cs2-mode-official');
+        if (mp && mo) { mp.checked = true; mo.checked = false; }
+      } else {
+        S.parkingPhoto = dataUrl;
+        var pb = $('#cs2-park-b64'); if (pb) pb.value = dataUrl;
+        var pi = $('#cs2-park-prev'); if (pi) { pi.src = dataUrl; pi.style.display = 'block'; }
+      }
+      writeScalars(); saveState(S); schedulePreview(true);
+      toast('Image attached · ' + (kind === 'logo' ? 'logo (picture mode on)' : 'parking map'), 'success');
+    }
+
+    function cancelPendingImageImport() {
+      pendingImageB64 = null;
+      AH.Modal.close();
+    }
+
     function fileToB64(input, hiddenId, previewImgId) {
       var f = input.files && input.files[0];
       if (!f) return;
@@ -13200,6 +13523,9 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
               '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.loadSnap()">Load</button>' +
               '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.exportCrewCsv()">CSV · crew</button>' +
               '<label class="cs2-btn cs2-btn--ghost" style="cursor:pointer;">Crew in<input type="file" accept=".csv,text/csv" style="display:none" onchange="AH.CallSheetPro.importCrewCsv(this.files[0])"/></label>' +
+              '<button type="button" class="cs2-btn cs2-btn--ghost" onclick="AH.CallSheetPro.exportTemplateXlsx()">XLSX template</button>' +
+              '<label class="cs2-btn cs2-btn--ghost" style="cursor:pointer;">XLSX in<input type="file" accept=".xlsx,.xls" style="display:none" onchange="AH.CallSheetPro.importXlsx(this.files[0]);this.value=\'\'"/></label>' +
+              '<label class="cs2-btn cs2-btn--ghost" style="cursor:pointer;">PDF / image<input type="file" accept=".pdf,image/*" style="display:none" onchange="AH.CallSheetPro.importPdfOrImage(this.files[0]);this.value=\'\'"/></label>' +
             '</div>' +
           '</header>' +
           '<div class="cs2-hint" id="cs2-persist-hint">Alt+1…8 jump steps · auto-saves · live preview column</div>' +
@@ -13505,7 +13831,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       }).join('');
       var title = (S.production || getActiveProd().title || 'Untitled');
       var headStyle = isPic ? 'border-bottom:3px solid #0ea5e9;padding-bottom:8px;' : '';
-      var body = PDF.header('Call Sheet', 'Day ' + z(S.dayNum) + ' · ' + title) +
+      var body = PDF.header('Call Sheet', 'Day ' + z(S.dayNum) + ' · ' + title + ' · ' + (isPic ? 'Picture layout' : 'Official layout')) +
         (S.mandatory ? PDF.section('Production notice', '<div class="pdf-p" style="font-weight:700;border-left:4px solid #0ea5e9;padding-left:10px;">' + clean(S.mandatory) + '</div>') : '') +
         (isPic ? '<div style="' + headStyle + '">' + bannerHtml + logoHtml + '</div>' : (S.banner ? PDF.section('Banner', '<div class="pdf-p" style="font-size:10px;">' + clean(S.banner) + '</div>') : '')) +
         PDF.section('Identity', '<div class="pdf-grid2">' +
@@ -13580,7 +13906,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
     function _close() { unbind(); }
 
-    return { open: open, setStep: setStep, importSlate: importSlate, exportCastCsv: exportCastCsv, importCastCsv: importCastCsv, exportCrewCsv: exportCrewCsv, importCrewCsv: importCrewCsv, saveSnap: saveSnap, loadSnap: loadSnap, addCast: addCast, addCrew: addCrew, addScene: addScene, importStrip: importStrip, importScriptScenes: importScriptScenes, importLocations: importLocations, importKeyContacts: importKeyContacts, refreshReview: refreshReview, schedulePreview: schedulePreview, _close: _close };
+    return { open: open, setStep: setStep, importSlate: importSlate, exportCastCsv: exportCastCsv, importCastCsv: importCastCsv, exportCrewCsv: exportCrewCsv, importCrewCsv: importCrewCsv, importXlsx: importXlsx, exportTemplateXlsx: exportTemplateXlsx, importPdfOrImage: importPdfOrImage, applyImportImageChoice: applyImportImageChoice, cancelPendingImageImport: cancelPendingImageImport, saveSnap: saveSnap, loadSnap: loadSnap, addCast: addCast, addCrew: addCrew, addScene: addScene, importStrip: importStrip, importScriptScenes: importScriptScenes, importLocations: importLocations, importKeyContacts: importKeyContacts, refreshReview: refreshReview, schedulePreview: schedulePreview, _close: _close };
   })();
 
   AH.DocsUI.openCallSheetStudio = function () { AH.CallSheetPro.open(); };
