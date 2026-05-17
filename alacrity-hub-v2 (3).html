@@ -113,7 +113,7 @@ function f(t,e){var r=t[0],n=t[1],i=t[2],a=t[3];r=p(r,n,i,a,e[0],7,-680876936),a
   --docs-x2-iris: rgba(34, 211, 238, 0.12);
   --docs-x2-violet: rgba(192, 132, 252, 0.14);
   --docs-x2-gold: rgba(251, 191, 36, 0.12);
-  --docs-x2-rail-w: 52px;
+  --docs-x2-rail-w: 62px;
   --docs-x2-bento-gap: 14px;
 }
 
@@ -122,14 +122,14 @@ function f(t,e){var r=t[0],n=t[1],i=t[2],a=t[3];r=p(r,n,i,a,e[0],7,-680876936),a
   position: relative;
   padding: 3px;
   border-radius: calc(var(--r-lg) + 2px);
-  background: linear-gradient(135deg, rgba(23,255,197,0.28), rgba(34,211,238,0.14) 38%, rgba(192,132,252,0.2) 72%, rgba(251,191,36,0.1));
-  background-size: 240% 240%;
-  animation: docsX2Mesh 22s ease-in-out infinite;
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 40px 120px rgba(0,0,0,0.45);
+  background: linear-gradient(135deg, rgba(23,255,197,0.16), rgba(34,211,238,0.1) 38%, rgba(192,132,252,0.12) 72%, rgba(251,191,36,0.06));
+  background-size: 200% 200%;
+  animation: docsX2Mesh 48s ease-in-out infinite;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 28px 80px rgba(0,0,0,0.38);
 }
 @keyframes docsX2Mesh {
-  0%, 100% { background-position: 0% 30%; }
-  50% { background-position: 100% 70%; }
+  0%, 100% { background-position: 0% 35%; }
+  50% { background-position: 100% 65%; }
 }
 .docs-surface.docs-x2::before {
   content: "";
@@ -171,7 +171,7 @@ function f(t,e){var r=t[0],n=t[1],i=t[2],a=t[3];r=p(r,n,i,a,e[0],7,-680876936),a
   position: absolute;
   inset: -40% -20%;
   background: conic-gradient(from 120deg, transparent, rgba(23,255,197,0.06), transparent 40%, rgba(34,211,238,0.05), transparent 70%);
-  animation: docsPillAura 9s linear infinite;
+  animation: docsPillAura 14s linear infinite;
   pointer-events: none;
 }
 @keyframes docsPillAura { to { transform: rotate(360deg); } }
@@ -260,8 +260,10 @@ function f(t,e){var r=t[0],n=t[1],i=t[2],a=t[3];r=p(r,n,i,a,e[0],7,-680876936),a
 }
 .docs-nav-rail__btn {
   width: 100%;
-  aspect-ratio: 1;
-  max-height: 48px;
+  aspect-ratio: unset;
+  min-height: 52px;
+  max-height: none;
+  padding: 6px 4px;
   border-radius: 12px;
   border: 1px solid transparent;
   background: rgba(255,255,255,0.02);
@@ -276,8 +278,24 @@ function f(t,e){var r=t[0],n=t[1],i=t[2],a=t[3];r=p(r,n,i,a,e[0],7,-680876936),a
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   transition: border-color 0.18s, color 0.18s, transform 0.15s, box-shadow 0.2s;
+}
+.docs-nav-rail__icon {
+  font-size: 17px;
+  line-height: 1;
+  filter: saturate(1.1);
+}
+.docs-nav-rail__txt {
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .docs-nav-rail__btn:hover {
   color: var(--mint);
@@ -314,7 +332,7 @@ html[data-docs-density="compact"] .doc-card { padding: 10px 12px; }
   isolation: isolate;
   background: linear-gradient(165deg, rgba(18,24,36,0.96), rgba(10,14,22,0.92));
   border: 1px solid rgba(255,255,255,0.07);
-  box-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 18px 48px rgba(0,0,0,0.28);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.18), 0 12px 36px rgba(0,0,0,0.22);
 }
 .docs-x2 .doc-card::after {
   content: "";
@@ -351,6 +369,11 @@ html[data-docs-density="compact"] .doc-card { padding: 10px 12px; }
   font-size: 11px;
   letter-spacing: 0.16em;
 }
+.docs-x2 .doc-section-hd.doc-section-hd--toggle {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-bottom: none;
+}
 
 /* ── Vault: premium rows ─────────────────────────────────────────────────── */
 .docs-x2 .vault-row {
@@ -382,11 +405,191 @@ html[data-docs-density="compact"] .doc-card { padding: 10px 12px; }
   box-shadow: 0 0 0 3px rgba(23,255,197,0.12), 0 12px 40px rgba(0,0,0,0.35);
 }
 
+/* ── Documents · collapsible panels + snapshot + section folds ─────────── */
+.docs-panel.docs-panel--soft {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(6,10,16,0.35);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.docs-panel.docs-panel--soft > summary.docs-panel__sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  font-family: var(--f-mono);
+  color: var(--fg-70);
+  transition: background 0.18s ease;
+}
+.docs-panel.docs-panel--soft > summary.docs-panel__sum::-webkit-details-marker { display: none; }
+.docs-panel.docs-panel--soft > summary.docs-panel__sum:hover {
+  background: rgba(255,255,255,0.03);
+}
+.docs-panel__sum-title {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-80);
+  font-weight: 800;
+}
+.docs-panel__sum-hint {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-family: var(--f-sans, system-ui, sans-serif);
+  color: var(--fg-50);
+  font-weight: 500;
+}
+.docs-panel__body {
+  padding: 0 12px 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.docs-panel__body--flush {
+  padding: 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.docs-panel__body--flush .doc-coh-bar { border-radius: 0 0 12px 12px; }
+.docs-snapshot {
+  padding: 10px 0 4px;
+}
+.docs-snapshot__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+.docs-snap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 56px;
+}
+.docs-snap__k {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-45);
+}
+.docs-snap__v {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--mint);
+  line-height: 1.1;
+}
+.docs-snapshot__last {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.docs-snapshot__last-v {
+  font-size: 12px;
+  color: var(--fg-70);
+  line-height: 1.4;
+  word-break: break-word;
+}
+.docs-snapshot__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 2px;
+  font-size: 12px;
+  color: var(--fg-60);
+}
+.docs-snapshot__stats strong { color: var(--fg-85); font-weight: 800; }
+.docs-snapshot__dot { opacity: 0.35; padding: 0 2px; }
+.docs-density-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+}
+.docs-density-strip__lbl {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-50);
+}
+.docs-panel__body .doc-workflow--cockpit { margin-bottom: 4px; }
+.doc-hub-section.is-folded .doc-hub-section__body { display: none; }
+button.doc-section-hd--toggle {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 16px 0 0;
+  background: linear-gradient(165deg, rgba(16,22,34,0.75), rgba(8,12,20,0.55));
+  align-items: flex-start;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.25s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.doc-hub-section:first-of-type button.doc-section-hd--toggle { margin-top: 4px; }
+button.doc-section-hd--toggle:hover {
+  border-color: rgba(23,255,197,0.22);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+.doc-section-hd__chev {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  opacity: 0.5;
+  font-size: 11px;
+  transition: transform 0.22s var(--ease-out);
+}
+.doc-hub-section.is-folded .doc-section-hd__chev { transform: rotate(-90deg); }
+.doc-section-hd__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+button.doc-section-hd--toggle .doc-section-hd__hint {
+  white-space: normal;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--f-sans, system-ui, sans-serif);
+  font-size: 12px;
+  color: var(--fg-58);
+}
+.docs-x2 .doc-hub-section__body {
+  animation: docsHubFade 0.4s var(--ease-out) both;
+}
+.docs-x2 .doc-card:nth-child(6n+1) { animation: docCardPop 0.5s var(--ease-out) both; }
+.docs-x2 .doc-card:nth-child(6n+2) { animation: docCardPop 0.5s var(--ease-out) 0.03s both; }
+.docs-x2 .doc-card:nth-child(6n+3) { animation: docCardPop 0.5s var(--ease-out) 0.06s both; }
+.docs-x2 .doc-card:nth-child(6n+4) { animation: docCardPop 0.5s var(--ease-out) 0.09s both; }
+.docs-x2 .doc-card:nth-child(6n+5) { animation: docCardPop 0.5s var(--ease-out) 0.12s both; }
+.docs-x2 .doc-card:nth-child(6n+6) { animation: docCardPop 0.5s var(--ease-out) 0.15s both; }
+@keyframes docCardPop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    CALL SHEET PRO · ELITE STUDIO (three-pane + readiness + live preview)
    ═══════════════════════════════════════════════════════════════════════════ */
-
-.sh-modal--cs2 {
   width: min(1480px, 98vw);
 }
 .sh-modal--cs2 #sh-modal-body {
@@ -2968,6 +3171,9 @@ html[data-theme="light"] .vault-row { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .docs-surface, .doc-hub-animate .doc-hub-section, .doc-card, .doc-workflow__step { animation: none !important; transition: none !important; }
   .docs-surface.docs-x2 { animation: none !important; }
+  .docs-mission-pill::after { animation: none !important; }
+  .doc-section-hd__chev { transition: none !important; }
+  .docs-x2 .doc-hub-section__body, .docs-x2 .doc-card { animation: none !important; }
 }
 
 /* Call sheet pro · rail + dense work surface */
@@ -11584,11 +11790,11 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   //  Browser Save-as-PDF gives byte-identical output to V1.
   // ═══════════════════════════════════════════════════════════════════════
   var DOC_CATEGORIES = [
-    { k: 'schedule',  t: 'Schedule & Production',   d: 'Call sheets, shooting schedules, daily reports' },
-    { k: 'agreements', t: 'Crew & Cast Agreements', d: 'Deal memos, SAG/DGA, stunt performer, crew' },
-    { k: 'legal',      t: 'Legal · Releases',       d: 'Talent, location, minor, NDA, work-for-hire' },
-    { k: 'compliance', t: 'Compliance & Safety',    d: 'Safety, health, bond, insurance, liability' },
-    { k: 'fin',        t: 'Financials',             d: 'Budget summaries, vendor agreements' }
+    { k: 'schedule',  t: 'Schedule & Production',   d: 'Call sheets, shooting schedules, daily reports', navIcon: '🎬', navShort: 'Shoot' },
+    { k: 'agreements', t: 'Crew & Cast Agreements', d: 'Deal memos, SAG/DGA, stunt performer, crew', navIcon: '🤝', navShort: 'Deals' },
+    { k: 'legal',      t: 'Legal · Releases',       d: 'Talent, location, minor, NDA, work-for-hire', navIcon: '⚖️', navShort: 'Legal' },
+    { k: 'compliance', t: 'Compliance & Safety',    d: 'Safety, health, bond, insurance, liability', navIcon: '⛑️', navShort: 'Safety' },
+    { k: 'fin',        t: 'Financials',             d: 'Budget summaries, vendor agreements', navIcon: '💰', navShort: 'Finance' }
   ];
 
   var DOC_TEMPLATES = [
@@ -11777,10 +11983,13 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     };
 
     var tmplOrder = 0;
+    var secFold = {};
+    try { secFold = JSON.parse(AH.Storage.local.get('ah_docs_sections_fold', '{}') || '{}'); } catch (e) { secFold = {}; }
     var sectionsHTML = DOC_CATEGORIES.map(function (c) {
       var items = (byCat[c.k] || []).slice();
       if (!items.length) return '';
       var meta = SECTION_META[c.k] || { lbl: c.t, color: 'is-mint', hint: c.d };
+      var isFolded = !!secFold[c.k];
       var cardsHTML = items.map(function (it) {
         var dm = DOC_META[it.id] || { color: meta.color, icon: '📄', desc: it.sub || '', badges: [] };
         var disabled = it.id === 'annotatedScript' && (!AH.Editor || !AH.Editor.state || !AH.Editor.state.lines || !AH.Editor.state.lines.length);
@@ -11792,7 +12001,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         if (it.id === 'annotatedScript' || it.id === 'timelineGantt') {
           badges = '<span class="doc-card__badge is-violet">Workspace</span>';
         } else if (hasLive) {
-          badges += '<span class="doc-card__badge is-aqua">Live data</span>';
+          badges += '<span class="doc-card__badge is-aqua">Live</span>';
         }
         (dm.badges || []).forEach(function (b) { badges += '<span class="doc-card__badge is-' + (b.c || 'mint') + '">' + clean(b.t) + '</span>'; });
         return '<div class="' + cls + '" data-doc-id="' + clean(it.id) + '" data-doc-cat="' + clean(c.k) + '" data-doc-name="' + clean((it.title || '').toLowerCase()) + '" data-doc-order="' + (tmplOrder++) + '" data-doc-hay="' + clean(hay) + '" onclick="' + click + '">' +
@@ -11809,13 +12018,17 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           '</div>' +
         '</div>';
       }).join('');
-      return '<div class="doc-hub-section" id="doc-hub-' + clean(c.k) + '" data-doc-cat="' + c.k + '">' +
-        '<div class="doc-section-hd ' + meta.color + '">' +
-        '<div class="doc-section-hd__lbl">' + meta.lbl + ' <span class="doc-section-hd__count">' + items.length + '</span></div>' +
-        '<div class="doc-section-hd__line"></div>' +
-        '<div class="doc-section-hd__hint">' + clean(meta.hint) + '</div>' +
-      '</div>' +
-      '<div class="doc-grid--rich">' + cardsHTML + '</div></div>';
+      return '<div class="doc-hub-section' + (isFolded ? ' is-folded' : '') + '" id="doc-hub-' + clean(c.k) + '" data-doc-cat="' + c.k + '">' +
+        '<button type="button" class="doc-section-hd doc-section-hd--toggle ' + meta.color + '" data-doc-section-toggle="' + clean(c.k) + '" aria-expanded="' + (isFolded ? 'false' : 'true') + '">' +
+          '<span class="doc-section-hd__chev" aria-hidden="true">▾</span>' +
+          '<div class="doc-section-hd__main">' +
+            '<div class="doc-section-hd__lbl">' + meta.lbl + ' <span class="doc-section-hd__count">' + items.length + '</span></div>' +
+            '<div class="doc-section-hd__hint">' + clean(meta.hint) + '</div>' +
+          '</div>' +
+        '</button>' +
+        '<div class="doc-hub-section__body">' +
+          '<div class="doc-grid--rich">' + cardsHTML + '</div>' +
+        '</div></div>';
     }).join('');
 
     var chips = [['all','All'],['schedule','Schedule'],['agreements','Agreements'],['legal','Legal'],['compliance','Compliance'],['fin','Financials']].map(function (x) {
@@ -11830,86 +12043,124 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
     var dens = AH.Storage.local.get('ah_docs_density', 'default');
     var vTop = vault[0];
-    var navRailHTML = '<nav class="docs-nav-rail" aria-label="Document categories">' +
+    var dOverview = AH.Storage.local.get('ah_docs_d_docs-panel-overview', '0') === '1';
+    var dWf = AH.Storage.local.get('ah_docs_d_docs-panel-wf', '1') !== '0';
+    var dCoh = AH.Storage.local.get('ah_docs_d_docs-panel-coh', '1') !== '0';
+    var dQuick = AH.Storage.local.get('ah_docs_d_docs-panel-quick', '1') !== '0';
+
+    var navRailHTML = '<nav class="docs-nav-rail" aria-label="Jump to a template category">' +
       DOC_CATEGORIES.map(function (c) {
         if (!(byCat[c.k] || []).length) return '';
-        var ab = (c.k || '??').slice(0, 3).toUpperCase();
-        return '<button type="button" class="docs-nav-rail__btn" data-docs-jump="' + clean(c.k) + '" title="' + clean(c.t) + '"><span class="docs-nav-rail__dot"></span><span>' + ab + '</span></button>';
+        var ic = c.navIcon || '📄';
+        var tx = c.navShort || 'Cat';
+        return '<button type="button" class="docs-nav-rail__btn" data-docs-jump="' + clean(c.k) + '" title="' + clean(c.t) + '" aria-label="' + clean(c.t) + ' templates">' +
+          '<span class="docs-nav-rail__icon" aria-hidden="true">' + ic + '</span>' +
+          '<span class="docs-nav-rail__txt">' + clean(tx) + '</span></button>';
       }).join('') + '</nav>';
-    var missionStripHTML = '<div class="docs-mission-strip">' +
-      '<div class="docs-mission-pill"><div class="docs-mission-pill__k">Schedule mass</div><div class="docs-mission-pill__v">' + sceneArr.length + '</div><div class="docs-mission-pill__s">Scenes on strip + script headings power schedules &amp; call sheets</div></div>' +
-      '<div class="docs-mission-pill docs-mission-pill--violet"><div class="docs-mission-pill__k">Vault depth</div><div class="docs-mission-pill__v">' + vault.length + '</div><div class="docs-mission-pill__s">' + vaultList.length + ' visible · ' + linkedRefs + ' entity cross-links</div></div>' +
-      '<div class="docs-mission-pill"><div class="docs-mission-pill__k">People / sets</div><div class="docs-mission-pill__v">' + castArr.length + '<span style="opacity:.4">·</span>' + locArr.length + '</div><div class="docs-mission-pill__s">Roster vs. locations — gaps surface in the mesh bar above</div></div>' +
-      '<div class="docs-mission-pill docs-mission-pill--accent"><div class="docs-mission-pill__k">Latest export</div><div class="docs-mission-pill__v" style="font-size:16px;line-height:1;">' + (vTop ? '↗' : '—') + '</div><div class="docs-mission-pill__s">' + (vTop ? clean(vTop.title).slice(0, 56) : 'Generate any template to seed the vault') + '</div></div>' +
-      '<div class="docs-mission-pill" style="display:flex;align-items:center;justify-content:center;">' +
-        '<div><div class="docs-mission-pill__k">Information density</div><div class="docs-density-toggle" id="docs-density-toggle">' +
-          '<button type="button" data-docs-density="default"' + (dens === 'compact' ? '' : ' class="is-active"') + '>Comfort</button>' +
-          '<button type="button" data-docs-density="compact"' + (dens === 'compact' ? ' class="is-active"' : '') + '>Compact</button>' +
-        '</div></div></div>' +
-    '</div>';
+
+    var workflowInner =
+      '<div class="doc-workflow doc-workflow--cockpit">' +
+        '<div class="doc-workflow__step' + (step1Done ? ' is-done' : '') + '" id="docs-wf-step-1">' +
+          '<div class="doc-workflow__num">' + (step1Done ? '✓' : '1') + '</div>' +
+          '<div class="doc-workflow__body"><div class="doc-workflow__title">Setup production</div><div class="doc-workflow__sub">' + (step1Done ? clean((prod.title || 'Untitled').slice(0,22)) + ' · ' + castArr.length + ' people · ' + sceneArr.length + ' scenes' : 'Name, dates, crew entered') + '</div></div>' +
+        '</div>' +
+        '<div class="doc-workflow__step' + (step2Done ? ' is-done' : '') + '" id="docs-wf-step-2">' +
+          '<div class="doc-workflow__num">' + (step2Done ? '✓' : '2') + '</div>' +
+          '<div class="doc-workflow__body"><div class="doc-workflow__title">Generate docs</div><div class="doc-workflow__sub">' + (step2Done ? generated.length + ' generated' : 'Pick a template below') + '</div></div>' +
+        '</div>' +
+        '<div class="doc-workflow__step' + (step3Done ? ' is-done' : '') + '" id="docs-wf-step-3">' +
+          '<div class="doc-workflow__num">' + (step3Done ? '✓' : '3') + '</div>' +
+          '<div class="doc-workflow__body"><div class="doc-workflow__title">Distribute / sign</div><div class="doc-workflow__sub">' + (step3Done ? signed.length + ' signed' : 'Send · collect counter-signatures') + '</div></div>' +
+        '</div>' +
+        '<div class="doc-workflow__step' + (step4Done ? ' is-done' : '') + '" id="docs-wf-step-4">' +
+          '<div class="doc-workflow__num">' + (step4Done ? '✓' : '4') + '</div>' +
+          '<div class="doc-workflow__body"><div class="doc-workflow__title">Archive</div><div class="doc-workflow__sub">' + (vault.length ? vault.length + ' in vault · ' + archived.length + ' archived' : 'Vault is empty') + '</div></div>' +
+        '</div>' +
+      '</div>';
+
+    var snapshotHTML =
+      '<div class="docs-snapshot">' +
+        '<div class="docs-snapshot__row">' +
+          '<div class="docs-snap"><span class="docs-snap__k">Scenes</span><span class="docs-snap__v">' + sceneArr.length + '</span></div>' +
+          '<div class="docs-snap"><span class="docs-snap__k">Vault</span><span class="docs-snap__v">' + vault.length + '</span></div>' +
+          '<div class="docs-snap"><span class="docs-snap__k">Showing</span><span class="docs-snap__v">' + vaultList.length + '</span></div>' +
+          '<div class="docs-snap"><span class="docs-snap__k">People</span><span class="docs-snap__v">' + castArr.length + '</span></div>' +
+          '<div class="docs-snap"><span class="docs-snap__k">Sets</span><span class="docs-snap__v">' + locArr.length + '</span></div>' +
+          '<div class="docs-snap"><span class="docs-snap__k">Links</span><span class="docs-snap__v">' + linkedRefs + '</span></div>' +
+        '</div>' +
+        '<div class="docs-snapshot__last"><span class="docs-snap__k">Latest export</span><span class="docs-snapshot__last-v">' + (vTop ? clean(vTop.title).slice(0, 72) : '— Generate a template to seed the vault') + '</span></div>' +
+        '<div class="docs-snapshot__stats">' +
+          '<span><strong>' + DOC_TEMPLATES.length + '</strong> templates</span>' +
+          '<span class="docs-snapshot__dot">·</span><span><strong>' + generated.length + '</strong> generated</span>' +
+          '<span class="docs-snapshot__dot">·</span><span><strong>' + drafts.length + '</strong> drafts</span>' +
+          '<span class="docs-snapshot__dot">·</span><span><strong>' + signed.length + '</strong> signed</span>' +
+        '</div>' +
+      '</div>';
+
+    var overviewPanelHTML = '<details class="docs-panel docs-panel--soft" id="docs-panel-overview"' + (dOverview ? ' open' : '') + '>' +
+      '<summary class="docs-panel__sum"><span class="docs-panel__sum-title">Snapshot</span><span class="docs-panel__sum-hint">Counts, vault, card density</span></summary>' +
+      '<div class="docs-panel__body">' + snapshotHTML + '</div></details>';
+
+    var wfPanelHTML = '<details class="docs-panel docs-panel--soft" id="docs-panel-wf"' + (dWf ? ' open' : '') + '>' +
+      '<summary class="docs-panel__sum"><span class="docs-panel__sum-title">Checklist</span><span class="docs-panel__sum-hint">Setup → generate → sign → archive</span></summary>' +
+      '<div class="docs-panel__body">' + workflowInner + '</div></details>';
+
+    var cohPanelHTML = '<details class="docs-panel docs-panel--soft" id="docs-panel-coh"' + (dCoh ? ' open' : '') + '>' +
+      '<summary class="docs-panel__sum"><span class="docs-panel__sum-title">Live production data</span><span class="docs-panel__sum-hint">What flows into PDFs</span></summary>' +
+      '<div class="docs-panel__body docs-panel__body--flush">' + AH.Docs.coherenceBarHTML() + '</div></details>';
+
+    var quickInner =
+      '<div class="doc-pinned-bar doc-pinned-bar--in-panel">' +
+        '<div class="doc-pinned-bar__label">⚡ Quick access</div>' +
+        '<button type="button" class="doc-pinned-chip is-hero" onclick="AH.DocsUI.shootDayPack()" title="Call sheet, schedule, DPR, safety">🎬 Day pack</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.investorPack()" title="NDA · Term sheet · brief">💼 Investor</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.onboardingPack()" title="Deal memo · NDA · release">🧑‍🤝‍🧑 Onboard</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.wrapPack()" title="DPR · cast/crew · safety">🎞️ Wrap</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'callSheet\')">📞 Call sheet</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'dailyReport\')">📊 DPR</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'scriptBreakdown\')">📋 Breakdown</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'ndaAgreement\')">🔒 NDA</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'safetyReport\')">⛑️ Safety</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Router.go(\'gantt\')" title="Timeline">📈 Timeline</button>' +
+        '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.exportVaultJSON()" title="Download vault JSON">📦 Export</button>' +
+      '</div>';
+
+    var quickPanelHTML = '<details class="docs-panel docs-panel--soft" id="docs-panel-quick"' + (dQuick ? ' open' : '') + '>' +
+      '<summary class="docs-panel__sum"><span class="docs-panel__sum-title">Quick picks</span><span class="docs-panel__sum-hint">Packs &amp; shortcuts</span></summary>' +
+      '<div class="docs-panel__body docs-panel__body--flush">' + quickInner + '</div></details>';
 
     return (
       AH.Views.renderHero(m, {
-        primary: 'SHOOT DAY PACK',
+        primary: 'Day pack',
         primaryFn: 'AH.DocsUI.shootDayPack()',
-        secondary: 'PRODUCTION BRIEF',
-        secondaryFn: "AH.Router.go('production-brief')"
+        secondary: 'Brief',
+        secondaryFn: "AH.Router.go('production-brief')",
+        tertiary: false,
+        tertiaryFn: false,
+        stat: { n: String(vault.length), l: 'In vault' }
       }) +
       '<div class="section docs-surface docs-surface--cockpit docs-x2 doc-hub-animate">' +
         '<div class="card docs-command-card docs-command-card--cockpit" style="margin-bottom:12px;">' +
           '<div class="docs-cockpit-hd">' +
             '<div>' +
-              '<div class="section__title docs-cockpit-hd__title">Document cockpit</div>' +
-              '<div class="section__sub">Packs, templates, and vault — tuned for fast passes with dense context on desktop.</div>' +
+              '<div class="section__title docs-cockpit-hd__title">Documents</div>' +
+              '<div class="section__sub">Templates for this production — fold sections to stay light.</div>' +
             '</div>' +
             '<div class="docs-cockpit-hd__prod">' +
               '<div class="docs-cockpit-hd__prod-name">' + clean(prod.title || 'Untitled') + '</div>' +
               '<div class="section__sub">Active production</div>' +
             '</div>' +
           '</div>' +
-          // Workflow bar
-          '<div class="doc-workflow doc-workflow--cockpit">' +
-            '<div class="doc-workflow__step' + (step1Done ? ' is-done' : '') + '" id="docs-wf-step-1">' +
-              '<div class="doc-workflow__num">' + (step1Done ? '✓' : '1') + '</div>' +
-              '<div class="doc-workflow__body"><div class="doc-workflow__title">Setup production</div><div class="doc-workflow__sub">' + (step1Done ? clean((prod.title || 'Untitled').slice(0,22)) + ' · ' + castArr.length + ' people · ' + sceneArr.length + ' scenes' : 'Name, dates, crew entered') + '</div></div>' +
+          wfPanelHTML +
+          cohPanelHTML +
+          overviewPanelHTML +
+          quickPanelHTML +
+          '<div class="docs-density-strip" role="group" aria-label="Template card density">' +
+            '<span class="docs-density-strip__lbl">Card layout</span>' +
+            '<div class="docs-density-toggle" id="docs-density-toggle">' +
+              '<button type="button" data-docs-density="default"' + (dens === 'compact' ? '' : ' class="is-active"') + '>Comfort</button>' +
+              '<button type="button" data-docs-density="compact"' + (dens === 'compact' ? ' class="is-active"' : '') + '>Compact</button>' +
             '</div>' +
-            '<div class="doc-workflow__step' + (step2Done ? ' is-done' : '') + '" id="docs-wf-step-2">' +
-              '<div class="doc-workflow__num">' + (step2Done ? '✓' : '2') + '</div>' +
-              '<div class="doc-workflow__body"><div class="doc-workflow__title">Generate docs</div><div class="doc-workflow__sub">' + (step2Done ? generated.length + ' generated' : 'Pick a template below') + '</div></div>' +
-            '</div>' +
-            '<div class="doc-workflow__step' + (step3Done ? ' is-done' : '') + '" id="docs-wf-step-3">' +
-              '<div class="doc-workflow__num">' + (step3Done ? '✓' : '3') + '</div>' +
-              '<div class="doc-workflow__body"><div class="doc-workflow__title">Distribute / sign</div><div class="doc-workflow__sub">' + (step3Done ? signed.length + ' signed' : 'Send · collect counter-signatures') + '</div></div>' +
-            '</div>' +
-            '<div class="doc-workflow__step' + (step4Done ? ' is-done' : '') + '" id="docs-wf-step-4">' +
-              '<div class="doc-workflow__num">' + (step4Done ? '✓' : '4') + '</div>' +
-              '<div class="doc-workflow__body"><div class="doc-workflow__title">Archive</div><div class="doc-workflow__sub">' + (vault.length ? vault.length + ' in vault · ' + archived.length + ' archived' : 'Vault is empty') + '</div></div>' +
-            '</div>' +
-          '</div>' +
-          AH.Docs.coherenceBarHTML() +
-          missionStripHTML +
-          // Stats
-          '<div class="doc-stats">' +
-            '<div class="doc-stats__cell"><div class="doc-stats__num">' + DOC_TEMPLATES.length + '</div><div class="doc-stats__lbl">Templates</div></div>' +
-            '<div class="doc-stats__cell"><div class="doc-stats__num">' + generated.length + '</div><div class="doc-stats__lbl">Generated</div></div>' +
-            '<div class="doc-stats__cell"><div class="doc-stats__num">' + drafts.length + '</div><div class="doc-stats__lbl">Drafts</div></div>' +
-            '<div class="doc-stats__cell"><div class="doc-stats__num">' + signed.length + '</div><div class="doc-stats__lbl">Signed</div></div>' +
-            '<div class="doc-stats__cell"><div class="doc-stats__num">' + linkedRefs + '</div><div class="doc-stats__lbl">Linked refs</div></div>' +
-          '</div>' +
-          // Pinned bar with packs + quick chips
-          '<div class="doc-pinned-bar">' +
-            '<div class="doc-pinned-bar__label">⚡ Quick access</div>' +
-            '<button type="button" class="doc-pinned-chip is-hero" onclick="AH.DocsUI.shootDayPack()" title="Generates Call Sheet + Schedule + DPR + Safety">🎬 SHOOT DAY PACK</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.investorPack()" title="NDA · Term Sheet · Brief">💼 Investor pack</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.onboardingPack()" title="Deal memo · NDA · Release">🧑‍🤝‍🧑 Onboarding pack</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.DocsUI.wrapPack()" title="DPR · Cast &amp; Crew · Safety">🎞️ Wrap pack</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'callSheet\')">📞 Call sheet</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'dailyReport\')">📊 Daily report</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'scriptBreakdown\')">📋 Breakdown</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'ndaAgreement\')">🔒 NDA</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.gen(\'safetyReport\')">⛑️ Safety</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Router.go(\'gantt\')" title="Milestones &amp; critical path">📈 Timeline</button>' +
-            '<button type="button" class="doc-pinned-chip" onclick="AH.Docs.exportVaultJSON()" title="Download vault as JSON">📦 Export vault</button>' +
           '</div>' +
           // Filters
           '<div class="docs-hub-toolbar" style="margin-top:14px;">' +
@@ -12025,7 +12276,39 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         syncFilterChips();
         if (AH.DocsUI.applyAllDocsFilters) AH.DocsUI.applyAllDocsFilters();
         var sec = $('#doc-hub-' + k);
+        if (sec) {
+          sec.classList.remove('is-folded');
+          var tb = sec.querySelector && sec.querySelector('[data-doc-section-toggle]');
+          if (tb) tb.setAttribute('aria-expanded', 'true');
+          var map = {};
+          try { map = JSON.parse(AH.Storage.local.get('ah_docs_sections_fold', '{}') || '{}'); } catch (_) { map = {}; }
+          delete map[k];
+          AH.Storage.local.set('ah_docs_sections_fold', JSON.stringify(map));
+        }
         if (sec) try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+      });
+    });
+
+    ['docs-panel-overview', 'docs-panel-wf', 'docs-panel-coh', 'docs-panel-quick'].forEach(function (pid) {
+      var det = document.getElementById(pid);
+      if (!det || String(det.tagName || '').toLowerCase() !== 'details') return;
+      on(det, 'toggle', function () {
+        AH.Storage.local.set('ah_docs_d_' + pid, det.open ? '1' : '0');
+      });
+    });
+
+    $$('#docs-hub-body [data-doc-section-toggle]').forEach(function (btn) {
+      on(btn, 'click', function () {
+        var cat = btn.getAttribute('data-doc-section-toggle');
+        var sec = btn.parentElement;
+        while (sec && (!sec.classList || !sec.classList.contains('doc-hub-section'))) sec = sec.parentElement;
+        if (!sec || !cat) return;
+        var fold = sec.classList.toggle('is-folded');
+        btn.setAttribute('aria-expanded', fold ? 'false' : 'true');
+        var map = {};
+        try { map = JSON.parse(AH.Storage.local.get('ah_docs_sections_fold', '{}') || '{}'); } catch (_) { map = {}; }
+        if (fold) map[cat] = 1; else delete map[cat];
+        AH.Storage.local.set('ah_docs_sections_fold', JSON.stringify(map));
       });
     });
 
