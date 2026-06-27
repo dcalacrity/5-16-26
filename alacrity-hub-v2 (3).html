@@ -4604,6 +4604,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
     // PRE-PROD — planning
     { id: 'schedule',            label: 'Stripboard',        group: 'PRE',       parent: 'pre',      icon: 'calendar',crumb: 'PRE-PROD · STRIPS',     img: 'https://images.unsplash.com/photo-1533073526757-2c8ca1df9f1c?auto=format&fit=crop&w=1800&q=80' },
+    { id: 'shooting-schedule',   label: 'Shooting Schedule', group: 'PRE',       parent: 'pre',      icon: 'calendar',crumb: 'PRE-PROD · SHOOT SCHED',img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=80' },
+    { id: 'call-sheet',          label: 'Call Sheet',        group: 'PRE',       parent: 'pre',      icon: 'doc',     crumb: 'PRE-PROD · CALL SHEET', img: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1800&q=80' },
     { id: 'breakdown',           label: 'Breakdown',         group: 'PRE',       parent: 'pre',      icon: 'layers',  crumb: 'PRE-PROD · ELEMENTS',   img: 'https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=1800&q=80' },
     { id: 'breakdowns',          label: 'Scene Breakdowns',  group: 'PRE',       parent: 'pre',      icon: 'layers',  crumb: 'PRE-PROD · SCENE BD',   img: 'https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=1800&q=80' },
     { id: 'days',                label: 'Shoot Days',        group: 'PRE',       parent: 'pre',      icon: 'calendar',crumb: 'PRE-PROD · DAYS',       img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=80' },
@@ -4641,6 +4643,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     { id: 'notes',               label: 'Notes',             group: 'BIZ',       parent: 'biz',      icon: 'chat',    crumb: 'BIZ · NOTES',           img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=80' },
 
     // SYSTEM
+    { id: 'transfer-bay',        label: 'Transfer Bay',      group: 'SYS',       parent: 'sys',      icon: 'upload',  crumb: 'SYSTEM · TRANSFER BAY', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80' },
     { id: 'integrations',        label: 'Integrations',      group: 'SYS',       parent: 'sys',      icon: 'integrations', crumb: 'SYSTEM · INTEGRATIONS', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80' },
     { id: 'platform',            label: 'Platform',          group: 'SYS',       parent: 'sys',      icon: 'gear',    crumb: 'SYSTEM · PLATFORM',     img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=80' },
     { id: 'security',            label: 'Zero-Trust Stack',  group: 'SYS',       parent: 'sys',      icon: 'shield',  crumb: 'SYSTEM · SECURITY',     img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=80' },
@@ -4657,6 +4660,70 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     { id: 'biz',      label: 'Business',    icon: 'dollar',    accent: 'lime'   },
     { id: 'sys',      label: 'System',      icon: 'shield',    accent: 'aqua'   }
   ];
+
+  // Search keywords — matched by CmdK and AH.Search alongside label/id/group.
+  var MODULE_KEYWORDS = {
+    'dashboard': 'home overview command stats telemetry',
+    'production-library': 'productions library projects catalog load import new create',
+    'calendar': 'dates events schedule shoot meetings',
+    'getting-started': 'onboard tutorial help start guide',
+    'shortcuts': 'keyboard hotkeys keys commands',
+    'script-editor': 'script studio screenplay write fountain dialogue pages',
+    'script-import': 'import upload script pdf fdx fountain txt paste',
+    'storymap': 'story map narrative graph nodes branches',
+    'beatboard': 'beats outline structure acts',
+    'storyboard': 'panels visual boards frames',
+    'alacrity-player': 'vr unity player bundle apk',
+    'shotlist': 'shots camera angles coverage lens',
+    'shot-list': 'shots camera legacy',
+    'schedule': 'stripboard strips days scenes order board',
+    'shooting-schedule': 'shooting schedule days plan stripboard export pdf excel',
+    'call-sheet': 'call sheet crew cast call times day sheet official',
+    'breakdown': 'elements props wardrobe sfx stunts tags',
+    'breakdowns': 'scene breakdown workbook elements',
+    'days': 'shoot days calendar call',
+    'locations': 'places scout address permit map',
+    'cast-crew': 'cast crew actors team people directory',
+    'contacts': 'phone email address dial registry',
+    'tech': 'equipment gear camera lenses rental',
+    'shopping': 'procurement purchase buy vendors quotes',
+    'risk': 'hazards mitigation safety issues',
+    'production-automation': 'automation rules triggers batch webhooks',
+    'preflight': 'readiness checks shoot day prep',
+    'onset': 'on set live shoot takes timecode',
+    'continuity': 'wardrobe props match notes photos',
+    'walkie': 'radio comms walkie channel log',
+    'hotsheet': 'hot sheet daily status forward',
+    'post': 'edit color grade post suite nle',
+    'music': 'score cues soundtrack',
+    'vault': 'assets files encrypted storage',
+    'export': 'export backup download save archive json csv pdf',
+    'transfer-bay': 'transfer bay export import load backup restore upload download json pdf fdx format migrate',
+    'financials': 'budget money costs ledger actuals spending',
+    'budget': 'budget top sheet scale',
+    'gantt': 'timeline chart roadmap critical path',
+    'milestones': 'deadlines goals delivery dates',
+    'documents': 'documents contracts legal releases templates generate wizard',
+    'production-brief': 'brief executive summary pdf',
+    'crm-prod': 'production crm pipeline leads investors',
+    'crm-biz': 'business crm clients deals',
+    'dialer': 'phone call dial outbound',
+    'notes': 'memos pad markdown reminders',
+    'integrations': 'integrations webhooks n8n zapier slack format hub connect',
+    'platform': 'capabilities modules catalog',
+    'security': 'zero trust security defense',
+    'privacy': 'gdpr ccpa privacy policy data'
+  };
+  function moduleSearchHaystack(m) {
+    return [m.label, m.id, m.group, m.parent, m.crumb || '', MODULE_KEYWORDS[m.id] || ''].join(' ').toLowerCase();
+  }
+  function matchesSearchQuery(haystack, ql) {
+    if (!ql) return true;
+    haystack = (haystack || '').toLowerCase();
+    ql = ql.toLowerCase().trim();
+    if (haystack.indexOf(ql) >= 0) return true;
+    return ql.split(/\s+/).filter(Boolean).every(function (tok) { return haystack.indexOf(tok) >= 0; });
+  }
 
   var MODULE_BY_ID = {};
   MODULES.forEach(function (m) { MODULE_BY_ID[m.id] = m; });
@@ -5012,6 +5079,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'dashboard':           'Live telemetry across the ecosystem. Stripboards, ledgers, continuity, and the narrative graph — one pipeline, one story.',
       'production-library':  'Every active and archived production in one secure, zero-trust library. Ship them as an interactive APK on demand.',
       'schedule':            'Stripboard · shooting order · call sheets. Optimized across locations, daylight, and union rules.',
+      'shooting-schedule':   'Day-by-day shooting plan with customizable grouping, day selection, and Excel-style export.',
+      'call-sheet':          'Professional call sheet wizard — cast, crew, schedule, and official one-page preview.',
       'breakdown':           'Scene-by-scene analysis. Props, wardrobe, SFX, stunts — elements tagged and tracked across every day.',
       'breakdowns':          'Scene breakdown workbook: one row per scene with every element category in one place.',
       'shotlist':            'Shots · lenses · coverage. Ordered for the DP, ready for the 1st AD to block the day around.',
@@ -5033,6 +5102,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'calendar':            'Studio-wide calendar. Shoots, meetings, holds, travel, post deliveries.',
       'dialer':              'Click-to-dial with call logging. Routes through your softphone.',
       'integrations':        'Import/export formats and optional webhooks. Connectors you configure run against your data — nothing is faked as “live” without a key.',
+      'transfer-bay':        'Import · export · load · restore. JSON backups, production packages, scripts, and format conversions in one bay.',
       'alacrity-player':     'Unity VR playback: export the Story Map bundle, wire StreamingAssets paths, and validate the graph before you ship to the player.',
       'production-brief':    'Sectioned executive PDF: one place to export the full production brief or open individual brief chapters.',
       'risk':                'Every hazard flagged, every mitigation logged. Covered by insurance and by plan.',
@@ -5065,6 +5135,8 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'dashboard':          { n: '6',   l: 'Active productions' },
       'production-library': { n: '14',  l: 'In library' },
       'schedule':           { n: '24',  l: 'Shoot days' },
+      'shooting-schedule':  { n: '—',   l: 'Day plan' },
+      'call-sheet':         { n: 'D1',  l: 'Call sheet' },
       'breakdown':          { n: '47',  l: 'Scenes broken' },
       'breakdowns':         { n: '47',  l: 'Scene rows' },
       'shotlist':           { n: '312', l: 'Shots planned' },
@@ -5088,6 +5160,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'calendar':           { n: 'D04', l: 'Today · shoot' },
       'dialer':             { n: '8',   l: 'Calls today' },
       'integrations':       { n: '14',  l: 'Connectors' },
+      'transfer-bay':       { n: '12',  l: 'Formats' },
       'risk':               { n: '3',   l: 'High' },
       'production-automation': { n: '12', l: 'Rules live' },
       'beatboard':          { n: '5',   l: 'Beats' },
@@ -8247,7 +8320,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     var filters = ['All','In Prod','Pre-Prod','Wrap','R&D','Bid'];
     var st = prodLibFilterList();
     return (
-      AH.Views.renderHero(m, { primary: 'NEW PRODUCTION', primaryFn: 'AH.Prod.newProduction()' }) +
+      AH.Views.renderHero(m, { primary: 'NEW PRODUCTION', primaryFn: 'AH.Prod.newProduction()', secondary: 'LOAD PRODUCTION', secondaryFn: 'AH.Prod.loadFromFile()' }) +
       '<div class="section">' +
         '<div class="section__head" style="flex-wrap:wrap;">' +
           '<div><div class="section__title">Library</div><div class="section__sub" id="prod-count">' + st.list.length + ' PRODUCTIONS</div></div>' +
@@ -8257,6 +8330,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         '</div>' +
         '<div class="prod-lib-toolbar">' +
           '<input type="search" id="prod-lib-q" placeholder="Search title, client, director, type…" value="' + clean(st.q) + '" autocomplete="off"/>' +
+          '<button class="btn btn--ghost" type="button" onclick="AH.Prod.loadFromFile()">LOAD PRODUCTION</button>' +
           '<select id="prod-lib-sort" aria-label="Sort productions">' +
             '<option value="recent"' + (st.sort === 'recent' ? ' selected' : '') + '>Sort · Recently updated</option>' +
             '<option value="title"' + (st.sort === 'title' ? ' selected' : '') + '>Sort · Title A–Z</option>' +
@@ -8636,6 +8710,166 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
           toast('Upload failed — check connection or sign in again', 'error');
         }
       });
+    },
+
+    loadFromFile: function () {
+      AH.LoadCenter.openPicker({ context: 'production', stayOnPage: true });
+    }
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  LOAD CENTER · JSON backups · production packages · PDF scripts
+  // ══════════════════════════════════════════════════════════════════════════
+  AH.LoadCenter = {
+    _input: null,
+    _ensureInput: function () {
+      if (AH.LoadCenter._input) return AH.LoadCenter._input;
+      var inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = '.json,.pdf,application/json,application/pdf';
+      inp.style.display = 'none';
+      inp.id = 'ah-load-center-file';
+      document.body.appendChild(inp);
+      on(inp, 'change', function () {
+        var f = inp.files && inp.files[0];
+        inp.value = '';
+        if (f) AH.LoadCenter.handleFile(f, inp._ahContext || {});
+      });
+      AH.LoadCenter._input = inp;
+      return inp;
+    },
+    openPicker: function (opts) {
+      var inp = AH.LoadCenter._ensureInput();
+      inp._ahContext = opts || {};
+      inp.click();
+    },
+    handleFile: function (file, opts) {
+      if (!file) return;
+      var name = (file.name || '').toLowerCase();
+      if (/\.pdf$/i.test(name) || file.type === 'application/pdf') {
+        AH.LoadCenter._loadPDF(file, opts);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var obj = JSON.parse(reader.result);
+          AH.LoadCenter._loadJSON(obj, file.name, opts);
+        } catch (e) {
+          toast('Could not parse file · ' + (e.message || 'invalid JSON'), 'error');
+        }
+      };
+      reader.readAsText(file);
+    },
+    _loadPDF: function (file, opts) {
+      if (!Editor || !Editor._importPDF) {
+        toast('Script Studio not ready for PDF import', 'warn');
+        return;
+      }
+      Editor._importPDF(file);
+      toast('Importing PDF · ' + file.name);
+      if (!opts || opts.context !== 'silent') {
+        setTimeout(function () { AH.Router.go('script-editor'); }, 400);
+      }
+    },
+    _loadJSON: function (obj, filename, opts) {
+      if (!obj || typeof obj !== 'object') { toast('Invalid backup file', 'error'); return; }
+      var keys = Object.keys(obj);
+      var isFullBackup = keys.some(function (k) { return k === 'ah_v2_state' || k.indexOf('ah_') === 0; });
+      var isProdExport = keys.some(function (k) { return k.indexOf('dc_alacrity_prod_') === 0 || /ah_scenes_|ah_cast_|ah_ledger_/.test(k); });
+
+      if (isFullBackup && (filename.indexOf('alacrity-hub-backup') >= 0 || keys.indexOf('ah_v2_state') >= 0) && keys.length > 2) {
+        AH.Modal.confirm('Restore full backup?', 'This replaces all local Alacrity Hub data with "' + filename + '". Cloud data is untouched.', function () {
+          keys.forEach(function (k) { try { localStorage.setItem(k, typeof obj[k] === 'string' ? obj[k] : JSON.stringify(obj[k])); } catch (_) {} });
+          toast('Full backup restored · reloading…');
+          setTimeout(function () { location.reload(); }, 600);
+        });
+        return;
+      }
+
+      if (isProdExport || filename.indexOf('production-') === 0) {
+        AH.LoadCenter._importProductionJSON(obj, filename, opts);
+        return;
+      }
+
+      if (obj.lines && Array.isArray(obj.lines)) {
+        if (Editor && Editor._importText) {
+          Editor._importText(JSON.stringify(obj), filename);
+          toast('Script JSON imported');
+          AH.Router.go('script-editor');
+        }
+        return;
+      }
+
+      toast('Unrecognized file format · ' + filename, 'warn');
+    },
+    _importProductionJSON: function (obj, filename, opts) {
+      var prodId = null;
+      var m = filename.match(/production-([^.]+)/i);
+      if (m) prodId = m[1].replace(/\s*\(\d+\)$/, '').trim();
+
+      Object.keys(obj).forEach(function (k) {
+        var pk = k.match(/(?:dc_alacrity_prod_|ah_scenes_|ah_cast_|ah_ledger_)([^_][^_]*(?:_[^_]+)*)/);
+        if (!prodId && pk && pk[1] && pk[1] !== 'state') prodId = pk[1];
+      });
+
+      if (obj.ah_v2_state) {
+        try {
+          var st = typeof obj.ah_v2_state === 'string' ? JSON.parse(obj.ah_v2_state) : obj.ah_v2_state;
+          if (st && st.productions && st.productions.length) {
+            st.productions.forEach(function (p) {
+              if (!STATE.productions.some(function (x) { return x.id === p.id; })) STATE.productions.push(p);
+              else {
+                var idx = STATE.productions.findIndex(function (x) { return x.id === p.id; });
+                if (idx >= 0) STATE.productions[idx] = Object.assign({}, STATE.productions[idx], p);
+              }
+            });
+            if (st.activeProdId) STATE.activeProdId = st.activeProdId;
+            prodId = prodId || st.activeProdId;
+            saveState();
+          }
+        } catch (_) {}
+      }
+
+      Object.keys(obj).forEach(function (k) {
+        if (k === 'ah_v2_state') return;
+        try { localStorage.setItem(k, typeof obj[k] === 'string' ? obj[k] : JSON.stringify(obj[k])); } catch (_) {}
+      });
+
+      if (!prodId) {
+        var pdKeys = Object.keys(obj).filter(function (k) { return k.indexOf('dc_alacrity_prod_') === 0; });
+        if (pdKeys.length) prodId = pdKeys[0].replace('dc_alacrity_prod_', '');
+      }
+
+      if (prodId) {
+        var exists = STATE.productions.some(function (p) { return p.id === prodId; });
+        if (!exists) {
+          var pd = {};
+          try { pd = JSON.parse(localStorage.getItem('dc_alacrity_prod_' + prodId) || '{}'); } catch (_) {}
+          STATE.productions.push({
+            id: prodId,
+            title: pd.name || prodId.replace(/_/g, ' '),
+            type: pd.type || 'Film',
+            status: pd.status || 'PRE-PROD',
+            client: pd.client || '',
+            director: pd.director || '',
+            description: pd.description || '',
+            days: 0, scenes: 0, budget: (pd.budget && pd.budget.amount) || '$0',
+            img: DEFAULT_PROD_IMG,
+            chipClass: 'chip--mint',
+            created: Date.now(), lastModified: Date.now(),
+            isOfflineOnly: true
+          });
+          saveState();
+        }
+        AH.Prod.setActive(prodId);
+        toast('Production loaded · ' + (getActiveProd().title || prodId));
+        AH.Router.go(opts && opts.stayOnPage ? (AH.Router.current || 'production-library') : 'dashboard');
+        return;
+      }
+
+      toast('Production data imported · check Productions library', 'warn');
+      AH.Router.go('production-library');
     }
   };
 
@@ -8668,9 +8902,9 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     return (
       AH.Views.renderHero(m, {
         primary: 'CALL SHEET',
-        primaryFn: 'AH.Schedule.exportCall()',
-        secondary: 'STRIPBOARD PDF',
-        secondaryFn: 'AH.Schedule.exportPDF()',
+        primaryFn: 'AH.CallSheet.openWizard()',
+        secondary: 'SHOOTING SCHEDULE',
+        secondaryFn: 'AH.ShootingSchedule.openWizard()',
         lede: heroLede('schedule') +
           ' <span style="color:var(--fg-50);">·</span> <button type="button" class="btn btn--ghost" style="display:inline;height:auto;padding:2px 8px;font-size:12px;vertical-align:middle;" onclick="AH.Schedule.editSceneModal()">Scene editor</button>' +
           ' <span style="color:var(--fg-50);">·</span> <button type="button" class="btn btn--ghost" style="display:inline;height:auto;padding:2px 8px;font-size:12px;vertical-align:middle;" onclick="AH.Schedule.dayBreakModal()">Day break</button>'
@@ -8870,7 +9104,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       scs.forEach(function (s, i) { s.day = 'D' + pad(Math.floor(i / 3) + 1, 2); });
       saveScenes(scs); AH.Router.go('schedule'); toast('Days auto-assigned');
     },
-    exportCall: function () { AH.Docs.gen('callSheet'); },
+    exportCall: function () { AH.CallSheet.openWizard(); },
     exportPDF: function () {
       var scs = loadScenes();
       var rows = scs.map(function (s) {
@@ -10185,6 +10419,477 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
   };
 
   // ═══════════════════════════════════════════════════════════════════════
+  //  DOCS CONTEXT · prefill wizards from stripboard, cast, locations, prod
+  // ═══════════════════════════════════════════════════════════════════════
+  AH.DocsContext = {
+    gather: function () {
+      var prod = getActiveProd();
+      var pd = AH.Prod._loadPD(STATE.activeProdId) || {};
+      var scenes = (typeof loadScenes === 'function') ? loadScenes() : [];
+      var cast = (typeof loadCast === 'function') ? loadCast() : [];
+      var locs = (typeof loadLocs === 'function') ? loadLocs() : [];
+      var byDay = {};
+      scenes.forEach(function (s) { (byDay[s.day] = byDay[s.day] || []).push(s); });
+      var days = Object.keys(byDay).sort();
+      var primaryLoc = (scenes[0] && scenes[0].loc) || (locs[0] && (locs[0].n || locs[0].name)) || '';
+      var locRec = locs.find(function (L) { return (L.n || L.name || '').toLowerCase() === (primaryLoc || '').toLowerCase(); }) || locs[0] || {};
+      var sceneLines = scenes.map(function (s) {
+        return (s.n || '') + ' · ' + (s.int ? 'INT' : 'EXT') + ' · ' + (s.title || '') + ' · ' + (s.loc || '') + ' · ' + (s.pages || '') + ' pg';
+      });
+      var castPerformers = cast.filter(function (c) { return /cast|actor|talent|day player/i.test(c.dept || c.role || ''); });
+      if (!castPerformers.length) castPerformers = cast.slice(0, 8);
+      return {
+        prod: prod, pd: pd, scenes: scenes, cast: cast, locs: locs, byDay: byDay, days: days,
+        primaryLoc: primaryLoc,
+        locAddress: locRec.addr || locRec.address || locRec.city || '',
+        sceneLines: sceneLines.join('\n'),
+        director: pd.director || prod.director || '',
+        producer: pd.producer || prod.client || '',
+        shootStart: pd.shootStart || prod.shootStart || '',
+        today: new Date().toISOString().slice(0, 10)
+      };
+    }
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  //  CALL SHEET WIZARD · multi-tab setup + official B&W one-page preview
+  // ═══════════════════════════════════════════════════════════════════════
+  AH.CallSheet = {
+    _tab: 0,
+    _mode: 'official',
+    _state: null,
+    openWizard: function () {
+      var ctx = AH.DocsContext.gather();
+      AH.CallSheet._state = {
+        production: ctx.prod.title || 'Untitled',
+        codename: ctx.prod.title || '',
+        dayNumber: '1',
+        totalDays: String(ctx.days.length || 1),
+        date: ctx.today,
+        crewCall: '07:00',
+        shootingCall: '08:00',
+        estWrap: '19:00',
+        breakfast: 'Base camp · catering tent',
+        lunch: '12:30',
+        location: ctx.primaryLoc || 'Set 1',
+        address: ctx.locAddress || '',
+        weatherHigh: '74°F',
+        weatherLow: '62°F',
+        sunrise: '06:42',
+        sunset: '20:11',
+        hospital: '',
+        emergencyContact: '',
+        director: ctx.director,
+        producer: ctx.producer,
+        ad: '',
+        scenes: ctx.scenes.slice(0, 12).map(function (s, i) {
+          return { num: s.n || String(i + 1), ie: s.int ? 'INT' : 'EXT', dn: 'DAY', location: s.loc || '', description: s.title || '', cast: '', pages: s.pages || '1/8' };
+        }),
+        cast: ctx.cast.slice(0, 16).map(function (c, i) {
+          return { num: i + 1, name: c.name || '', role: c.role || '', status: 'SW', time: c.callTime || '08:00', pu: '', onloc: '', muhair: '', rehearsal: '', setready: '', notes: '' };
+        }),
+        crew: ctx.cast.slice(0, 20).map(function (c, i) {
+          return { num: i + 1, name: c.name || '', position: c.role || '', dept: c.dept || 'CREW', time: '07:00', notes: c.phone || '' };
+        }),
+        notes: '',
+        advance: ''
+      };
+      AH.CallSheet._tab = 0;
+      AH.CallSheet._renderWizard();
+    },
+    _renderWizard: function () {
+      var st = AH.CallSheet._state;
+      var tabs = ['Details', 'Cast & Crew', 'Schedule', 'Preview'];
+      var tabBtns = tabs.map(function (t, i) {
+        return '<button type="button" class="docs-chip' + (AH.CallSheet._tab === i ? ' is-active' : '') + '" onclick="AH.CallSheet._switchTab(' + i + ')">' + t + '</button>';
+      }).join('');
+      var body = '<div class="docs-chip-row" style="margin-bottom:14px;">' + tabBtns + '</div>';
+      if (AH.CallSheet._tab === 0) {
+        body += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+          AH.CallSheet._field('csw-production', 'Production', st.production, true) +
+          AH.CallSheet._field('csw-day', 'Day #', st.dayNumber) +
+          AH.CallSheet._field('csw-date', 'Shoot date', st.date, false, 'date') +
+          AH.CallSheet._field('csw-crewcall', 'General crew call', st.crewCall, false, 'time') +
+          AH.CallSheet._field('csw-shootcall', 'Shooting call', st.shootingCall, false, 'time') +
+          AH.CallSheet._field('csw-wrap', 'Est. wrap', st.estWrap, false, 'time') +
+          AH.CallSheet._field('csw-location', 'Primary location', st.location, true) +
+          AH.CallSheet._field('csw-address', 'Address / map pin', st.address, true) +
+          AH.CallSheet._field('csw-breakfast', 'Breakfast', st.breakfast, true) +
+          AH.CallSheet._field('csw-lunch', 'Lunch', st.lunch) +
+          AH.CallSheet._field('csw-director', 'Director', st.director) +
+          AH.CallSheet._field('csw-producer', 'Producer', st.producer) +
+          AH.CallSheet._field('csw-ad', '1st AD', st.ad) +
+          AH.CallSheet._field('csw-weather', 'Weather high / low', st.weatherHigh + ' / ' + st.weatherLow, true) +
+          AH.CallSheet._field('csw-sun', 'Sunrise / sunset', st.sunrise + ' / ' + st.sunset, true) +
+          AH.CallSheet._field('csw-hospital', 'Nearest hospital', st.hospital, true) +
+          AH.CallSheet._field('csw-emergency', 'Emergency contact', st.emergencyContact, true) +
+          '<div class="sh-field" style="grid-column:1/3;"><label>Advance schedule (tomorrow)</label><textarea id="csw-advance" rows="2">' + clean(st.advance) + '</textarea></div>' +
+          '<div class="sh-field" style="grid-column:1/3;"><label>Safety + special notes</label><textarea id="csw-notes" rows="3">' + clean(st.notes) + '</textarea></div>' +
+        '</div>';
+      } else if (AH.CallSheet._tab === 1) {
+        body += '<div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button class="btn btn--ghost" onclick="AH.CallSheet._importCastCrew()">Import from Cast &amp; Crew</button>' +
+          '<button class="btn btn--ghost" onclick="AH.CallSheet._addCastRow()">+ Cast row</button>' +
+          '<button class="btn btn--ghost" onclick="AH.CallSheet._addCrewRow()">+ Crew row</button>' +
+        '</div>' +
+        '<div class="section__title" style="margin:8px 0;">Cast</div>' +
+        '<div style="overflow:auto;max-height:180px;margin-bottom:12px;"><table class="table"><thead><tr><th>#</th><th>Name</th><th>Role</th><th>Call</th><th></th></tr></thead><tbody id="csw-cast-body">' +
+          st.cast.map(function (c, i) { return AH.CallSheet._castRowHtml(c, i); }).join('') +
+        '</tbody></table></div>' +
+        '<div class="section__title" style="margin:8px 0;">Key crew</div>' +
+        '<div style="overflow:auto;max-height:180px;"><table class="table"><thead><tr><th>Dept</th><th>Role</th><th>Name</th><th>Phone</th><th></th></tr></thead><tbody id="csw-crew-body">' +
+          st.crew.map(function (c, i) { return AH.CallSheet._crewRowHtml(c, i); }).join('') +
+        '</tbody></table></div>';
+      } else if (AH.CallSheet._tab === 2) {
+        body += '<div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button class="btn btn--ghost" onclick="AH.CallSheet._importFromStripboard()">Import from Stripboard</button>' +
+          '<button class="btn btn--ghost" onclick="AH.CallSheet._addSceneRow()">+ Scene row</button>' +
+        '</div>' +
+        '<div style="overflow:auto;max-height:340px;"><table class="table"><thead><tr><th>#</th><th>I/E</th><th>D/N</th><th>Location</th><th>Description</th><th>Pages</th><th></th></tr></thead><tbody id="csw-scene-body">' +
+          st.scenes.map(function (s, i) { return AH.CallSheet._sceneRowHtml(s, i); }).join('') +
+        '</tbody></table></div>';
+      } else {
+        body += '<div style="margin-bottom:10px;display:flex;gap:8px;">' +
+          '<button class="btn btn--ghost' + (AH.CallSheet._mode === 'official' ? ' is-active' : '') + '" onclick="AH.CallSheet._setMode(\'official\');AH.CallSheet._renderWizard()">Official · B&amp;W (Excel style)</button>' +
+          '<button class="btn btn--ghost' + (AH.CallSheet._mode === 'picture' ? ' is-active' : '') + '" onclick="AH.CallSheet._setMode(\'picture\');AH.CallSheet._renderWizard()">Picture call sheet</button>' +
+        '</div>' +
+        '<div id="csw-preview" style="background:#fff;color:#000;border:1px solid var(--edge);border-radius:8px;padding:12px;overflow:auto;max-height:420px;font-size:8pt;">' +
+          AH.CallSheet._buildPreviewHtml() +
+        '</div>';
+      }
+      AH.Modal.open('Call Sheet Wizard', body, {
+        size: 'lg',
+        modalId: 'modal-call-sheet-wizard',
+        footer: '<button class="btn btn--ghost" onclick="AH.Modal.close()">Cancel</button>' +
+          (AH.CallSheet._tab > 0 ? '<button class="btn btn--ghost" onclick="AH.CallSheet._switchTab(' + (AH.CallSheet._tab - 1) + ')">← Back</button>' : '') +
+          (AH.CallSheet._tab < 3 ? '<button class="btn btn--primary" onclick="AH.CallSheet._saveTab();AH.CallSheet._switchTab(' + (AH.CallSheet._tab + 1) + ')">Next →</button>' :
+            '<button class="btn btn--primary" onclick="AH.CallSheet._saveTab();AH.CallSheet.exportPDF()">Export PDF ↗</button>'),
+        onMount: function () { if (AH.CallSheet._tab === 3) { /* preview already built */ } }
+      });
+    },
+    _field: function (id, label, val, full, type) {
+      type = type || 'text';
+      return '<div class="sh-field"' + (full ? ' style="grid-column:1/3;"' : '') + '><label>' + label + '</label><input id="' + id + '" type="' + type + '" value="' + clean(val || '') + '"/></div>';
+    },
+    _castRowHtml: function (c, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><input class="csw-inp" data-cf="name" data-ci="' + i + '" value="' + clean(c.name) + '" style="width:100%;"/></td><td><input class="csw-inp" data-cf="role" data-ci="' + i + '" value="' + clean(c.role) + '" style="width:100%;"/></td><td><input class="csw-inp" data-cf="time" data-ci="' + i + '" value="' + clean(c.time) + '" style="width:70px;"/></td><td><button class="se-btn se-btn--xs" onclick="AH.CallSheet._delCast(' + i + ')">×</button></td></tr>';
+    },
+    _crewRowHtml: function (c, i) {
+      return '<tr><td><input class="csw-inp" data-kf="dept" data-ki="' + i + '" value="' + clean(c.dept) + '" style="width:80px;"/></td><td><input class="csw-inp" data-kf="position" data-ki="' + i + '" value="' + clean(c.position) + '" style="width:100%;"/></td><td><input class="csw-inp" data-kf="name" data-ki="' + i + '" value="' + clean(c.name) + '" style="width:100%;"/></td><td><input class="csw-inp" data-kf="notes" data-ki="' + i + '" value="' + clean(c.notes) + '" style="width:90px;"/></td><td><button class="se-btn se-btn--xs" onclick="AH.CallSheet._delCrew(' + i + ')">×</button></td></tr>';
+    },
+    _sceneRowHtml: function (s, i) {
+      return '<tr><td><input class="csw-inp" data-sf="num" data-si="' + i + '" value="' + clean(s.num) + '" style="width:40px;"/></td>' +
+        '<td><select class="csw-inp" data-sf="ie" data-si="' + i + '"><option' + (s.ie === 'INT' ? ' selected' : '') + '>INT</option><option' + (s.ie === 'EXT' ? ' selected' : '') + '>EXT</option></select></td>' +
+        '<td><select class="csw-inp" data-sf="dn" data-si="' + i + '"><option' + (s.dn === 'DAY' ? ' selected' : '') + '>DAY</option><option' + (s.dn === 'NIGHT' ? ' selected' : '') + '>NIGHT</option></select></td>' +
+        '<td><input class="csw-inp" data-sf="location" data-si="' + i + '" value="' + clean(s.location) + '" style="width:100%;"/></td>' +
+        '<td><input class="csw-inp" data-sf="description" data-si="' + i + '" value="' + clean(s.description) + '" style="width:100%;"/></td>' +
+        '<td><input class="csw-inp" data-sf="pages" data-si="' + i + '" value="' + clean(s.pages) + '" style="width:50px;"/></td>' +
+        '<td><button class="se-btn se-btn--xs" onclick="AH.CallSheet._delScene(' + i + ')">×</button></td></tr>';
+    },
+    _switchTab: function (n) { AH.CallSheet._saveTab(); AH.CallSheet._tab = n; AH.CallSheet._renderWizard(); },
+    _setMode: function (m) { AH.CallSheet._mode = m; },
+    _saveTab: function () {
+      var st = AH.CallSheet._state; if (!st) return;
+      if (AH.CallSheet._tab === 0) {
+        st.production = ($('#csw-production') && $('#csw-production').value) || st.production;
+        st.dayNumber = ($('#csw-day') && $('#csw-day').value) || st.dayNumber;
+        st.date = ($('#csw-date') && $('#csw-date').value) || st.date;
+        st.crewCall = ($('#csw-crewcall') && $('#csw-crewcall').value) || st.crewCall;
+        st.shootingCall = ($('#csw-shootcall') && $('#csw-shootcall').value) || st.shootingCall;
+        st.estWrap = ($('#csw-wrap') && $('#csw-wrap').value) || st.estWrap;
+        st.location = ($('#csw-location') && $('#csw-location').value) || st.location;
+        st.address = ($('#csw-address') && $('#csw-address').value) || st.address;
+        st.breakfast = ($('#csw-breakfast') && $('#csw-breakfast').value) || st.breakfast;
+        st.lunch = ($('#csw-lunch') && $('#csw-lunch').value) || st.lunch;
+        st.director = ($('#csw-director') && $('#csw-director').value) || st.director;
+        st.producer = ($('#csw-producer') && $('#csw-producer').value) || st.producer;
+        st.ad = ($('#csw-ad') && $('#csw-ad').value) || st.ad;
+        st.hospital = ($('#csw-hospital') && $('#csw-hospital').value) || st.hospital;
+        st.emergencyContact = ($('#csw-emergency') && $('#csw-emergency').value) || st.emergencyContact;
+        st.advance = ($('#csw-advance') && $('#csw-advance').value) || st.advance;
+        st.notes = ($('#csw-notes') && $('#csw-notes').value) || st.notes;
+      }
+      $$('.csw-inp[data-cf]').forEach(function (el) {
+        var i = +el.getAttribute('data-ci'); var f = el.getAttribute('data-cf');
+        if (st.cast[i]) st.cast[i][f] = el.value;
+      });
+      $$('.csw-inp[data-kf]').forEach(function (el) {
+        var i = +el.getAttribute('data-ki'); var f = el.getAttribute('data-kf');
+        if (st.crew[i]) st.crew[i][f] = el.value;
+      });
+      $$('.csw-inp[data-sf]').forEach(function (el) {
+        var i = +el.getAttribute('data-si'); var f = el.getAttribute('data-sf');
+        if (st.scenes[i]) st.scenes[i][f] = el.value;
+      });
+    },
+    _importCastCrew: function () {
+      var ctx = AH.DocsContext.gather();
+      AH.CallSheet._state.cast = ctx.cast.slice(0, 16).map(function (c, i) {
+        return { num: i + 1, name: c.name || '', role: c.role || '', status: 'SW', time: '08:00', pu: '', onloc: '', muhair: '', rehearsal: '', setready: '', notes: '' };
+      });
+      AH.CallSheet._state.crew = ctx.cast.map(function (c, i) {
+        return { num: i + 1, name: c.name || '', position: c.role || '', dept: c.dept || 'CREW', time: '07:00', notes: c.phone || '' };
+      });
+      AH.CallSheet._renderWizard();
+      toast('Imported from Cast & Crew');
+    },
+    _importFromStripboard: function () {
+      var ctx = AH.DocsContext.gather();
+      AH.CallSheet._state.scenes = ctx.scenes.map(function (s, i) {
+        return { num: s.n || String(i + 1), ie: s.int ? 'INT' : 'EXT', dn: 'DAY', location: s.loc || '', description: s.title || '', cast: '', pages: s.pages || '1/8' };
+      });
+      if (ctx.primaryLoc) AH.CallSheet._state.location = ctx.primaryLoc;
+      AH.CallSheet._renderWizard();
+      toast('Imported from Stripboard');
+    },
+    _addCastRow: function () { AH.CallSheet._state.cast.push({ num: AH.CallSheet._state.cast.length + 1, name: '', role: '', status: 'SW', time: '08:00', pu: '', onloc: '', muhair: '', rehearsal: '', setready: '', notes: '' }); AH.CallSheet._renderWizard(); },
+    _addCrewRow: function () { AH.CallSheet._state.crew.push({ num: AH.CallSheet._state.crew.length + 1, name: '', position: '', dept: 'CREW', time: '07:00', notes: '' }); AH.CallSheet._renderWizard(); },
+    _addSceneRow: function () { AH.CallSheet._state.scenes.push({ num: '', ie: 'INT', dn: 'DAY', location: '', description: '', cast: '', pages: '1/8' }); AH.CallSheet._renderWizard(); },
+    _delCast: function (i) { AH.CallSheet._state.cast.splice(i, 1); AH.CallSheet._renderWizard(); },
+    _delCrew: function (i) { AH.CallSheet._state.crew.splice(i, 1); AH.CallSheet._renderWizard(); },
+    _delScene: function (i) { AH.CallSheet._state.scenes.splice(i, 1); AH.CallSheet._renderWizard(); },
+    _toAmPmShort: function (t) {
+      if (!t) return '';
+      var p = t.split(':'); if (p.length < 2) return t;
+      var h = parseInt(p[0], 10), m = p[1], ampm = h >= 12 ? 'P' : 'A';
+      h = h % 12 || 12;
+      return m === '00' ? h + ampm : h + ':' + m + ampm;
+    },
+    _buildOfficialHtml: function (d) {
+      var ft = AH.CallSheet._toAmPmShort;
+      var B = 'border:1px solid #999;', Bp = 'padding:2px 4px;', Bf = B + Bp;
+      var dateStr = d.date ? new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : '';
+      var sceneRows = (d.scenes || []).filter(function (s) { return s.num || s.location || s.description; }).map(function (s, i) {
+        var bg = i % 2 ? 'background:#f2f2f2;' : '';
+        return '<tr style="' + bg + '"><td style="' + Bf + 'text-align:center;font-weight:bold;">' + clean(s.num) + '</td>' +
+          '<td style="' + Bf + '">' + clean(s.ie + '. ' + s.description) + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + clean(s.num) + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + clean(s.cast) + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + clean(s.pages) + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + (s.dn ? s.dn.charAt(0) : 'D') + '</td>' +
+          '<td style="' + Bf + '">' + clean(s.location) + '</td></tr>';
+      }).join('');
+      var castRows = (d.cast || []).filter(function (c) { return c.name; }).map(function (c, i) {
+        var bg = i % 2 ? 'background:#f2f2f2;' : '';
+        return '<tr style="' + bg + '"><td style="' + Bf + 'text-align:center;">' + (i + 1) + '</td>' +
+          '<td style="' + Bf + '">' + clean(c.name) + '</td><td style="' + Bf + '">' + clean(c.role) + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + clean(c.status || 'SW') + '</td>' +
+          '<td style="' + Bf + 'text-align:center;">' + ft(c.time) + '</td>' +
+          '<td style="' + Bf + '">' + clean(c.notes) + '</td></tr>';
+      }).join('');
+      return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#000;line-height:1.25;">' +
+        '<table style="border-collapse:collapse;width:100%;margin-bottom:6px;"><tr>' +
+          '<td style="' + Bf + 'font-weight:bold;font-size:11pt;text-align:center;" colspan="4">' + clean(d.production) + ' · DAY ' + clean(d.dayNumber) + '</td></tr>' +
+          '<tr><td style="' + Bf + '"><b>Date</b><br/>' + dateStr + '</td>' +
+          '<td style="' + Bf + '"><b>Crew call</b><br/>' + ft(d.crewCall) + '</td>' +
+          '<td style="' + Bf + '"><b>Shoot call</b><br/>' + ft(d.shootingCall) + '</td>' +
+          '<td style="' + Bf + '"><b>Est wrap</b><br/>' + ft(d.estWrap) + '</td></tr>' +
+          '<tr><td style="' + Bf + '" colspan="2"><b>Location</b><br/>' + clean(d.location) + '</td>' +
+          '<td style="' + Bf + '" colspan="2"><b>Address</b><br/>' + clean(d.address) + '</td></tr>' +
+          '<tr><td style="' + Bf + '"><b>Director</b><br/>' + clean(d.director) + '</td>' +
+          '<td style="' + Bf + '"><b>Producer</b><br/>' + clean(d.producer) + '</td>' +
+          '<td style="' + Bf + '"><b>1st AD</b><br/>' + clean(d.ad) + '</td>' +
+          '<td style="' + Bf + '"><b>Weather</b><br/>' + clean(d.weatherHigh) + ' / ' + clean(d.weatherLow) + '</td></tr>' +
+        '</table>' +
+        '<div style="font-weight:bold;font-size:8pt;margin:6px 0 2px;text-transform:uppercase;letter-spacing:1px;">Shooting Schedule</div>' +
+        '<table style="border-collapse:collapse;width:100%;font-size:7.5pt;"><thead><tr style="background:#e8e8e8;">' +
+          '<th style="' + Bf + '">#</th><th style="' + Bf + '">Set Description</th><th style="' + Bf + '">Sc</th><th style="' + Bf + '">Cast</th><th style="' + Bf + '">Pg</th><th style="' + Bf + '">D/N</th><th style="' + Bf + '">Location</th></tr></thead><tbody>' +
+          (sceneRows || '<tr><td style="' + Bf + '" colspan="7">No scenes</td></tr>') + '</tbody></table>' +
+        '<div style="font-weight:bold;font-size:8pt;margin:8px 0 2px;text-transform:uppercase;letter-spacing:1px;">Cast</div>' +
+        '<table style="border-collapse:collapse;width:100%;font-size:7.5pt;"><thead><tr style="background:#e8e8e8;">' +
+          '<th style="' + Bf + '">#</th><th style="' + Bf + '">Cast</th><th style="' + Bf + '">Character</th><th style="' + Bf + '">St</th><th style="' + Bf + '">Call</th><th style="' + Bf + '">Remarks</th></tr></thead><tbody>' +
+          (castRows || '<tr><td style="' + Bf + '" colspan="6">No cast listed</td></tr>') + '</tbody></table>' +
+        (d.advance ? '<div style="margin-top:6px;"><b>Advance:</b> ' + clean(d.advance) + '</div>' : '') +
+        (d.notes ? '<div style="margin-top:4px;"><b>Notes:</b> ' + clean(d.notes) + '</div>' : '') +
+      '</div>';
+    },
+    _buildPreviewHtml: function () {
+      AH.CallSheet._saveTab();
+      var d = AH.CallSheet._state;
+      if (AH.CallSheet._mode === 'official') return AH.CallSheet._buildOfficialHtml(d);
+      return PDF.header('Call Sheet', 'Day ' + d.dayNumber + ' · ' + d.production) +
+        PDF.section('Schedule', '<div class="pdf-grid2">' + PDF.field('Date', d.date) + PDF.field('Crew call', d.crewCall) + PDF.field('Shoot call', d.shootingCall) + PDF.field('Location', d.location) + '</div>') +
+        PDF.section('Scenes', '<div class="pdf-p">' + (d.scenes || []).map(function (s) { return s.num + ' · ' + s.description; }).join('<br/>') + '</div>');
+    },
+    exportPDF: function () {
+      AH.CallSheet._saveTab();
+      var d = AH.CallSheet._state;
+      var html = AH.CallSheet._mode === 'official'
+        ? '<style>@page{margin:0.4in;}body{font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#000;background:#fff;-webkit-print-color-adjust:exact;}</style>' + AH.CallSheet._buildOfficialHtml(d)
+        : AH.CallSheet._buildPreviewHtml() + PDF.footer();
+      PDF.openDoc(html, 'Call_Sheet_' + slugify(d.production) + '_D' + d.dayNumber);
+      AH.Modal.close();
+      AH.Docs._log('Call Sheet · D' + d.dayNumber);
+    }
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  //  SHOOTING SCHEDULE WIZARD · customizable day plan + Excel-style export
+  // ═══════════════════════════════════════════════════════════════════════
+  AH.ShootingSchedule = {
+    _cfg: null,
+    openWizard: function () {
+      var ctx = AH.DocsContext.gather();
+      AH.ShootingSchedule._cfg = {
+        scenesPerDay: 4,
+        groupBy: 'day',
+        orientation: 'landscape',
+        startDate: ctx.shootStart || ctx.today,
+        selectedDays: ctx.days.length ? ctx.days.slice() : ['DAY 01'],
+        includePages: true,
+        includeLocation: true,
+        includeSetup: false,
+        minsPerPage: 12,
+        turnaroundMins: 15
+      };
+      AH.ShootingSchedule._renderWizard();
+    },
+    _buildDayGroups: function () {
+      var ctx = AH.DocsContext.gather();
+      var cfg = AH.ShootingSchedule._cfg;
+      var scenes = ctx.scenes.slice();
+      if (!scenes.length) {
+        var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
+        lines.filter(function (l) { return l.t === 'scene'; }).forEach(function (l, i) {
+          scenes.push({ id: 'sc' + i, n: String(i + 1), title: l.x || 'SCENE', int: /^int/i.test(l.x || ''), loc: '', pages: '1/8', day: 'DAY ' + pad(Math.floor(i / cfg.scenesPerDay) + 1, 2) });
+        });
+      }
+      var byDay = {};
+      scenes.forEach(function (s) {
+        var day = s.day || 'DAY 01';
+        (byDay[day] = byDay[day] || []).push(s);
+      });
+      if (!Object.keys(byDay).length) {
+        for (var d = 0; d < Math.max(1, Math.ceil(scenes.length / cfg.scenesPerDay)); d++) {
+          byDay['DAY ' + pad(d + 1, 2)] = scenes.slice(d * cfg.scenesPerDay, d * cfg.scenesPerDay + cfg.scenesPerDay);
+        }
+      }
+      return byDay;
+    },
+    _renderWizard: function () {
+      var cfg = AH.ShootingSchedule._cfg;
+      var byDay = AH.ShootingSchedule._buildDayGroups();
+      var dayKeys = Object.keys(byDay).sort();
+      if (!cfg.selectedDays.length) cfg.selectedDays = dayKeys.slice();
+      var dayChecks = dayKeys.map(function (dk) {
+        var checked = cfg.selectedDays.indexOf(dk) >= 0;
+        return '<label style="display:flex;align-items:center;gap:8px;padding:6px 0;"><input type="checkbox" class="ssw-day-chk" value="' + clean(dk) + '"' + (checked ? ' checked' : '') + '/> ' + clean(dk) + ' · ' + byDay[dk].length + ' scenes</label>';
+      }).join('');
+      var body = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+        '<div class="sh-field"><label>Scenes per day (auto-group)</label><input id="ssw-spd" type="number" min="1" max="20" value="' + cfg.scenesPerDay + '"/></div>' +
+        '<div class="sh-field"><label>Start date</label><input id="ssw-start" type="date" value="' + clean(cfg.startDate) + '"/></div>' +
+        '<div class="sh-field"><label>Group by</label><select id="ssw-group"><option value="day"' + (cfg.groupBy === 'day' ? ' selected' : '') + '>Shoot day</option><option value="location"' + (cfg.groupBy === 'location' ? ' selected' : '') + '>Location</option><option value="cast"' + (cfg.groupBy === 'cast' ? ' selected' : '') + '>Cast availability</option></select></div>' +
+        '<div class="sh-field"><label>Orientation</label><select id="ssw-orient"><option value="landscape"' + (cfg.orientation === 'landscape' ? ' selected' : '') + '>Landscape (Excel)</option><option value="portrait"' + (cfg.orientation === 'portrait' ? ' selected' : '') + '>Portrait</option></select></div>' +
+        '<div class="sh-field"><label>Minutes per page</label><input id="ssw-mpp" type="number" min="5" max="60" value="' + cfg.minsPerPage + '"/></div>' +
+        '<div class="sh-field"><label>Turnaround (min)</label><input id="ssw-turn" type="number" min="0" max="120" value="' + cfg.turnaroundMins + '"/></div>' +
+        '<div class="sh-field" style="grid-column:1/3;"><label style="display:flex;gap:12px;flex-wrap:wrap;"><input id="ssw-pages" type="checkbox"' + (cfg.includePages ? ' checked' : '') + '/> Show pages <input id="ssw-loc" type="checkbox"' + (cfg.includeLocation ? ' checked' : '') + '/> Show location <input id="ssw-setup" type="checkbox"' + (cfg.includeSetup ? ' checked' : '') + '/> Group by setup #</label></div>' +
+        '</div>' +
+        '<div class="section__title" style="margin:14px 0 8px;">Include shoot days</div>' +
+        '<div style="max-height:140px;overflow:auto;border:1px solid var(--edge);border-radius:8px;padding:8px 12px;">' + dayChecks + '</div>' +
+        '<div class="section__title" style="margin:14px 0 8px;">Preview</div>' +
+        '<div id="ssw-preview" style="background:#fff;color:#000;border:1px solid var(--edge);border-radius:8px;padding:10px;overflow:auto;max-height:220px;font-size:8pt;">' +
+          AH.ShootingSchedule._buildTableHtml(byDay) +
+        '</div>';
+      AH.Modal.open('Shooting Schedule Wizard', body, {
+        size: 'lg',
+        modalId: 'modal-shoot-sched-wizard',
+        footer: '<button class="btn btn--ghost" onclick="AH.Modal.close()">Cancel</button>' +
+          '<button class="btn btn--ghost" onclick="AH.ShootingSchedule._applyForm();AH.ShootingSchedule._renderWizard()">Refresh preview</button>' +
+          '<button class="btn btn--primary" onclick="AH.ShootingSchedule.exportPDF()">Export PDF ↗</button>',
+        onMount: function () {
+          ['ssw-spd', 'ssw-start', 'ssw-group', 'ssw-orient', 'ssw-mpp', 'ssw-turn', 'ssw-pages', 'ssw-loc', 'ssw-setup'].forEach(function (id) {
+            var el = $('#' + id); if (el) on(el, 'change', function () { AH.ShootingSchedule._applyForm(); var pv = $('#ssw-preview'); if (pv) pv.innerHTML = AH.ShootingSchedule._buildTableHtml(AH.ShootingSchedule._buildDayGroups()); });
+          });
+        }
+      });
+    },
+    _applyForm: function () {
+      var cfg = AH.ShootingSchedule._cfg;
+      cfg.scenesPerDay = parseInt(($('#ssw-spd') && $('#ssw-spd').value) || '4', 10) || 4;
+      cfg.startDate = ($('#ssw-start') && $('#ssw-start').value) || cfg.startDate;
+      cfg.groupBy = ($('#ssw-group') && $('#ssw-group').value) || 'day';
+      cfg.orientation = ($('#ssw-orient') && $('#ssw-orient').value) || 'landscape';
+      cfg.minsPerPage = parseInt(($('#ssw-mpp') && $('#ssw-mpp').value) || '12', 10) || 12;
+      cfg.turnaroundMins = parseInt(($('#ssw-turn') && $('#ssw-turn').value) || '15', 10) || 15;
+      cfg.includePages = $('#ssw-pages') && $('#ssw-pages').checked;
+      cfg.includeLocation = $('#ssw-loc') && $('#ssw-loc').checked;
+      cfg.includeSetup = $('#ssw-setup') && $('#ssw-setup').checked;
+      cfg.selectedDays = [];
+      $$('.ssw-day-chk:checked').forEach(function (cb) { cfg.selectedDays.push(cb.value); });
+    },
+    _buildTableHtml: function (byDay) {
+      var cfg = AH.ShootingSchedule._cfg || {};
+      var B = 'border:1px solid #999;', Bp = 'padding:3px 5px;', Bf = B + Bp;
+      var html = '<table style="border-collapse:collapse;width:100%;font-family:Arial,Helvetica,sans-serif;font-size:7.5pt;color:#000;">';
+      Object.keys(byDay).sort().forEach(function (day) {
+        if (cfg.selectedDays && cfg.selectedDays.length && cfg.selectedDays.indexOf(day) < 0) return;
+        html += '<tr style="background:#e0e0e0;"><td style="' + Bf + 'font-weight:bold;" colspan="6">' + clean(day) + '</td></tr>';
+        html += '<tr style="background:#f0f0f0;"><th style="' + Bf + '">#</th><th style="' + Bf + '">Scene</th>';
+        if (cfg.includeLocation) html += '<th style="' + Bf + '">Location</th>';
+        if (cfg.includePages) html += '<th style="' + Bf + '">Pages</th>';
+        html += '<th style="' + Bf + '">I/E</th></tr>';
+        (byDay[day] || []).forEach(function (s, i) {
+          var bg = i % 2 ? 'background:#f7f7f7;' : '';
+          html += '<tr style="' + bg + '"><td style="' + Bf + 'text-align:center;">' + clean(s.n) + '</td><td style="' + Bf + '">' + clean(s.title) + '</td>';
+          if (cfg.includeLocation) html += '<td style="' + Bf + '">' + clean(s.loc) + '</td>';
+          if (cfg.includePages) html += '<td style="' + Bf + 'text-align:center;">' + clean(s.pages) + '</td>';
+          html += '<td style="' + Bf + 'text-align:center;">' + (s.int ? 'INT' : 'EXT') + '</td></tr>';
+        });
+      });
+      return html + '</table>';
+    },
+    exportPDF: function () {
+      AH.ShootingSchedule._applyForm();
+      var cfg = AH.ShootingSchedule._cfg;
+      var byDay = AH.ShootingSchedule._buildDayGroups();
+      var prod = getActiveProd();
+      var orientStyle = cfg.orientation === 'landscape' ? '@page{size:landscape;margin:0.45in;}' : '@page{margin:0.5in;}';
+      var html = '<style>' + orientStyle + 'body{font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#000;background:#fff;-webkit-print-color-adjust:exact;}</style>' +
+        '<div style="font-weight:bold;font-size:12pt;margin-bottom:8px;border-bottom:2px solid #000;padding-bottom:4px;">SHOOTING SCHEDULE · ' + clean(prod.title) + '</div>' +
+        '<div style="font-size:8pt;margin-bottom:10px;color:#333;">Generated ' + new Date().toLocaleString() + ' · Group: ' + cfg.groupBy + ' · ' + cfg.selectedDays.length + ' day(s)</div>' +
+        AH.ShootingSchedule._buildTableHtml(byDay);
+      PDF.openDoc(html, 'Shooting_Schedule_' + slugify(prod.title || 'production'));
+      AH.Modal.close();
+      AH.Docs._log('Shooting Schedule');
+    }
+  };
+
+  AH.register('call-sheet', function (m) {
+    return AH.Views.renderHero(m, { primary: 'OPEN WIZARD', primaryFn: 'AH.CallSheet.openWizard()', secondary: 'QUICK PDF', secondaryFn: 'AH.Docs.gen("callSheetQuick")' }) +
+      '<div class="section"><div class="card" style="font-size:13px;line-height:1.65;color:var(--fg-70);">' +
+        'Four-step wizard: Details → Cast &amp; Crew → Schedule → Preview. Fields auto-fill from Stripboard, Cast &amp; Crew, and Locations. Official one-page preview matches Excel export — black &amp; white, no color fills.' +
+      '</div></div>';
+  });
+
+  AH.register('shooting-schedule', function (m) {
+    return AH.Views.renderHero(m, { primary: 'CUSTOMIZE & EXPORT', primaryFn: 'AH.ShootingSchedule.openWizard()', secondary: 'STRIPBOARD', secondaryFn: "AH.Router.go('schedule')" }) +
+      '<div class="section"><div class="card" style="font-size:13px;line-height:1.65;color:var(--fg-70);">' +
+        'Choose shoot days, scenes-per-day grouping, location/setup options, timing estimates, and portrait or landscape layout. Preview matches spreadsheet-style export before you generate the PDF.' +
+      '</div></div>';
+  });
+
+  AH.register('transfer-bay', function (m) {
+    return AH.Views.renderHero(m, { primary: 'LOAD FILE', primaryFn: 'AH.LoadCenter.openPicker({context:\'transfer\'})', secondary: 'FULL BACKUP', secondaryFn: 'AH.ExportCenter.backup()' }) +
+      '<div class="section"><div class="grid grid--3">' +
+        [
+          { n: 'Load production / backup', d: 'JSON backups · production-euro_dates.json · alacrity-hub-backup-*.json', fn: 'AH.LoadCenter.openPicker({context:\'transfer\'})' },
+          { n: 'Import script PDF', d: 'bull.pdf and other screenplay PDFs → Script Studio', fn: 'AH.LoadCenter.openPicker({context:\'script\'})' },
+          { n: 'Export current production', d: 'Structured JSON for this production only', fn: 'AH.ExportCenter.prod()' },
+          { n: 'Full studio backup', d: 'Every production · every module', fn: 'AH.ExportCenter.backup()' },
+          { n: 'Restore full backup', d: 'Replace all local data from .json archive', fn: 'document.getElementById(\'ex-restore-file\')?document.getElementById(\'ex-restore-file\').click():AH.Router.go(\'export\')' },
+          { n: 'Format Hub', d: 'FDX · Fountain · CSV · Story Map JSON', fn: "AH.Router.go('integrations')" }
+        ].map(function (c) {
+          return '<div class="card" style="cursor:pointer;" onclick="' + c.fn + '"><div class="section__title" style="margin-bottom:8px;">' + c.n + '</div><div style="color:var(--fg-60);font-size:12.5px;">' + c.d + '</div></div>';
+        }).join('') +
+      '</div></div>' +
+      '<input type="file" id="tb-load-file" accept=".json,.pdf,application/json,application/pdf" style="display:none"/>';
+  });
+  AH.hooks['transfer-bay:mount'] = function () {
+    var f = $('#tb-load-file');
+    if (f) on(f, 'change', function () { var file = f.files[0]; f.value = ''; if (file) AH.LoadCenter.handleFile(file, { context: 'transfer' }); });
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
   //  DOCUMENTS MODULE · V1-parity legal + production documents library
   //  Every template has a modal w/ fields, then a real printable HTML body.
   //  Browser Save-as-PDF gives byte-identical output to V1.
@@ -10199,10 +10904,10 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
   var DOC_TEMPLATES = [
     // Schedule & Production
-    { id: 'scriptBreakdown',   cat: 'schedule',  title: 'Script Breakdown',     sub: 'Extract scenes + elements + page count', fn: 'AH.Docs.gen("scriptBreakdown")' },
-    { id: 'shootingSchedule',  cat: 'schedule',  title: 'Shooting Schedule',    sub: 'Stripboard-derived day-by-day plan',     fn: 'AH.Docs.gen("shootingSchedule")' },
-    { id: 'annotatedScript',   cat: 'schedule',  title: 'Annotated Script',     sub: 'Scene-by-scene annotations in Script Studio (import script first)', fn: "AH.Router.go('script-editor')" },
-    { id: 'callSheet',         cat: 'schedule',  title: 'Call Sheet',           sub: 'Crew & cast call times · D1 D2 D3…',     fn: 'AH.Docs.gen("callSheet")' },
+    { id: 'scriptBreakdown',   cat: 'schedule',  title: 'Script Breakdown',     sub: 'Extract scenes + elements + page count', kw: 'breakdown script scenes elements pages', fn: 'AH.Docs.gen("scriptBreakdown")' },
+    { id: 'shootingSchedule',  cat: 'schedule',  title: 'Shooting Schedule',    sub: 'Stripboard-derived day-by-day plan',     kw: 'shooting schedule days stripboard plan excel', fn: 'AH.ShootingSchedule.openWizard()' },
+    { id: 'annotatedScript',   cat: 'schedule',  title: 'Annotated Script',     sub: 'Scene-by-scene annotations in Script Studio (import script first)', kw: 'annotated script notes', fn: "AH.Router.go('script-editor')" },
+    { id: 'callSheet',         cat: 'schedule',  title: 'Call Sheet',           sub: 'Crew & cast call times · D1 D2 D3…',     kw: 'call sheet crew cast call times day official', fn: 'AH.CallSheet.openWizard()' },
     { id: 'dailyReport',       cat: 'schedule',  title: 'Daily Production Rpt', sub: 'DPR · scenes shot, issues, pickup list', fn: 'AH.Docs.gen("dailyReport")' },
 
     // Crew & Cast
@@ -10242,11 +10947,19 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       q = (q || '').trim().toLowerCase();
       if (!q || q.length < 2) return [];
       var out = [];
-      var push = function (label, meta, fn) {
+      var push = function (label, meta, fn, score) {
         var hay = (label + ' ' + meta).toLowerCase();
-        if (hay.indexOf(q) < 0) return;
-        out.push({ label: label, meta: meta, fn: fn });
+        if (hay.indexOf(q) < 0 && !matchesSearchQuery(hay, q)) return;
+        out.push({ label: label, meta: meta, fn: fn, score: score || 0 });
       };
+      try {
+        MODULES.forEach(function (m) {
+          var hay = moduleSearchHaystack(m);
+          if (matchesSearchQuery(hay, q)) {
+            push('Module · ' + m.label, (MODULE_KEYWORDS[m.id] || m.group).slice(0, 72), function () { AH.Router.go(m.id); }, hay.indexOf(q) === 0 ? 2 : 1);
+          }
+        });
+      } catch (_) {}
       try {
         var scs = (typeof loadScenes === 'function') ? loadScenes() : [];
         (scs || []).forEach(function (s) {
@@ -10297,11 +11010,27 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       } catch (_) {}
       try {
         (DOC_TEMPLATES || []).forEach(function (t) {
-          if ((t.title + ' ' + t.sub).toLowerCase().indexOf(q) >= 0) {
-            push('Document · ' + t.title, t.sub || '', function () { AH.Router.go('documents'); });
+          var hay = (t.title + ' ' + t.sub + ' ' + (t.kw || '') + ' ' + t.id).toLowerCase();
+          if (matchesSearchQuery(hay, q)) {
+            var docFn = function (tid) {
+              return function () {
+                if (tid === 'callSheet' && AH.CallSheet) AH.CallSheet.openWizard();
+                else if (tid === 'shootingSchedule' && AH.ShootingSchedule) AH.ShootingSchedule.openWizard();
+                else if (AH.Docs && AH.Docs.gen) AH.Docs.gen(tid);
+                else AH.Router.go('documents');
+              };
+            };
+            push('Document · ' + t.title, t.sub || '', docFn(t.id));
           }
         });
       } catch (_) {}
+      if (matchesSearchQuery('transfer bay export import load backup restore upload download', q)) {
+        push('Transfer Bay', 'Import · export · load · restore', function () { AH.Router.go('transfer-bay'); }, 3);
+      }
+      if (matchesSearchQuery('load production backup json import file', q)) {
+        push('Load production from file', 'JSON backup · production package · PDF script', function () { AH.Prod.loadFromFile(); }, 2);
+      }
+      out.sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
       return out.slice(0, 24);
     }
   };
@@ -10318,7 +11047,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       if (filter !== 'all' && c.k !== filter) return '';
       if (q) {
         var ql = q.toLowerCase();
-        items = items.filter(function (it) { return (it.title + ' ' + it.sub).toLowerCase().indexOf(ql) >= 0; });
+        items = items.filter(function (it) { return matchesSearchQuery((it.title + ' ' + it.sub + ' ' + (it.kw || '') + ' ' + it.id).toLowerCase(), ql); });
       }
       if (sort === 'az') items.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
       if (!items.length) return '';
@@ -10500,44 +11229,27 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
 
   // ───────── 2. SHOOTING SCHEDULE ─────────
   AH.Docs._gens.shootingSchedule = function () {
-    var prod = getActiveProd();
-    var lines = (AH.Editor && AH.Editor.state && AH.Editor.state.lines) || [];
-    var scenes = lines.filter(function (l) { return l.t === 'scene'; });
-    var days = Math.max(1, Math.ceil(scenes.length / 4));
-    var schedule = [];
-    for (var d = 0; d < days; d++) {
-      var group = scenes.slice(d * 4, d * 4 + 4);
-      schedule.push({
-        day: d + 1,
-        scenes: group.map(function (s, i) { return { num: d * 4 + i + 1, slug: s.x || ('SCENE ' + (d * 4 + i + 1)), pages: '1/8' }; })
-      });
-    }
-    var rows = schedule.map(function (dd) {
-      return '<tr><td><strong>DAY ' + dd.day + '</strong></td><td>' + dd.scenes.length + ' scenes</td>' +
-             '<td>' + dd.scenes.map(function (s) { return s.num + '. ' + clean(s.slug); }).join('<br/>') + '</td>' +
-             '<td>' + dd.scenes.reduce(function (acc, s) { return acc + 1; }, 0) + ' eighths</td></tr>';
-    }).join('');
-    var body = PDF.header('Shooting Schedule', prod.title + ' · ' + prod.type) +
-      PDF.section('Days', '<table class="pdf-table"><thead><tr><th>Day</th><th>Load</th><th>Scenes</th><th>Eighths</th></tr></thead><tbody>' + (rows || '<tr><td colspan="4">No scenes available.</td></tr>') + '</tbody></table>') +
-      PDF.section('Notes', '<div class="pdf-p">This schedule was derived from Script Studio. Adjust day assignments in Stripboard to reflect real-world constraints (locations, cast availability, daylight).</div>') +
-      PDF.footer();
-    PDF.openDoc(body, 'Shooting_Schedule_' + slugify(prodTitle()));
-    AH.Docs._log('Shooting Schedule');
+    if (AH.ShootingSchedule && AH.ShootingSchedule.openWizard) { AH.ShootingSchedule.openWizard(); return; }
+    AH.ShootingSchedule && AH.ShootingSchedule.exportPDF && AH.ShootingSchedule.exportPDF();
   };
 
   // ───────── 3. CALL SHEET ─────────
   AH.Docs._gens.callSheet = function () {
+    if (AH.CallSheet && AH.CallSheet.openWizard) { AH.CallSheet.openWizard(); return; }
+  };
+  AH.Docs._gens.callSheetQuick = function () {
+    var ctx = AH.DocsContext.gather();
     fieldModal('Call Sheet', [
-      { id: 'cs-date',      label: 'Shoot date',     type: 'date' },
+      { id: 'cs-date',      label: 'Shoot date',     type: 'date', def: ctx.today },
       { id: 'cs-day',       label: 'Day #',          def: '1' },
       { id: 'cs-crewcall',  label: 'General crew call', type: 'time', def: '07:00' },
       { id: 'cs-shoot',     label: 'Shooting call',  type: 'time', def: '08:00' },
       { id: 'cs-split',     label: 'Split call (optional)', type: 'time', def: '' },
       { id: 'cs-advance',   label: 'Advance schedule (tomorrow)', type: 'textarea', full: true, rows: 2, def: '' },
-      { id: 'cs-scenes',    label: 'Scene schedule (one per line)', type: 'textarea', full: true, rows: 4, def: '' },
+      { id: 'cs-scenes',    label: 'Scene schedule (one per line)', type: 'textarea', full: true, rows: 4, def: ctx.sceneLines },
       { id: 'cs-bl',        label: 'Breakfast location', full: true, def: 'Base camp · catering tent' },
-      { id: 'cs-loc',       label: 'Primary location',   full: true, def: 'Set 1 · interior' },
-      { id: 'cs-loc-addr',  label: 'Location address / map pin', full: true, def: '' },
+      { id: 'cs-loc',       label: 'Primary location',   full: true, def: ctx.primaryLoc || 'Set 1 · interior' },
+      { id: 'cs-loc-addr',  label: 'Location address / map pin', full: true, def: ctx.locAddress },
       { id: 'cs-parking',   label: 'Parking / base camp', full: true, def: '' },
       { id: 'cs-weather',   label: 'Weather · sunrise/sunset', full: true, def: 'Clear · 62°F / 74°F · SR 06:42 · SS 20:11' },
       { id: 'cs-nearest',   label: 'Nearest hospital / ER', full: true, def: '' },
@@ -16054,7 +16766,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
       'modal-rename-production': function () { AH.Prod.editProduction(STATE.activeProdId); },
       'modal-scene': function () { AH.Schedule.editSceneModal(); },
       'modal-daybreak': function () { AH.Schedule.dayBreakModal(); },
-      'modal-callsheet': function () { AH.Docs.gen('callSheet'); },
+      'modal-callsheet': function () { AH.CallSheet.openWizard(); },
       'modal-location-full': function () { AH.Loc.detailModal(); },
       'modal-location-release': function () { AH.Docs.gen('locationRelease'); },
       'modal-gantt-task': function () { AH.Timeline.addTaskModal(); },
@@ -16151,10 +16863,14 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
     close: function () { $('#cmdk-backdrop').classList.remove('is-open'); },
     render: function (q) {
       var ql = (q || '').trim().toLowerCase();
-      var items = MODULES.filter(function (m) { return !ql || m.label.toLowerCase().indexOf(ql) !== -1 || m.id.indexOf(ql) !== -1 || m.group.toLowerCase().indexOf(ql) !== -1; });
+      var items = MODULES.filter(function (m) { return matchesSearchQuery(moduleSearchHaystack(m), ql); });
       var prods = STATE.productions.filter(function (p) { return ql && p.title.toLowerCase().indexOf(ql) !== -1; });
       var prodHits = AH.Search && AH.Search.prodIndex ? AH.Search.prodIndex(q) : [];
       var actions = [
+        { id: 'act:load', label: 'Load production / backup file', group: 'Actions', icon: 'upload', fn: function () { AH.Prod.loadFromFile(); } },
+        { id: 'act:transfer', label: 'Open Transfer Bay', group: 'Actions', icon: 'upload', fn: function () { AH.Router.go('transfer-bay'); } },
+        { id: 'act:callsheet', label: 'Call sheet wizard', group: 'Actions', icon: 'doc', fn: function () { AH.CallSheet.openWizard(); } },
+        { id: 'act:shootsched', label: 'Shooting schedule wizard', group: 'Actions', icon: 'calendar', fn: function () { AH.ShootingSchedule.openWizard(); } },
         { id: 'act:new-prod', label: 'New production', group: 'Actions', icon: 'plus', fn: function () { AH.Prod.newProduction(); } },
         { id: 'act:forms', label: 'Forms & document generators', group: 'Actions', icon: 'doc', fn: function () { AH.V2Forms.openPalette(); } },
         { id: 'act:brief', label: 'Production brief (PDF)', group: 'Actions', icon: 'doc', fn: function () { AH.Brief.openPDF(); } },
@@ -16168,7 +16884,7 @@ body.dag-linking, body.dag-linking * { cursor: crosshair !important; }
         { id: 'act:sign-out', label: 'Sign out', group: 'Actions', icon: 'shield', fn: function () { AH.Auth.signOut(); } },
         { id: 'act:backup', label: 'Download full backup', group: 'Actions', icon: 'download', fn: function () { AH.ExportCenter.backup(); } },
         { id: 'act:reset', label: 'Reset local data', group: 'Actions', icon: 'bolt', fn: function () { AH.Modal.confirm('Reset local data','This wipes all local storage. Firebase data remains.',function(){ localStorage.clear(); location.reload(); }); } }
-      ].filter(function (a) { return !ql || a.label.toLowerCase().indexOf(ql) !== -1; });
+      ].filter(function (a) { return !ql || matchesSearchQuery((a.label + ' ' + (MODULE_KEYWORDS[a.id.replace('act:', '')] || '')).toLowerCase(), ql); });
       var list = $('#cmdk-list');
       var html = '';
       if (items.length) {
